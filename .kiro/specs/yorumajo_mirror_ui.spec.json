@@ -1,0 +1,395 @@
+{
+  "name": "Yoru Majo – Mirror UI Spec",
+  "version": "0.1.0",
+  "description": "Visual layout, animations, and audio triggers for the haunted mirror ritual UI.",
+  "domain": "ui",
+
+  "screens": {
+    "splash": {
+      "id": "splash",
+      "description": "Initial entrance screen where the witch invites the user into the ritual.",
+      "layout": {
+        "background": "resources.visuals.backgrounds.bathroom",
+        "elements": {
+          "titleArea": {
+            "position": "top_center",
+            "type": "text",
+            "style": "logo_glow"
+          },
+          "modeButtons": {
+            "position": "center",
+            "type": "button_group",
+            "buttons": [
+              { "id": "start_normal", "label": "Normal Ritual" },
+              { "id": "start_deep", "label": "Deep Ritual" }
+            ]
+          },
+          "hintText": {
+            "position": "bottom_center",
+            "type": "text",
+            "style": "hint_small"
+          }
+        }
+      },
+      "audio": {
+        "onEnter": {
+          "bgMusicPool": [
+            "resources.audio.bgMusic.main_loop",
+            "resources.audio.bgMusic.rainy_neon",
+            "resources.audio.bgMusic.ritual"
+          ],
+          "witchEntrancePool": "resources.audio.witchVoice.normal.categories.entrance"
+        },
+        "onButtonHover": {
+          "sfx": "resources.audio.sfx.ui_mirror_tap"
+        }
+      }
+    },
+
+    "mirror_round": {
+      "id": "mirror_round",
+      "description": "Main mirror screen showing 8 cards in a 4x2 grid for each round.",
+      "layout": {
+        "background": "resources.visuals.backgrounds.mirror_closeup",
+        "overlays": {
+          "breathingFog": {
+            "type": "animated_fog",
+            "intensityRange": [0.1, 0.35],
+            "cycleSeconds": [6, 10]
+          },
+          "witchSilhouette": {
+            "asset": "resources.visuals.effects.witch_silhouette",
+            "visibility": "hidden_by_default",
+            "usage": "subtle flashes when witch speaks in deep mode"
+          }
+        },
+        "cardGrid": {
+          "rows": 2,
+          "columns": 4,
+          "cardAspectRatio": "1:1",
+          "cardSize": "responsive_medium",
+          "cardVisual": {
+            "baseGlow": "resources.visuals.effects.focus_glow",
+            "hoverJitterPixels": 2,
+            "hoverScale": 1.02,
+            "frostOverlayOpacity": 0.25
+          }
+        },
+        "topPromptText": {
+          "position": "top_center",
+          "type": "text",
+          "style": "prompt_ghost",
+          "maxVisibleSeconds": 4
+        },
+        "phaseIndicator": {
+          "position": "top_left",
+          "type": "badge",
+          "variants": {
+            "fear": { "label": "FEAR", "tone": "cold" },
+            "closer": { "label": "CLOSER", "tone": "warm_cyan" }
+          }
+        }
+      }
+    },
+
+    "transition_between_rounds": {
+      "id": "transition_between_rounds",
+      "description": "Short frost+blackout transition between rounds.",
+      "effects": {
+        "frostCreep": {
+          "durationMs": 300,
+          "curve": "ease_out"
+        },
+        "blackout": {
+          "durationMs": 1000
+        }
+      },
+      "audio": {
+        "sfx": "resources.audio.sfx.transition_rain_swipe",
+        "witchLineOnNextRound": "resources.audio.witchVoice.normal.categories.round"
+      }
+    },
+
+    "interpretation_screen": {
+      "id": "interpretation_screen",
+      "description": "Mirror plus side-panel scribe book for psychological reading.",
+      "layout": {
+        "background": "resources.visuals.backgrounds.bathroom",
+        "mirrorArea": {
+          "position": "left_two_thirds",
+          "overlay": "resources.visuals.backgrounds.mirror_closeup"
+        },
+        "scribeBookPanel": {
+          "position": "right_one_third",
+          "type": "panel",
+          "style": "ancient_book",
+          "sections": {
+            "shadowTitle": { "type": "text_large" },
+            "summaryParagraphs": { "type": "scrolling_text" },
+            "ritualHint": { "type": "text_small" }
+          }
+        }
+      },
+      "audio": {
+        "witchInterpretIntroNormal": "resources.audio.witchVoice.normal.categories.interpret_intro",
+        "witchInterpretIntroDeep": "resources.audio.witchVoice.deep.categories.interpret_intro",
+        "interpretOutroNormal": "resources.audio.witchVoice.normal.categories.interpret_outro",
+        "interpretOutroDeep": "resources.audio.witchVoice.deep.categories.outro"
+      }
+    },
+
+    "final_omen_screen": {
+      "id": "final_omen_screen",
+      "description": "Free-form witch chat, omen reveal, and closing.",
+      "layout": {
+        "background": "resources.visuals.backgrounds.mirror_closeup",
+        "questionBox": {
+          "position": "bottom_center",
+          "type": "text_input",
+          "placeholder": "Whisper your question to the mirror..."
+        },
+        "omenTextArea": {
+          "position": "center",
+          "type": "text",
+          "style": "omen_large"
+        },
+        "microCracksOverlay": {
+          "type": "animated_cracks",
+          "visibility": "visible_after_omen"
+        }
+      },
+      "audio": {
+        "omenIntro": "resources.audio.witchVoice.normal.categories.omen_outro",
+        "bgMusic": "resources.audio.bgMusic.ritual"
+      }
+    }
+  },
+
+  "cardStates": {
+    "default": {
+      "description": "Idle card, front side visible.",
+      "visual": {
+        "frostOverlayOpacity": 0.25,
+        "glowAsset": "resources.visuals.effects.focus_glow"
+      }
+    },
+    "hover": {
+      "description": "Pointer over a card; subtle jitter and whisper.",
+      "animation": {
+        "scale": 1.02,
+        "jitterPixels": 2,
+        "durationMs": 120
+      },
+      "audio": {
+        "witchWhispersPool": [
+          "resources.audio.sfx.ritual_whisper_hit1",
+          "resources.audio.sfx.ritual_whisper_hit2",
+          "resources.audio.sfx.ritual_whisper_hit3"
+        ]
+      }
+    },
+    "selected_fear": {
+      "description": "Card chosen in fear phase.",
+      "animation": {
+        "flipAxis": "vertical",
+        "durationMs": 180,
+        "flashEffect": "resources.visuals.effects.flash_center",
+        "sparkEffect": "resources.visuals.effects.spark_trail"
+      },
+      "audio": {
+        "selectSfx": "resources.audio.sfx.card_flash",
+        "impactSfx": "resources.audio.sfx.card_flash_blast",
+        "voicePromptPool": "resources.audio.witchVoice.normal.categories.fear"
+      }
+    },
+    "selected_closer": {
+      "description": "Card chosen in closer phase.",
+      "animation": {
+        "flipAxis": "vertical",
+        "durationMs": 180,
+        "flashEffect": "resources.visuals.effects.flash_ring",
+        "sparkEffect": "resources.visuals.effects.spark_trail_reverse"
+      },
+      "audio": {
+        "selectSfx": "resources.audio.sfx.card_flash_ring",
+        "impactSfx": "resources.audio.sfx.card_focus_glow",
+        "voicePromptPool": "resources.audio.witchVoice.normal.categories.closer"
+      }
+    },
+    "locked": {
+      "description": "Card is no longer interactive after choices.",
+      "visual": {
+        "darkenAmount": 0.25,
+        "desaturate": true
+      },
+      "interaction": {
+        "clickable": false,
+        "hoverable": false
+      }
+    }
+  },
+
+  "audioLayers": {
+    "backgroundMusic": {
+      "description": "Looping ambience for each scene.",
+      "defaultVolume": 0.4,
+      "crossfadeMs": 1500
+    },
+    "witchVoice": {
+      "description": "Primary TTS or static witch voice lines.",
+      "defaultVolume": 0.9,
+      "duckMusicByDb": 6
+    },
+    "sfx": {
+      "description": "Short impact and UI sounds.",
+      "defaultVolume": 0.7
+    },
+    "whispers": {
+      "description": "Very low-volume one-shot whispers on hover or micro events.",
+      "defaultVolume": 0.35,
+      "panJitterRange": [-0.4, 0.4]
+    }
+  },
+
+  "eventsToUi": [
+    {
+      "event": "startSession",
+      "screen": "splash",
+      "behavior": {
+        "onModeChosen": {
+          "navigateTo": "mirror_round",
+          "callGameEvent": "onRoundStart"
+        }
+      }
+    },
+    {
+      "event": "onRoundStart",
+      "screen": "mirror_round",
+      "behavior": {
+        "setDeckBackground": "resources.visuals.backgrounds.mirror_closeup",
+        "renderCardsFromIds": true,
+        "resetPhaseIndicator": "fear",
+        "animations": {
+          "cardsFadeInMs": 350,
+          "mirrorSubtleZoom": true
+        },
+        "audio": {
+          "playRoundIntroVoiceNormal": "resources.audio.witchVoice.normal.categories.round",
+          "playRoundIntroVoiceDeep": "resources.audio.witchVoice.deep.categories.intro"
+        }
+      }
+    },
+    {
+      "event": "onCardHover",
+      "screen": "mirror_round",
+      "behavior": {
+        "cardState": "hover",
+        "audio": {
+          "playRandomWhisper": true
+        },
+        "visual": {
+          "increaseLocalFogOpacity": 0.15
+        }
+      }
+    },
+    {
+      "event": "onFearSelect",
+      "screen": "mirror_round",
+      "behavior": {
+        "cardState": "selected_fear",
+        "updatePhaseProgress": true,
+        "audio": {
+          "sfx": "resources.audio.sfx.card_flash_center"
+        },
+        "whenPhaseComplete": {
+          "setPhaseIndicator": "closer",
+          "showPromptTextKey": "closer_prompt",
+          "playVoicePool": "resources.audio.witchVoice.normal.categories.closer"
+        }
+      }
+    },
+    {
+      "event": "onCloserSelect",
+      "screen": "mirror_round",
+      "behavior": {
+        "cardState": "selected_closer",
+        "updatePhaseProgress": true,
+        "audio": {
+          "sfx": "resources.audio.sfx.card_flash_ring_rev"
+        }
+      }
+    },
+    {
+      "event": "onRoundComplete",
+      "screen": "mirror_round",
+      "behavior": {
+        "lockAllCards": true,
+        "playRoundRevealFlash": "resources.visuals.effects.flash_blast",
+        "audio": {
+          "revealCue": "resources.audio.witchVoice.normal.categories.reveal",
+          "transitionSfx": "resources.audio.sfx.transition_rain_swipe"
+        },
+        "navigateTo": "transition_between_rounds",
+        "afterTransition": {
+          "navigateTo": "mirror_round",
+          "callGameEvent": "onRoundStart"
+        }
+      }
+    },
+    {
+      "event": "onTestComplete",
+      "screen": "interpretation_screen",
+      "behavior": {
+        "navigateTo": "interpretation_screen",
+        "showShadowTitleAndSummary": true,
+        "audio": {
+          "playInterpretIntroNormal": "resources.audio.witchVoice.normal.categories.interpret_intro",
+          "playInterpretIntroDeep": "resources.audio.witchVoice.deep.categories.interpret_intro"
+        }
+      }
+    },
+    {
+      "event": "onFreeQuestion",
+      "screen": "final_omen_screen",
+      "behavior": {
+        "navigateTo": "final_omen_screen",
+        "clearPreviousOmen": true,
+        "playOmenIntroVoice": "resources.audio.witchVoice.normal.categories.omen_outro",
+        "afterOmenGenerated": {
+          "renderOmenText": true,
+          "animateMirrorCracks": true,
+          "audio": {
+            "playDeepOutroIfNeeded": "resources.audio.witchVoice.deep.categories.outro"
+          }
+        }
+      }
+    }
+  ],
+
+  "styles": {
+    "textStyles": {
+      "logo_glow": {
+        "fontFamily": "serif_gothic",
+        "sizeRem": 2.4,
+        "color": "#e8ffff",
+        "glow": "#00f0ff"
+      },
+      "prompt_ghost": {
+        "fontFamily": "serif_ghost",
+        "sizeRem": 1.1,
+        "color": "#f5feff",
+        "shadow": "subtle_cyan"
+      },
+      "hint_small": {
+        "fontFamily": "mono_small",
+        "sizeRem": 0.8,
+        "color": "#9fb3c0"
+      },
+      "omen_large": {
+        "fontFamily": "ritual_script",
+        "sizeRem": 1.3,
+        "color": "#f9ffff"
+      }
+    }
+  }
+}
