@@ -1,0 +1,297 @@
+{
+  "name": "Yoru Majo – Game Core Spec",
+  "version": "0.1.0",
+  "description": "Core game logic for Yoru Majo: normal (3-round) and deep (6-round) Szondi-style mirror ritual with 48 archetype cards.",
+  "domain": "game_logic",
+
+  "modes": {
+    "normal": {
+      "id": "normal",
+      "label": "Normal Ritual",
+      "roundCount": 3,
+      "deckSequence": ["A", "B", "C"],
+      "description": "Surface-level 3-round reading using neutral and unstable archetypes only.",
+      "maxFearPerRound": 2,
+      "maxCloserPerRound": 2
+    },
+    "deep": {
+      "id": "deep",
+      "label": "Deep Ritual",
+      "roundCount": 6,
+      "deckSequence": ["A", "B", "C", "D", "E", "F"],
+      "description": "Extended 6-round reading using both surface and shadow decks (trauma / collapse variants).",
+      "maxFearPerRound": 2,
+      "maxCloserPerRound": 2
+    }
+  },
+
+  "decks": {
+    "A": {
+      "id": "A",
+      "label": "Baseline Archetypes",
+      "cardIds": ["A1","A2","A3","A4","A5","A6","A7","A8"],
+      "mentalState": "neutral / socially acceptable",
+      "usage": "Normal and Deep mode, early rounds."
+    },
+    "B": {
+      "id": "B",
+      "label": "Unstable / Shadow Patterns",
+      "cardIds": ["B1","B2","B3","B4","B5","B6","B7","B8"],
+      "mentalState": "conflicted, disinhibited, unstable",
+      "usage": "Normal and Deep mode."
+    },
+    "C": {
+      "id": "C",
+      "label": "Appealing / Chaotic Archetypes",
+      "cardIds": ["C1","C2","C3","C4","C5","C6","C7","C8"],
+      "mentalState": "magnetic, slightly uncanny, chaotic vs controlled",
+      "usage": "Normal and Deep mode."
+    },
+    "D": {
+      "id": "D",
+      "label": "Trauma Shadows of A",
+      "cardIds": ["D1","D2","D3","D4","D5","D6","D7","D8"],
+      "mentalState": "A-series under trauma / deep shock",
+      "usage": "Deep mode only – round 4."
+    },
+    "E": {
+      "id": "E",
+      "label": "Collapsed Shadows of B",
+      "cardIds": ["E1","E2","E3","E4","E5","E6","E7","E8"],
+      "mentalState": "B-series under repression, regression, psychotic pressure",
+      "usage": "Deep mode only – round 5."
+    },
+    "F": {
+      "id": "F",
+      "label": "Dissociation Shadows of C",
+      "cardIds": ["F1","F2","F3","F4","F5","F6","F7","F8"],
+      "mentalState": "C-series collapsing into dissociation / loss of structure",
+      "usage": "Deep mode only – round 6."
+    }
+  },
+
+  "vectors": {
+    "V1": {
+      "label": "Severe Control",
+      "summary": "Authority, harsh judgement, control vs collapse.",
+      "cards": { "A": "A1", "B": "B2", "C": "C2", "D": "D1", "E": "E2", "F": "F2" }
+    },
+    "V2": {
+      "label": "Comfort / Dependency",
+      "summary": "Need for protection, softness, passivity vs exhaustion.",
+      "cards": { "A": "A2", "B": "B5", "C": "C7", "D": "D2", "E": "E5", "F": "F7" }
+    },
+    "V3": {
+      "label": "Mania / Exhibition",
+      "summary": "Intensity, showing off, unstable joy vs crash.",
+      "cards": { "A": "A3", "B": "B1", "C": "C3", "D": "D3", "E": "E1", "F": "F3" }
+    },
+    "V4": {
+      "label": "Hypervigilant Care",
+      "summary": "Care-giving, worry, guilt, burnout.",
+      "cards": { "A": "A4", "B": "B4", "C": "C5", "D": "D4", "E": "E4", "F": "F5" }
+    },
+    "V5": {
+      "label": "Detachment / Fantasy",
+      "summary": "Withdrawal into imagination, distance, observer mode.",
+      "cards": { "A": "A5", "B": "B8", "C": "C1", "D": "D5", "E": "E8", "F": "F1" }
+    },
+    "V6": {
+      "label": "Cold Rationality",
+      "summary": "Intellect, emotional distance, calculation vs numbness.",
+      "cards": { "A": "A6", "B": "B6", "C": "C6", "D": "D6", "E": "E6", "F": "F6" }
+    },
+    "V7": {
+      "label": "Fear / Guilt",
+      "summary": "Fearful conscience, internalized criticism, helplessness.",
+      "cards": { "A": "A7", "B": "B3", "C": "C4", "D": "D7", "E": "E3", "F": "F4" }
+    },
+    "V8": {
+      "label": "Naïve Hope / Fragility",
+      "summary": "Innocent hopefulness, vulnerability, idealization.",
+      "cards": { "A": "A8", "B": "B7", "C": "C8", "D": "D8", "E": "E7", "F": "F8" }
+    }
+  },
+
+  "selectionRules": {
+    "perRound": {
+      "fearCount": 2,
+      "closerCount": 2
+    },
+    "phases": [
+      {
+        "id": "fear",
+        "label": "Fear Phase",
+        "description": "User selects two faces they fear, reject, or feel most tension toward.",
+        "maxSelections": 2
+      },
+      {
+        "id": "closer",
+        "label": "Closer Phase",
+        "description": "User selects two faces they would allow closer or feel strangely drawn to.",
+        "maxSelections": 2
+      }
+    ],
+    "constraints": {
+      "uniquePerRound": true,
+      "fearBeforeCloser": true,
+      "lockedAfterChoice": true
+    }
+  },
+
+  "scoring": {
+    "description": "Szondi-inspired vector scoring based on like vs dislike and light vs dark decks.",
+    "weights": {
+      "normalMode": {
+        "lightLike": 1,
+        "lightDislike": -1,
+        "darkLike": 2,
+        "darkDislike": -2
+      },
+      "deepMode": {
+        "lightLike": 1,
+        "lightDislike": -1,
+        "darkLike": 3,
+        "darkDislike": -3
+      }
+    },
+    "deckPolarity": {
+      "lightDecks": ["A", "B", "C"],
+      "darkDecks": ["D", "E", "F"]
+    },
+    "mappingLogic": {
+      "fearSelections": "count as dislike for all associated vectors of selected cards",
+      "closerSelections": "count as like for all associated vectors of selected cards",
+      "aggregation": "for each vector V1–V8, sum all likes/dislikes across all rounds; store separate subtotals for light vs dark decks for later interpretation."
+    }
+  },
+
+  "sessionState": {
+    "fields": {
+      "sessionId": "Unique id per ritual run.",
+      "mode": "normal | deep",
+      "currentRoundIndex": "0-based index of the active round.",
+      "rounds": "Array of round objects with selected cards and deck id.",
+      "vectorScores": "Computed scores per vector V1–V8 (light/dark breakdown).",
+      "freeQuestion": "Optional text question user asks in the final ritual.",
+      "shadowProfile": "Structured shadow interpretation built from vectorScores.",
+      "omenSeed": "Quantum random seed value(s) for omen generation."
+    }
+  },
+
+  "events": [
+    {
+      "name": "startSession",
+      "description": "Initialize a new ritual session after the user chooses Normal or Deep mode.",
+      "trigger": "User presses Start on the mirror UI.",
+      "input": {
+        "mode": "normal | deep"
+      },
+      "output": {
+        "sessionState": "initialized session with mode, empty rounds, zeroed vector scores"
+      },
+      "hooks": ["session_state_hook"]
+    },
+    {
+      "name": "onRoundStart",
+      "description": "Prepare the next round: choose deck, load 8 cards, notify audio/UI.",
+      "trigger": "Called when a new round begins.",
+      "input": {
+        "sessionId": "string",
+        "roundIndex": "int, 0-based"
+      },
+      "output": {
+        "deckId": "A|B|C|D|E|F",
+        "cardIds": ["string"],
+        "phase": "fear"
+      },
+      "hooks": ["round_logic_hook", "tts_hook"]
+    },
+    {
+      "name": "onCardHover",
+      "description": "UI-level event for whispers and fog intensification.",
+      "trigger": "User hovers a card.",
+      "input": {
+        "sessionId": "string",
+        "roundIndex": "int",
+        "cardId": "string"
+      },
+      "output": {
+        "whisperCue": "optional id to pick a subtle whisper sfx/voice"
+      },
+      "hooks": []
+    },
+    {
+      "name": "onFearSelect",
+      "description": "User selects a fear card in the current round.",
+      "trigger": "User clicks a card during fear phase.",
+      "input": {
+        "sessionId": "string",
+        "roundIndex": "int",
+        "cardId": "string"
+      },
+      "output": {
+        "updatedRound": "round object with fearSelections updated",
+        "phaseComplete": "boolean"
+      },
+      "hooks": ["round_logic_hook", "session_state_hook"]
+    },
+    {
+      "name": "onCloserSelect",
+      "description": "User selects a closer card in the current round.",
+      "trigger": "User clicks a card during closer phase.",
+      "input": {
+        "sessionId": "string",
+        "roundIndex": "int",
+        "cardId": "string"
+      },
+      "output": {
+        "updatedRound": "round object with closerSelections updated",
+        "phaseComplete": "boolean"
+      },
+      "hooks": ["round_logic_hook", "session_state_hook"]
+    },
+    {
+      "name": "onRoundComplete",
+      "description": "Round is finished; update vector scores and prepare transition.",
+      "trigger": "Both fear and closer selections are complete.",
+      "input": {
+        "sessionId": "string",
+        "roundIndex": "int"
+      },
+      "output": {
+        "vectorScores": "updated scores per V1–V8",
+        "isFinalRound": "boolean"
+      },
+      "hooks": ["round_logic_hook", "session_state_hook", "tts_hook"]
+    },
+    {
+      "name": "onTestComplete",
+      "description": "All rounds for the selected mode are complete; build shadow profile and prepare interpretation.",
+      "trigger": "After last round (3 or 6).",
+      "input": {
+        "sessionId": "string"
+      },
+      "output": {
+        "shadowProfile": "structured psychological profile derived from vectorScores",
+        "mode": "normal | deep"
+      },
+      "hooks": ["analysis_hook"]
+    },
+    {
+      "name": "onFreeQuestion",
+      "description": "User asks the mirror a free-form question (text).",
+      "trigger": "User submits a question in the final ritual screen.",
+      "input": {
+        "sessionId": "string",
+        "question": "string"
+      },
+      "output": {
+        "shadowProfile": "existing profile",
+        "question": "string",
+        "omenSeed": "quantum random seed value"
+      },
+      "hooks": ["qrng_hook", "analysis_hook", "omen_hook", "tts_hook"]
+    }
+  ]
+}
