@@ -1,0 +1,108 @@
+{
+  "name": "yoromajo",
+  "description": "Yoru Majo – haunted mirror fortune ritual",
+  "version": "0.1.0",
+  "resources": {
+    "cards": {
+      "basePath": "assets/cards",
+      "ids": [
+        "A1","A2","A3","A4","A5","A6","A7","A8",
+        "B1","B2","B3","B4","B5","B6","B7","B8",
+        "C1","C2","C3","C4","C5","C6","C7","C8",
+        "D1","D2","D3","D4","D5","D6","D7","D8",
+        "E1","E2","E3","E4","E5","E6","E7","E8",
+        "F1","F2","F3","F4","F5","F6","F7","F8"
+      ],
+      "filePattern": "{id}.png",
+      "size": { "width": 1024, "height": 1024 }
+    },
+
+    "visuals": {
+      "backgrounds": {
+        "bathroom": "assets/img/bg_bathroom_tokyo_night_4k.png",
+        "mirror_closeup": "assets/img/bg_mirror_closeup_blur.png"
+      },
+      "effects": {
+        "flash":              "assets/img/effect_card_flash.png",
+        "flash_center":       "assets/img/effect_card_flash_center.png",
+        "flash_blast":        "assets/img/effect_card_flash_blast.png",
+        "flash_expand":       "assets/img/effect_card_flash_expand.png",
+        "flash_ring":         "assets/img/effect_card_flash_ring.png",
+        "flash_ring_reverse": "assets/img/effect_card_flash_ring_reverse.png",
+        "focus_glow":         "assets/img/effect_card_focus_glow.png",
+        "spark_trail":        "assets/img/effect_card_spark_trail.png",
+        "spark_trail_reverse":"assets/img/effect_card_spark_trail_reverse.png",
+        "burst":              "assets/img/effect_card_burst.png",
+        "witch_silhouette":   "assets/img/overlay_witch_silhouette_01.png"
+      }
+    },
+
+    "audio": {
+      "bgMusic": {
+        "main_loop_long": {
+          "file": "assets/audio/bg/bg_music_yoromajo_main_loop_long.mp3",
+          "weight": 2,
+          "durationHintSec": 105
+        },
+        "main_loop": {
+          "file": "assets/audio/bg/bg_music_yoromajo_main_loop.mp3",
+          "weight": 2,
+          "durationHintSec": 45
+        },
+        "rainy_neon": {
+          "file": "assets/audio/bg/bg_music_yoromajo_rainy_neon_loop.mp3",
+          "weight": 1,
+          "durationHintSec": 30
+        },
+        "ritual": {
+          "file": "assets/audio/bg/bg_music_yoromajo_ritual_loop.mp3",
+          "weight": 1,
+          "durationHintSec": 30
+        }
+      },
+
+      "sfx": {
+        "ui_mirror_tap":        "assets/audio/sfx/sfx_ui_mirror_tap.mp3",
+        "card_flash":           "assets/audio/sfx/sfx_card_flash.mp3",
+        "card_flash_center":    "assets/audio/sfx/sfx_card_flash_center.mp3",
+        "card_flash_ring":      "assets/audio/sfx/sfx_card_flash_ring.mp3",
+        "card_flash_ring_rev":  "assets/audio/sfx/sfx_card_flash_ring_reverse.mp3",
+        "card_flash_blast":     "assets/audio/sfx/sfx_card_flash_blast.mp3",
+        "card_focus_glow":      "assets/audio/sfx/sfx_card_focus_glow.mp3",
+        "card_spark_trail":     "assets/audio/sfx/sfx_card_spark_trail.mp3",
+        "card_spark_trail_rev": "assets/audio/sfx/sfx_card_spark_trail_reverse.mp3",
+        "ritual_whisper_hit1":  "assets/audio/sfx/sfx_ritual_whisper_hit1.mp3",
+        "ritual_whisper_hit2":  "assets/audio/sfx/sfx_ritual_whisper_hit2.mp3",
+        "ritual_whisper_hit3":  "assets/audio/sfx/sfx_ritual_whisper_hit3.mp3",
+        "transition_rain_swipe":"assets/audio/sfx/sfx_transition_rain_swipe.mp3"
+      },
+
+      "witchVoice": {
+        "normal": {
+          "basePath": "assets/audio/voice/normal",
+          "categories": {
+            "intro":          ["ym_intro_normal_01.mp3","ym_intro_normal_02.mp3","ym_intro_normal_03.mp3","ym_intro_normal_04.mp3","ym_intro_normal_05.mp3","ym_intro_normal_06.mp3"],
+            "closer":         ["ym_closer_normal_01.mp3","ym_closer_normal_02.mp3","ym_closer_normal_03.mp3","ym_closer_normal_04.mp3","ym_closer_normal_05.mp3","ym_closer_normal_06.mp3"],
+            "entrance":       ["ym_entrance_01.mp3","ym_entrance_02.mp3","ym_entrance_03.mp3","ym_entrance_04.mp3","ym_entrance_05.mp3","ym_entrance_06.mp3"],
+            "fear":           ["ym_fear_normal_01.mp3","ym_fear_normal_02.mp3","ym_fear_normal_03.mp3","ym_fear_normal_04.mp3","ym_fear_normal_05.mp3","ym_fear_normal_06.mp3"],
+            "interpret_intro":["ym_interpret_intro_01.mp3","ym_interpret_intro_02.mp3","ym_interpret_intro_03.mp3","ym_interpret_intro_04.mp3","ym_interpret_intro_05.mp3","ym_interpret_intro_06.mp3","ym_interpret_intro_07.mp3","ym_interpret_intro_08.mp3"],
+            "interpret_outro":["ym_interpret_outro_01.mp3","ym_interpret_outro_02.mp3","ym_interpret_outro_03.mp3","ym_interpret_outro_04.mp3","ym_interpret_outro_05.mp3","ym_interpret_outro_06.mp3"],
+            "omen_outro":     ["ym_omen_outro_01.mp3","ym_omen_outro_02.mp3","ym_omen_outro_03.mp3","ym_omen_outro_04.mp3","ym_omen_outro_05.mp3","ym_omen_outro_06.mp3"],
+            "reveal":         ["ym_reveal_01.mp3","ym_reveal_02.mp3","ym_reveal_03.mp3","ym_reveal_04.mp3","ym_reveal_05.mp3","ym_reveal_06.mp3"],
+            "round":          ["ym_round_normal_01.mp3","ym_round_normal_02.mp3","ym_round_normal_03.mp3","ym_round_normal_04.mp3","ym_round_normal_05.mp3","ym_round_normal_06.mp3"]
+          }
+        },
+        "deep": {
+          "basePath": "assets/audio/voice/deep",
+          "categories": {
+            "intro":          ["ym_deep_intro_01.mp3","ym_deep_intro_02.mp3","ym_deep_intro_03.mp3","ym_deep_intro_04.mp3","ym_deep_intro_05.mp3","ym_deep_intro_06.mp3"],
+            "closer":         ["ym_deep_closer_01.mp3","ym_deep_closer_02.mp3","ym_deep_closer_03.mp3","ym_deep_closer_04.mp3","ym_deep_closer_05.mp3","ym_deep_closer_06.mp3"],
+            "fear":           ["ym_deep_fear_01.mp3","ym_deep_fear_02.mp3","ym_deep_fear_03.mp3","ym_deep_fear_04.mp3","ym_deep_fear_05.mp3","ym_deep_fear_06.mp3"],
+            "interpret_intro":["ym_deep_interpret_intro_01.mp3","ym_deep_interpret_intro_02.mp3","ym_deep_interpret_intro_03.mp3","ym_deep_interpret_intro_04.mp3","ym_deep_interpret_intro_05.mp3","ym_deep_interpret_intro_06.mp3"],
+            "outro":          ["ym_deep_outro_01.mp3","ym_deep_outro_02.mp3","ym_deep_outro_03.mp3","ym_deep_outro_04.mp3","ym_deep_outro_05.mp3","ym_deep_outro_06.mp3"]
+          }
+        }
+      }
+    }
+  }
+}
