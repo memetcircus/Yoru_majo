@@ -1,0 +1,406 @@
+{
+  "name": "Yoru Majo – Audio Pipeline Spec",
+  "version": "0.1.0",
+  "description": "Defines how bg music, SFX, and Yoru Majo’s static/dynamic voice are routed and triggered for Normal and Deep modes.",
+
+  "domain": "audio_pipeline",
+
+  "resourcesRef": {
+    "file": "yorumajo_resources.json",
+    "paths": {
+      "cards": "resources.cards",
+      "visuals": "resources.visuals",
+      "audio": "resources.audio"
+    }
+  },
+
+  "audioEngine": {
+    "voice": {
+      "provider": "elevenlabs",
+      "envVar": "ELEVENLABS_API_KEY",
+      "voiceId": "ixQOoVafsRhqxWCg2Wc8",
+      "model": "eleven_multilingual_v3",
+      "format": "audio/mpeg",
+      "defaultParams": {
+        "stability": 0.4,
+        "similarity_boost": 0.8,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "playback": {
+        "speedMultiplier": 1.1,
+        "normalizeVolume": true
+      }
+    },
+    "bgMusic": {
+      "channel": "bgm",
+      "duckOnVoice": true,
+      "loopByDefault": true
+    },
+    "sfx": {
+      "channel": "sfx",
+      "concurrentLimit": 4
+    }
+  },
+
+  "channels": {
+    "voice_main": {
+      "type": "voice",
+      "spatial": {
+        "mode": "3d",
+        "defaultPan": 0.0,
+        "defaultDepth": 0.2,
+        "reverbPreset": "small_glass_room"
+      }
+    },
+    "voice_demon_layer": {
+      "type": "voice",
+      "enabled": true,
+      "spatial": {
+        "mode": "3d",
+        "defaultPan": 0.0,
+        "defaultDepth": 0.9,
+        "reverbPreset": "distant_muffled",
+        "gain": 0.3
+      }
+    },
+    "bgm": {
+      "type": "music",
+      "spatial": {
+        "mode": "stereo",
+        "reverbPreset": "none"
+      }
+    },
+    "sfx": {
+      "type": "sfx",
+      "spatial": {
+        "mode": "2d",
+        "reverbPreset": "none"
+      }
+    }
+  },
+
+  "voiceSets": {
+    "normal": {
+      "basePathRef": "resources.audio.witchVoice.normal.basePath",
+      "categories": {
+        "entrance": "resources.audio.witchVoice.normal.categories.entrance",
+        "intro": "resources.audio.witchVoice.normal.categories.intro",
+        "fear": "resources.audio.witchVoice.normal.categories.fear",
+        "closer": "resources.audio.witchVoice.normal.categories.closer",
+        "round": "resources.audio.witchVoice.normal.categories.round",
+        "interpret_intro": "resources.audio.witchVoice.normal.categories.interpret_intro",
+        "interpret_outro": "resources.audio.witchVoice.normal.categories.interpret_outro",
+        "omen_outro": "resources.audio.witchVoice.normal.categories.omen_outro",
+        "reveal": "resources.audio.witchVoice.normal.categories.reveal"
+      }
+    },
+    "deep": {
+      "basePathRef": "resources.audio.witchVoice.deep.basePath",
+      "categories": {
+        "intro": "resources.audio.witchVoice.deep.categories.intro",
+        "fear": "resources.audio.witchVoice.deep.categories.fear",
+        "closer": "resources.audio.witchVoice.deep.categories.closer",
+        "interpret_intro": "resources.audio.witchVoice.deep.categories.interpret_intro",
+        "outro": "resources.audio.witchVoice.deep.categories.outro"
+      }
+    }
+  },
+
+  "bgmPools": {
+    "menu": {
+      "items": [
+        "resources.audio.bgMusic.main_loop",
+        "resources.audio.bgMusic.rainy_neon"
+      ],
+      "selection": "qrng_weighted"
+    },
+    "ritual": {
+      "items": [
+        "resources.audio.bgMusic.main_loop_long",
+        "resources.audio.bgMusic.ritual"
+      ],
+      "selection": "qrng_weighted"
+    }
+  },
+
+  "sfxMap": {
+    "mirror_tap": "resources.audio.sfx.ui_mirror_tap",
+    "card_flash": "resources.audio.sfx.card_flash",
+    "card_flash_center": "resources.audio.sfx.card_flash_center",
+    "card_flash_ring": "resources.audio.sfx.card_flash_ring",
+    "card_flash_ring_reverse": "resources.audio.sfx.card_flash_ring_rev",
+    "card_flash_blast": "resources.audio.sfx.card_flash_blast",
+    "card_focus_glow": "resources.audio.sfx.card_focus_glow",
+    "card_spark_trail": "resources.audio.sfx.card_spark_trail",
+    "card_spark_trail_reverse": "resources.audio.sfx.card_spark_trail_rev",
+    "ritual_whisper_1": "resources.audio.sfx.ritual_whisper_hit1",
+    "ritual_whisper_2": "resources.audio.sfx.ritual_whisper_hit2",
+    "ritual_whisper_3": "resources.audio.sfx.ritual_whisper_hit3",
+    "transition_rain_swipe": "resources.audio.sfx.transition_rain_swipe"
+  },
+
+  "modeConfig": {
+    "normal": {
+      "roundCount": 3,
+      "voiceSet": "normal"
+    },
+    "deep": {
+      "roundCount": 6,
+      "voiceSet": "deep"
+    }
+  },
+
+  "eventRouting": {
+    "app_start": {
+      "bgm": {
+        "pool": "menu",
+        "play": "loop_if_not_playing"
+      },
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.entrance",
+        "selection": "random"
+      }
+    },
+
+    "mode_selected_normal": {
+      "bgm": {
+        "pool": "ritual",
+        "play": "crossfade_from_current"
+      },
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.entrance",
+        "selection": "random"
+      }
+    },
+
+    "mode_selected_deep": {
+      "bgm": {
+        "pool": "ritual",
+        "play": "crossfade_from_current"
+      },
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.entrance",
+        "selection": "random"
+      }
+    },
+
+    "round_start": {
+      "params": {
+        "mode": "normal|deep",
+        "roundIndex": 1
+      },
+      "routingRules": {
+        "normal": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "normal.round",
+            "selection": "random"
+          }
+        },
+        "deep": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "deep.intro",
+            "selection": "by_round_index"
+          }
+        }
+      }
+    },
+
+    "phase_fear_start": {
+      "params": {
+        "mode": "normal|deep"
+      },
+      "routingRules": {
+        "normal": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "normal.fear",
+            "selection": "random"
+          }
+        },
+        "deep": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "deep.fear",
+            "selection": "random"
+          }
+        }
+      }
+    },
+
+    "phase_closer_start": {
+      "params": {
+        "mode": "normal|deep"
+      },
+      "routingRules": {
+        "normal": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "normal.closer",
+            "selection": "random"
+          }
+        },
+        "deep": {
+          "voice": {
+            "channel": "voice_main",
+            "category": "deep.closer",
+            "selection": "random"
+          }
+        }
+      }
+    },
+
+    "card_hover": {
+      "sfx": {
+        "channel": "sfx",
+        "id": "ritual_whisper_1",
+        "strategy": "random_from_set",
+        "set": [
+          "ritual_whisper_1",
+          "ritual_whisper_2",
+          "ritual_whisper_3"
+        ],
+        "cooldownMs": 600
+      }
+    },
+
+    "card_select_fear": {
+      "sfx": {
+        "channel": "sfx",
+        "id": "card_flash",
+        "play": "once"
+      }
+    },
+
+    "card_select_closer": {
+      "sfx": {
+        "channel": "sfx",
+        "id": "card_focus_glow",
+        "play": "once"
+      }
+    },
+
+    "round_complete": {
+      "bgm": {
+        "action": "duck_temporarily",
+        "amountDb": -6,
+        "durationMs": 1500
+      },
+      "sfx": {
+        "channel": "sfx",
+        "id": "transition_rain_swipe",
+        "play": "once"
+      }
+    },
+
+    "test_completed_normal": {
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.interpret_intro",
+        "selection": "random"
+      }
+    },
+
+    "test_completed_deep": {
+      "voice": {
+        "channel": "voice_main",
+        "category": "deep.interpret_intro",
+        "selection": "random"
+      }
+    },
+
+    "analysis_ready": {
+      "description": "Triggered after analysis_hook finishes in interpretation_omen spec. Next step is dynamic TTS.",
+      "dynamicTTS": {
+        "hook": "tts_hook",
+        "channel": "voice_main",
+        "textSource": "analysis.reading_paragraphs_joined",
+        "postEffects": {
+          "panMotion": {
+            "enabled": true,
+            "startPan": -0.3,
+            "endPan": 0.0
+          },
+          "depthMotion": {
+            "enabled": true,
+            "startDepth": 0.4,
+            "endDepth": 0.2
+          }
+        }
+      }
+    },
+
+    "analysis_outro": {
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.interpret_outro",
+        "selection": "random"
+      }
+    },
+
+    "omen_intro": {
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.reveal",
+        "selection": "random"
+      }
+    },
+
+    "omen_ready": {
+      "description": "Triggered after omen_hook returns omen_text.",
+      "dynamicTTS": {
+        "hook": "tts_hook",
+        "channel": "voice_main",
+        "textSource": "omen.omen_text",
+        "postEffects": {
+          "panMotion": {
+            "enabled": true,
+            "startPan": 0.2,
+            "endPan": 0.0
+          },
+          "depthMotion": {
+            "enabled": true,
+            "startDepth": 0.5,
+            "endDepth": 0.1
+          }
+        }
+      }
+    },
+
+    "omen_outro": {
+      "voice": {
+        "channel": "voice_main",
+        "category": "normal.omen_outro",
+        "selection": "random"
+      }
+    }
+  },
+
+  "hooks": {
+    "ttsHook": {
+      "id": "tts_hook",
+      "description": "Given plain text and optional style hints, calls ElevenLabs TTS and returns an audio URL/buffer.",
+      "input": {
+        "text": "string",
+        "voiceId": "string (optional override)",
+        "model": "string (optional override)",
+        "speedMultiplier": "number (optional)",
+        "spatialHint": {
+          "panStart": "number",
+          "panEnd": "number",
+          "depthStart": "number",
+          "depthEnd": "number"
+        }
+      },
+      "output": {
+        "audioUrl": "string",
+        "durationMs": "number"
+      }
+    }
+  }
+}

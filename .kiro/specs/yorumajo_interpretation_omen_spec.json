@@ -183,11 +183,11 @@
   },
 
   "llm": {
-    "engine": "gemini-2.5-flash-or-openai-gpt-family",
-    "endpointHint": "backend service deployed on Cloud Run",
+    "engine": "gemini-3.0-flash",
+    "endpointHint": "Cloud Run backend using Gemini API",
     "envVars": {
       "google": "GEMINI_API_KEY",
-      "openai": "OPENAI_API_KEY"
+      "googleProjectId": "GOOGLE_PROJECT_ID"
     },
     "prompts": {
       "analysisSystem": "You are the silent scribe of a haunted mirror ritual, turning Szondi-style face preferences into a poetic, psychologically coherent reading. You must never sound clinical; instead, sound like an old, precise occult analyst who has watched people repeat the same patterns for centuries. You do NOT speak as the witch; you are the scribe behind her.",
@@ -198,7 +198,6 @@
 
   "qrng": {
     "source": "ANU_QRNG",
-    "envVar": "QRNG_API_KEY",
     "hook": "qrng_hook",
     "strategy": {
       "batchSize": 100,
