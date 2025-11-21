@@ -1,0 +1,72 @@
+{
+  "name": "elevenlabs_mcp",
+  "version": "0.1.0",
+  "description": "MCP server for ElevenLabs TTS, used by Yoru Majo to synthesize witch voice lines (dynamic TTS).",
+
+  "type": "http",
+  "baseUrl": "https://api.elevenlabs.io",
+
+  "envVars": {
+    "apiKey": "ELEVENLABS_API_KEY"
+  },
+
+  "usedByHooks": [
+    "tts_hook"
+  ],
+
+  "headers": {
+    "xi-api-key": "${ELEVENLABS_API_KEY}",
+    "Content-Type": "application/json"
+  },
+
+  "tools": [
+    {
+      "name": "generate_tts",
+      "description": "Generate witch voice audio using ElevenLabs v3 for a given text line.",
+      "method": "POST",
+      "path": "/v1/text-to-speech/{voice_id}",
+      "pathParams": {
+        "voice_id": {
+          "type": "string",
+          "description": "ElevenLabs voice ID (e.g. ixQOoVafsRhqxWCg2Wc8 for Yoru Majo)."
+        }
+      },
+      "query": {},
+      "bodySchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The witch line to synthesize (already formatted with whisper-style punctuation)."
+          },
+          "model_id": {
+            "type": "string",
+            "default": "eleven_multilingual_v3"
+          },
+          "voice_settings": {
+            "type": "object",
+            "description": "Optional overrides for ElevenLabs voice tuning.",
+            "properties": {
+              "stability": { "type": "number", "default": 0.4 },
+              "similarity_boost": { "type": "number", "default": 0.8 },
+              "style": { "type": "number", "default": 0.0 },
+              "use_speaker_boost": { "type": "boolean", "default": true }
+            }
+          }
+        },
+        "required": ["text"]
+      },
+      "expectedResponse": {
+        "contentType": "audio/mpeg",
+        "description": "Raw MP3 audio bytes containing the synthesized witch line."
+      }
+    }
+  ],
+
+  "implementationNotes": [
+    "The tts_hook should call this MCP tool when dynamicText is provided instead of using a static mp3.",
+    "voice_id must be ixQOoVafsRhqxWCg2Wc8 for the Yoru Majo persona, unless overridden for testing.",
+    "The MCP server should stream or buffer the MP3 bytes and return an accessible URL or binary to the backend.",
+    "Do not log or expose ELEVENLABS_API_KEY; it is passed only via headers."
+  ]
+}
