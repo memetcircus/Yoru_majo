@@ -1,0 +1,53 @@
+{
+  "name": "Yoru Majo – Omen Hook",
+  "id": "omen_hook",
+  "version": "0.1.0",
+  "description": "Uses QRNG + omen templates + LLM to generate the final witch omen text.",
+
+  "provider": "backend",
+  "domain": "omen_generation",
+
+  "usesSpecs": [
+    "yorumajo_interpretation_omen_spec.json"
+  ],
+
+  "envVars": {
+    "google": "GEMINI_API_KEY",
+    "googleProjectId": "GOOGLE_PROJECT_ID"
+  },
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "shadow_title": { "type": "string" },
+      "personality_digest": { "type": "string" },
+      "user_question": {
+        "type": "string",
+        "description": "Free-form question posed to the mirror. May be empty if no question."
+      },
+      "qrng_value": {
+        "type": "integer",
+        "description": "Quantum random value in [0, 255] from qrng_hook."
+      }
+    },
+    "required": ["shadow_title", "personality_digest", "qrng_value"]
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "omen_text": { "type": "string" },
+      "chosen_template_id": { "type": "string" },
+      "qrng_value_used": { "type": "integer" }
+    },
+    "required": ["omen_text", "chosen_template_id", "qrng_value_used"]
+  },
+
+  "implementationNotes": [
+    "Map qrng_value to an omen template using the qrngMapping rules in yoromajo_interpretation_omen_spec.json (mod templates.length, then adjust by tone weights).",
+    "Build the omenUserTemplate prompt with shadow_title, personality_digest, user_question, omen_template, and qrng_context derived from qrng_value.",
+    "Use Gemini (gemini-3.0-flash) to generate a short omen (<= ~80 words), then speak it via the tts_hook.",
+    "Do not allow the LLM to output medical, legal, or financial advice; keep content within symbolic, metaphorical omen space.",
+    "Return the textual omen, not the audio URL; the caller can then request TTS via tts_hook."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Yoru Majo – QRNG Hook",
+  "id": "qrng_hook",
+  "version": "0.1.0",
+  "description": "Gets quantum random numbers from ANU QRNG API with caching and safe fallback.",
+
+  "provider": "backend",
+  "domain": "randomness",
+
+  "usesSpecs": [
+    "yorumajo_interpretation_omen_spec.json"
+  ],
+
+  "api": {
+    "endpoint": "https://qrng.anu.edu.au/API/jsonI.php",
+    "params": {
+      "type": "uint8"
+    },
+    "rateLimit": "1 request per minute (per IP recommended by ANU QRNG docs)"
+  },
+
+  "cacheStrategy": {
+    "batchSize": 100,
+    "refillThreshold": 10,
+    "valueRange": [0, 255],
+    "threadSafety": "Use a lock or equivalent to avoid race conditions in concurrent requests.",
+    "fallback": "If cache is empty and API fails, fallback to pseudo-random from a secure PRNG."
+  },
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "type": "integer",
+        "description": "Number of quantum values requested. Typically 1.",
+        "default": 1
+      }
+    }
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "values": {
+        "type": "array",
+        "items": { "type": "integer" },
+        "description": "Array of quantum (or fallback) random integers in [0, 255]."
+      },
+      "source": {
+        "type": "string",
+        "enum": ["qrng_cache", "qrng_live", "pseudo_random_fallback"],
+        "description": "Indicates whether values came from cache, new API call, or local fallback."
+      }
+    },
+    "required": ["values", "source"]
+  },
+
+  "implementationNotes": [
+    "Use a reusable in-memory cache shared across requests if possible (e.g. global variable in Cloud Run container).",
+    "When cache length <= refillThreshold, asynchronously fetch a new batch of batchSize from ANU QRNG API.",
+    "Do not block the request on refill if there are still cached values; refill can be background.",
+    "Return values in FIFO order to smooth out distribution.",
+    "If both cache and API fail, log a warning and use a cryptographically secure PRNG as a last resort."
+  ]
+}

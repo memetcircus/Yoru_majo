@@ -1,0 +1,90 @@
+{
+  "name": "Yoru Majo – Analysis Hook",
+  "id": "analysis_hook",
+  "version": "0.1.0",
+  "description": "Takes Szondi-style selections, computes factor scores, and calls LLM for the psychological reading.",
+
+  "provider": "backend",
+  "domain": "analysis",
+
+  "usesSpecs": [
+    "yorumajo_interpretation_omen_spec.json"
+  ],
+
+  "envVars": {
+    "google": "GEMINI_API_KEY",
+    "googleProjectId": "GOOGLE_PROJECT_ID"
+  },
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": ["normal", "deep"]
+      },
+      "selections": {
+        "type": "array",
+        "description": "Per-round card selections with like/dislike/phase info.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "roundIndex": { "type": "integer" },
+            "deckId": { "type": "string" },
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cardId": { "type": "string" },
+                  "tag": { "type": "string", "enum": ["fear", "closer"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "required": ["mode", "selections"]
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "shadow_title": { "type": "string" },
+      "reading_paragraphs": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "ritual_hint": { "type": "string" },
+      "personality_digest": {
+        "type": "string",
+        "description": "Short single-paragraph digest used later by omen_hook."
+      },
+      "factorScores": {
+        "type": "object",
+        "description": "Computed F1–F8 scores.",
+        "additionalProperties": { "type": "number" }
+      },
+      "derivedFlags": {
+        "type": "object",
+        "description": "Contradictions, compensations, etc. as defined in the spec."
+      }
+    },
+    "required": [
+      "shadow_title",
+      "reading_paragraphs",
+      "ritual_hint",
+      "personality_digest",
+      "factorScores"
+    ]
+  },
+
+  "implementationNotes": [
+    "Use the factor mapping and scoring rules from yoromajo_interpretation_omen_spec.json (weights for light/dark decks).",
+    "Build the structured JSON prompt for Gemini as described in the spec (analysisSystem + analysisUserTemplate).",
+    "Ensure the LLM returns strictly JSON with fields {shadow_title, reading_paragraphs, ritual_hint}. Parse safely.",
+    "Compute personality_digest from factorScores + derivedFlags; keep it short and in plain text.",
+    "Return everything as a single object to be stored in session_state and later consumed by omen_hook."
+  ]
+}

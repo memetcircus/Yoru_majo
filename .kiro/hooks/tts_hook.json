@@ -1,0 +1,80 @@
+{
+  "name": "Yoru Majo – TTS Hook",
+  "id": "tts_hook",
+  "version": "0.1.0",
+  "description": "Central hook for playing witch voice lines (static clips and dynamic TTS with ElevenLabs).",
+
+  "provider": "backend",
+  "domain": "audio_tts",
+
+  "usesSpecs": [
+    "yorumajo_audio_pipeline.spec.json",
+    "yorumajo_mirror_ui_spec.json",
+    "yorumajo_interpretation_omen_spec.json"
+  ],
+
+  "envVars": {
+    "elevenlabs": "ELEVENLABS_API_KEY"
+  },
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": ["normal", "deep"],
+        "description": "Game mode, used to pick correct voice category and folder."
+      },
+      "category": {
+        "type": "string",
+        "description": "Voice event category, e.g. intro, fear, closer, round, entrance, interpret_intro, interpret_outro, omen_intro, omen_outro, deep_intro, deep_outro."
+      },
+      "variantIndex": {
+        "type": "integer",
+        "description": "Optional. If provided, selects a specific pre-recorded variant (0-based index)."
+      },
+      "dynamicText": {
+        "type": "string",
+        "description": "If present, generate new TTS from this text instead of using a static mp3 file."
+      },
+      "playbackOptions": {
+        "type": "object",
+        "description": "Optional overrides for speed/volume/panning.",
+        "properties": {
+          "playbackRate": { "type": "number" },
+          "volume": { "type": "number" }
+        }
+      }
+    },
+    "required": ["category"]
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "audioUrl": {
+        "type": "string",
+        "description": "URL (or relative path) to the generated or selected audio file."
+      },
+      "sourceType": {
+        "type": "string",
+        "enum": ["static", "dynamic"],
+        "description": "Whether this came from a pre-recorded clip or new TTS synthesis."
+      },
+      "metadata": {
+        "type": "object",
+        "description": "Optional extra information (duration, category, usedVariant, etc.)."
+      }
+    },
+    "required": ["audioUrl", "sourceType"]
+  },
+
+  "implementationNotes": [
+    "If dynamicText is provided, use ElevenLabs TTS with voiceId ixQOoVafsRhqxWCg2Wc8 and model eleven_multilingual_v3.",
+    "If dynamicText is null, route to the static file paths declared in yoromajo_audio_pipeline.spec.json under audio.witchVoice.normal/deep.categories.",
+    "Normal mode clips live under assets/audio/voice/normal, deep mode under assets/audio/voice/deep.",
+    "Use ELEVENLABS_API_KEY from environment variables; never hard-code it.",
+    "Return a URL or relative path that the frontend can play with Web Audio.",
+    "Frontend is responsible for spatialization; this hook just returns the audio asset."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Yoru Majo – Session State Hook",
+  "id": "session_state_hook",
+  "version": "0.1.0",
+  "description": "Stores and retrieves per-session state: mode, rounds, selections, analysis results.",
+
+  "provider": "backend",
+  "domain": "session_state",
+
+  "storage": {
+    "recommendation": "Use a document store (e.g. Firestore) keyed by sessionId or a signed token.",
+    "ttlMinutes": 60,
+    "fields": [
+      "mode",
+      "roundIndex",
+      "currentDeck",
+      "roundSelections",
+      "allSelections",
+      "factorScores",
+      "derivedFlags",
+      "shadow_title",
+      "personality_digest"
+    ]
+  },
+
+  "operations": [
+    "init",
+    "update",
+    "get",
+    "finalize"
+  ],
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["init", "update", "get", "finalize"]
+      },
+      "sessionId": {
+        "type": "string"
+      },
+      "payload": {
+        "type": "object",
+        "description": "Partial or full state fields to write during update/init."
+      }
+    },
+    "required": ["operation", "sessionId"]
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "sessionId": { "type": "string" },
+      "state": {
+        "type": "object",
+        "description": "Full merged view of current state after operation."
+      }
+    },
+    "required": ["sessionId", "state"]
+  },
+
+  "implementationNotes": [
+    "On init, create a new document with mode, roundIndex=0, empty selections, and timestamps.",
+    "On update, shallow-merge the payload into the existing document.",
+    "On get, return the whole state object; if not found, signal an error to the caller.",
+    "On finalize, mark session as completed and optionally reduce TTL.",
+    "This hook must not call LLM or TTS; it only manages persistence."
+  ]
+}

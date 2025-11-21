@@ -1,0 +1,97 @@
+{
+  "name": "Yoru Majo – Round Logic Hook",
+  "id": "round_logic_hook",
+  "version": "0.1.0",
+  "description": "Implements Szondi-style round logic: deck order, selections, phase transitions, and scoring events.",
+
+  "provider": "backend",
+  "domain": "game_core",
+
+  "usesSpecs": [
+    "yorumajo_game_core.spec.json",
+    "yorumajo_interpretation_omen_spec.json"
+  ],
+
+  "input": {
+    "type": "object",
+    "properties": {
+      "sessionId": {
+        "type": "string",
+        "description": "Identifier for the current ritual session."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["normal", "deep"],
+        "description": "Game mode selected by the user."
+      },
+      "event": {
+        "type": "string",
+        "enum": [
+          "startGame",
+          "startRound",
+          "selectFearCard",
+          "selectCloserCard",
+          "completeRound"
+        ],
+        "description": "Round-level event coming from the frontend."
+      },
+      "payload": {
+        "type": "object",
+        "description": "Event-specific data.",
+        "properties": {
+          "roundIndex": { "type": "integer" },
+          "deckId": { "type": "string", "description": "A, B, C, D, E, or F" },
+          "cardId": { "type": "string", "description": "e.g. A3, F7" },
+          "phase": { "type": "string", "enum": ["fear", "closer"] }
+        }
+      }
+    },
+    "required": ["sessionId", "mode", "event"]
+  },
+
+  "output": {
+    "type": "object",
+    "properties": {
+      "nextState": {
+        "type": "object",
+        "description": "Updated logical state of the game core.",
+        "properties": {
+          "roundIndex": { "type": "integer" },
+          "phase": { "type": "string", "enum": ["fear", "closer", "doneRound", "doneGame"] },
+          "deckId": { "type": "string" },
+          "selections": {
+            "type": "array",
+            "description": "Current selections in this round (fear/closer).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cardId": { "type": "string" },
+                "tag": { "type": "string", "enum": ["fear", "closer"] }
+              }
+            }
+          }
+        }
+      },
+      "eventsToTrigger": {
+        "type": "array",
+        "description": "High-level events for UI or analysis pipeline.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "event": { "type": "string" },
+            "payload": { "type": "object" }
+          }
+        }
+      }
+    },
+    "required": ["nextState"]
+  },
+
+  "implementationNotes": [
+    "Use yoromajo_game_core.spec.json to drive deck ordering for normal vs deep mode (A–C vs A–F).",
+    "Enforce that each round must collect exactly 2 fear and 2 closer selections before phase transitions.",
+    "When all required rounds are complete, emit a testCompleted event with full selections summary, ready for analysis_hook.",
+    "Round-level randomization of which 8 cards appear should follow the factor/deck mapping in yoromajo_interpretation_omen_spec.json.",
+    "This hook should not perform LLM calls; it only manages deterministic game logic."
+  ]
+}
