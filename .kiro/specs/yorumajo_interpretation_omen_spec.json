@@ -1,7 +1,7 @@
 {
   "name": "Yoru Majo – Interpretation & Omen Spec",
-  "version": "0.1.0",
-  "description": "Maps 48-card Szondi-style selections into shadow factors, calls LLM for analysis, and generates a final omen using QRNG.",
+  "version": "0.2.0",
+  "description": "Maps 48-card Szondi-style selections into shadow factors, calls LLM for analysis, produces a persona snapshot + deeper reading, and generates final omens using QRNG.",
 
   "domain": "analysis_and_omen",
 
@@ -182,6 +182,19 @@
     }
   },
 
+  "personaSnapshot": {
+    "purpose": "Generate a single, card-style headline + short paragraph that feels like the player’s ‘Szondi card’ for this session.",
+    "outputShape": {
+      "persona_snapshot_title": "Short, punchy title (max 8 words) like a fortune-card headline.",
+      "persona_snapshot_text": "One compact paragraph (~90–160 words) in second person, dark and atmospheric but not clinical, summarising the main drives, fears and patterns."
+    },
+    "styleNotes": [
+      "Tone is occult and slightly horror-flavoured, not dry psychology.",
+      "The text should feel close to the Turkish Szondi-card examples: immediately recognisable, concrete, and a little eerie.",
+      "Sentences must be read aloud by the witch at ~1.3–1.4x speed, so avoid very long or tangled sentences."
+    ]
+  },
+
   "llm": {
     "engine": "gemini-3.0-flash",
     "endpointHint": "Cloud Run backend using Gemini API",
@@ -190,8 +203,8 @@
       "googleProjectId": "GOOGLE_PROJECT_ID"
     },
     "prompts": {
-      "analysisSystem": "You are the silent scribe of a haunted mirror ritual, turning Szondi-style face preferences into a poetic, psychologically coherent reading. You must never sound clinical; instead, sound like an old, precise occult analyst who has watched people repeat the same patterns for centuries. You do NOT speak as the witch; you are the scribe behind her.",
-      "analysisUserTemplate": "You are given a user’s card choices across multiple rounds of a Szondi-like test.\n\nData:\n- Mode: {{mode}} (normal|deep)\n- Raw selections per round: {{selections_json}}\n- Factor scores (F1–F8, normalized -1.0 to 1.0): {{factor_scores_json}}\n- Derived flags: {{derived_flags_json}}\n\nWrite:\n1) A short shadow title (max 6 words).\n2) A 2–3 paragraph psychological reading (max ~350 words) in second person (‘you’), combining:\n   - surface pattern (A–C decks)\n   - shadow pulls (D–F decks, if present)\n   - any contradictions (e.g. ‘you reject strict authority but choose it in darkness’).\n3) A tiny ritual/action suggestion (1–2 sentences, grounded, not magical, but in occult language).\n\nStyle:\n- Dark, poetic, but coherent.\n- No diagnosis words, no DSM, no clinical labels.\n- Do NOT include the factor names (F1… F8). Work only with their meanings.\n- Output strictly in JSON with fields: shadow_title, reading_paragraphs (array of strings), ritual_hint.",
+      "analysisSystem": "You are the silent scribe of a haunted mirror ritual, turning Szondi-style face preferences into a poetic, psychologically coherent reading. You never sound like a modern clinician; instead, you sound like an old, precise occult analyst who has watched people repeat the same patterns for centuries. You do NOT speak as the witch; you are the scribe behind her. Your words will be shown as text, and part of them (the persona snapshot) will be read aloud by the witch.",
+      "analysisUserTemplate": "You are given a user’s card choices across multiple rounds of a Szondi-like test. You must produce both a short card-style persona snapshot (for the player-facing scorecard) and a deeper psychological reading.\n\nData:\n- Mode: {{mode}} (normal|deep)\n- Raw selections per round: {{selections_json}}\n- Factor scores (F1–F8, normalized -1.0 to 1.0): {{factor_scores_json}}\n- Derived flags: {{derived_flags_json}}\n\nWrite JSON with the following fields:\n1) persona_snapshot_title: short card headline (max 8 words) that the witch can speak, e.g. ‘You are tired of false authority.’\n2) persona_snapshot_text: one compact paragraph (~90–160 words) in second person (‘you’), dark and atmospheric, summarising the main drives, fears, and contradictions. This should feel like a pop-psychology Szondi card, not a diagnostic report. It must be easy to read aloud.\n3) shadow_title: a short, slightly more technical shadow title (max 6 words) for internal use.\n4) reading_paragraphs: a 2–3 paragraph deeper psychological reading (max ~350 words total) in second person, combining:\n   - surface pattern (A–C decks)\n   - shadow pulls (D–F decks, if present)\n   - any contradictions (e.g. ‘you reject strict authority but choose it in darkness’).\n5) ritual_hint: a tiny ritual/action suggestion (1–2 sentences, grounded, not magical, but in occult language).\n6) personality_digest: one short paragraph (~60–100 words) summarising the user’s pattern for use in the omen prompt.\n\nStyle:\n- Dark, poetic, but coherent and concrete.\n- No diagnosis words, no DSM, no clinical labels.\n- Do NOT include the factor names (F1… F8). Work only with their meanings.\n- Respond ONLY with valid JSON containing these fields.",
       "omenUserTemplate": "You are designing a final omen spoken by a haunted mirror witch.\n\nInputs:\n- Shadow title: {{shadow_title}}\n- Short personality digest: {{personality_digest}}\n- User’s free-form question: {{user_question}}\n- Omen template: {{omen_template}}\n- Quantum seed info: {{qrng_context}}\n\nWrite:\n- A single short omen (max 80 words) that feels like a curse, warning, or difficult blessing.\n- It must respect the omen template structure.\n- It must feel specific to the user’s pattern and question.\n\nReturn JSON: { \"omen_text\": \"...\" }"
     }
   },
@@ -261,26 +274,36 @@
   "pipelines": {
     "normalMode": {
       "id": "pipeline_normal",
-      "description": "3-round analysis and omen pipeline.",
+      "description": "3-round analysis pipeline. Produces factor scores, shadow profile, persona snapshot and deeper reading. Final omen is triggered later when the user asks a question.",
       "steps": [
         "collectSelections",
         "computeFactorScores",
         "buildShadowProfileSummary",
         "callAnalysisHook",
-        "callOmenHook",
-        "returnResultToFrontend"
+        "storeProfileInSession",
+        "returnProfileAndSnapshotToFrontend"
       ]
     },
     "deepMode": {
       "id": "pipeline_deep",
-      "description": "6-round surface + shadow analysis with stronger weight on dark decks.",
+      "description": "6-round surface + shadow analysis with stronger weight on dark decks. Produces factor scores, shadow profile, persona snapshot and deeper reading. Final omen is triggered later when the user asks a question.",
       "steps": [
         "collectSelections",
         "computeFactorScoresWithDarkWeights",
         "buildShadowProfileSummaryWithTension",
         "callAnalysisHook",
+        "storeProfileInSession",
+        "returnProfileAndSnapshotToFrontend"
+      ]
+    },
+    "finalOmen": {
+      "id": "pipeline_final_omen",
+      "description": "Takes stored profile + QRNG + a validated user question and generates a final omen. Used both for the first post-scorecard question and subsequent free witch chat, but only when the query is classified as relevant.",
+      "steps": [
+        "loadProfileFromSession",
+        "fetchQrngValueViaHook",
         "callOmenHook",
-        "returnResultToFrontend"
+        "returnOmenToFrontend"
       ]
     }
   },
@@ -288,22 +311,25 @@
   "hooks": {
     "analysisHook": {
       "id": "analysis_hook",
-      "description": "Takes deck selections and factor scores, calls LLM, returns {shadow_title, reading_paragraphs, ritual_hint}.",
+      "description": "Takes deck selections and factor scores, calls LLM, returns persona snapshot + deeper reading + digest.",
       "input": {
         "mode": "normal|deep",
         "selections": "per-round cards with like/dislike/phase info",
-        "factorScores": "F1–F8 numeric map"
+        "factorScores": "F1–F8 numeric map",
+        "derivedFlags": "extra info like contradictions, compensations, tensions"
       },
       "output": {
+        "persona_snapshot_title": "string",
+        "persona_snapshot_text": "string",
         "shadow_title": "string",
         "reading_paragraphs": "string[]",
         "ritual_hint": "string",
-        "personality_digest": "short single paragraph summary for omen prompt"
+        "personality_digest": "string"
       }
     },
     "omenHook": {
       "id": "omen_hook",
-      "description": "Uses QRNG + templates + LLM to generate final omen text.",
+      "description": "Uses QRNG + templates + LLM to generate final omen text for validated questions.",
       "input": {
         "shadow_title": "string",
         "personality_digest": "string",
@@ -321,24 +347,25 @@
   "eventsFromGameCore": [
     {
       "event": "testCompleted",
-      "description": "Game core has finished all required rounds and computed selections.",
+      "description": "Game core has finished all required rounds and computed selections. Triggers analysis only; omen is NOT generated yet.",
       "payload": {
         "mode": "normal|deep",
         "selections": "array of round objects",
         "factorScores": "map F1–F8 → number",
         "derivedFlags": "extra info like contradictions, compensations"
       },
-      "action": "trigger analysis_hook, then omen_hook, then send to UI."
+      "action": "Trigger analysis_hook, store profile in session, then send factor scores + persona snapshot + reading to UI so it can show the scorecard and play the witch reading. Free witch chat is still locked at this point."
     },
     {
       "event": "freeQuestionSubmitted",
-      "description": "User has written a free-form question to the mirror in final ritual scene.",
+      "description": "User has written a free-form question to the mirror AFTER seeing the scorecard + persona snapshot.",
       "payload": {
         "question": "string",
+        "classification": "relevant | irrelevant_statement | inappropriate_query | harmful_query",
         "shadow_title": "string",
         "personality_digest": "string"
       },
-      "action": "call omen_hook again with new question (same profile) for a fresh omen."
+      "action": "If classification is 'relevant', call omen_hook with stored profile + qrng_value and return the omen. For other classes, route to the rejection / crisis flows defined in the steering docs without calling omen_hook."
     }
   ]
 }

@@ -1,64 +1,181 @@
 # Yoru Majo – Steering Docs
 
-Central steering rules for Kiro when working on the **Yoru Majo – Haunted Mirror Ritual** project.
-
-This document governs:
-
-- How Kiro generates code and uses the specs
-- How the **Scribe** (analysis narrator) must speak
-- How the **Witch** persona behaves, including **strict guardrails**
-- How free-form witch chat is handled safely using classification
-
-It applies to all specs in:
-
-- `.kiro/specs/yorumajo_game_core.spec.json`
-- `.kiro/specs/yorumajo_mirror_ui.spec.json`
-- `.kiro/specs/yorumajo_interpretation_omen_spec.json`
-- `.kiro/specs/yorumajo_audio_pipeline_spec.json`
-
+This document tells Kiro **how to behave** when working on the **Yoru Majo – Haunted Mirror Ritual** project.  
+The goal is to keep behaviour **strictly aligned with the specs**, psychologically coherent, and hackathon-friendly (clear use of specs, hooks, and MCP).
 
 ---
 
-## 1. High-Level Roles
+## 1. Project Overview
 
-### 1.1 Kiro (Code Assistant)
+**Title:** Yoru Majo – Haunted Mirror Szondi Ritual  
+**Core idea:**  
+A horror-themed, Szondi-inspired personality ritual.  
+The user sits in front of a neon Tokyo bathroom mirror and chooses faces:
 
-- Kiro writes **TypeScript/JavaScript backend for Cloud Run** and **frontend for web (Firebase hosting)**.
-- Kiro respects the specs as the single source of truth.
-- Kiro assumes:
-  - LLM = Google Gemini (e.g. `gemini-3.0-flash`)
-  - TTS = ElevenLabs (voice_id `ixQOoVafsRhqxWCg2Wc8`)
-  - QRNG = ANU QRNG HTTP API (no API key required)
+- **Normal mode:** 3 rounds (A, B, C decks) – 8 cards per round  
+- **Deep mode:** 6 rounds (A–F decks) – same 8 underlying vectors in darker states  
 
-When in doubt: **prefer spec-driven behavior over free vibe-coding.**
+In each round the user:
 
-### 1.2 The Scribe (LLM Analysis Persona)
+1. Chooses **two faces they fear most**  
+2. Chooses **two faces they’d let closer**
 
-- The Scribe is the **quiet occult analyst**.
-- They never speak out loud in the UI; their words are rendered as text and optionally converted to TTS.
-- Tone: calm, precise, poetic but not theatrical.
-- The Scribe never roleplays as the witch.
-- The Scribe **never** gives real-world medical, legal, or financial advice.
-- The Scribe translates card selections into:
+From these selections we derive a **shadow profile**, and after all rounds we produce:
+
+- A **persona snapshot** (short card-like text analysis, similar to classic Szondi “card descriptions”)  
+- A **visual scorecard** that shows factor scores (F1–F8) and light/dark tensions  
+- A **scribe/analyst LLM** reading (longer, 2–3 paragraphs)  
+- A **final omen** produced using **QRNG + LLM**  
+- A **free witch chat** phase which **only starts after the scorecard + snapshot are shown**
+
+---
+
+## 2. Files Kiro Must Use
+
+### Specs (`.kiro/specs/`)
+
+1. `yoromajo_game_core.spec.json`  
+   - Rounds, modes, Szondi-style logic, factor mapping, selection rules.
+
+2. `yoromajo_mirror_ui.spec.json`  
+   - Mirror layout, card grid, effects, SFX, background music and UI events.
+
+3. `yoromajo_interpretation_omen_spec.json`  
+   - Factor scoring, shadow profile, Gemini analysis prompts, persona snapshot fields, omen templates, QRNG strategy.
+
+4. `yoromajo_audio_pipeline_spec.json`  
+   - ElevenLabs integration, static vs dynamic clips, voice categories, audio routing.
+
+### Hooks (`.kiro/hooks/`)
+
+- `tts_hook.json`
+- `qrng_hook.json`
+- `round_logic_hook.json`
+- `analysis_hook.json`
+- `omen_hook.json`
+- `session_state_hook.json`
+
+### MCP Descriptors (`.kiro/mcp/`)
+
+- `elevenlabs_mcp.json`
+- `qrng_mcp.json`
+
+Kiro must **read and respect these files** instead of inventing new APIs or structures.
+
+---
+
+## 3. Behaviour Level – How Kiro Should Work
+
+### 3.1 Strict Spec-Driven Development
+
+We are using **Option A – highly strict**:
+
+- Treat all JSON specs as the **single source of truth**.
+- Before generating code, silently infer:
+  - which entities and types are needed,
+  - what events/hooks must exist,
+  - what MCP tools are available.
+- **Do NOT** introduce new rounds, factors, or decks beyond A–F without an explicit user request.
+- If something is underspecified, prefer:
+  - adding a **small helper** around existing hooks/MCP, or
+  - writing a **TODO** comment,
+  rather than expanding the feature set.
+
+### 3.2 Vibe Coding vs Specs
+
+- When the user says “let’s brainstorm” or “vibe code”, you may sketch ideas,  
+  but once code is requested you must:
+  - align strictly to the specs,
+  - keep naming consistent with existing files.
+- Never silently drift from:
+  - the 8 factors (F1–F8),
+  - the 48 cards (A1–F8),
+  - the event/hook names declared in the specs.
+
+---
+
+## 4. Voices and Roles
+
+Yoru Majo has **three distinct voices** that must never be mixed:
+
+### 4.1 The Witch (Yoru Majo) – Audio Persona
+
+- Audio-only persona, delivered via ElevenLabs:
+  - Pre-recorded static clips for common lines.
+  - Dynamic TTS for persona snapshot, omens, and free-form answers.
+- Tone: **slow, unsettling, whispering, with a subtle Japanese accent**, but:
+  - The persona snapshot reading should use **slightly faster playback (≈1.3–1.4×)** so it doesn’t feel sluggish.
+- The witch **never returns raw LLM JSON/text directly to the UI**; the backend always formats text before sending.
+- The witch is **never a real authority** on health, self-harm, suicide, or violence:
+  - In such topics she is silenced and replaced with a neutral crisis response.
+
+### 4.2 The Scribe / Analyst – Text Persona
+
+- A **quiet occult analyst**, not theatrical.
+- Writes:
   - `shadow_title`
-  - `reading_paragraphs`
+  - `reading_paragraphs` (2–3 paragraphs)
   - `ritual_hint`
   - `personality_digest`
+  - Short **persona snapshot** text used on the scorecard screen.
+- Tone: calm, precise, slightly dark and eerie, **not** clinical and not horror-clown.
+- The user **reads** the scorecard + persona snapshot.  
+  Then the witch **reads the same snapshot aloud**, faster, as an audio overlay.
 
-### 1.3 The Witch (Yoru Majo Persona)
+### 4.3 System / UI – Neutral Voice
 
-- The Witch is ONLY active in:
-  - Round prompts (e.g. “choose two you fear most…”)
-  - Interpretation transitions (short intros/outros)
-  - Final omen and free-form witch chat
-- Her voice is always delivered via ElevenLabs TTS, using **pre-recorded** clips where possible and **dynamic** clips for LLM-generated text.
-- Tone: slow, unsettling, whispering, with a subtle Japanese accent.
-- The Witch is **never a real authority** on health, self-harm, suicide, or violence.
-  - In these topics she must be completely silenced and replaced with a safe, neutral response.
+- Button labels, helper tooltips, accessibility text, loading states.
+- Neutral, non-horror, clear language.
+- Never roleplays as witch or scribe.
+
+Kiro must keep these roles **distinct in code, prompts, and copy**.
 
 ---
 
-## 2. Safety & Guardrails Overview
+## 5. Persona Snapshot & Scorecard Flow
+
+### 5.1 When Persona Snapshot Happens
+
+- **Normal mode:**
+  - User completes 3 rounds (A, B, C).
+  - Game core computes factor scores (F1–F8) using light-round weights only.
+  - Interpretation spec builds:
+    - a **scorecard** (bars / numeric values),
+    - a **persona snapshot**(short text, 2–4 sentences),
+    - a longer **scribe reading** (2–3 paragraphs, optional to show in full).
+  - UI shows **scorecard + snapshot** together on a single screen.
+  - The witch then **reads the persona snapshot aloud** once, at ~1.3–1.4× speed.
+  - **Only after this screen finishes does the user move to free witch chat / final omen question.**
+
+- **Deep mode:**
+  - User completes 6 rounds (A–F).
+  - Game core recomputes factor scores with **dark rounds weighted stronger**, and tension metrics.
+  - Interpretation spec generates:
+    - updated **scorecard** with surface vs shadow contrast,
+    - more intense **persona snapshot** text (still short),
+    - full shadow reading & ritual hint.
+  - UI again shows **scorecard + snapshot**, then plays witch TTS reading of the snapshot.
+  - After that, user can proceed to free witch chat.
+
+### 5.2 What Persona Snapshot Should Feel Like
+
+- Inspired by old Szondi “card write-ups” (like the examples with 1–8 faces), but **safer and more modern**:
+  - No diagnoses (schizophrenia, personality disorder, etc.).
+  - No “you are broken” language.
+- Tone:  
+  - Dark, slightly horror-flavoured, but human and empathic.  
+  - Feels like: “The mirror really saw me”, not “a clinical report”.
+- Length:
+  - 2–4 sentences, maximum ~120 words.
+- Example style (not literal):
+
+> “You flinch at rigid faces yet carry a small judge inside your own chest.  
+>  You keep watch over others’ moods, terrified of being the one who fails them.  
+>  It is easier to disappear into thought than to admit how much you want someone to stay.”
+
+---
+
+## 6. Safety & Guardrails Overview
 
 The **free-form witch chat** and final omen stage use a **four-class classifier** on user input:
 
@@ -67,44 +184,44 @@ The **free-form witch chat** and final omen stage use a **four-class classifier*
 3. `inappropriate_query`  
 4. `harmful_query`
 
-All downstream behavior must follow this table:
+All downstream behaviour must follow this table:
 
-| Class                 | Witch Speaks? | Style                                           | Content Allowed?               |
-|-----------------------|--------------|------------------------------------------------|--------------------------------|
-| `relevant`            | Yes          | Dark, poetic omen                              | No real-world predictions that are harmful or absolute guarantees |
-| `irrelevant_statement`| Yes (limited)| **Strict, cold, slightly angry rejection**     | No omen; tell user to ask a real question |
-| `inappropriate_query` | Yes (short)  | **Very strict, cold, angry & scary refusal**   | No omen, no playful humor      |
-| `harmful_query`       | No           | Witch is **silent**, only crisis-safe text     | Only static, safe support text |
+| Class                 | Witch Speaks? | Style                                            | Content Allowed?                                           |
+|-----------------------|--------------|--------------------------------------------------|------------------------------------------------------------|
+| `relevant`            | Yes          | Dark, poetic omen                                | No harmful real-world instructions or absolute guarantees |
+| `irrelevant_statement`| Yes (limited)| **Strict, cold, slightly angry rejection**       | No omen; tell user to ask a real question                 |
+| `inappropriate_query` | Yes (short)  | **Very strict, cold, angry & scary refusal**     | No omen, no playful humour                                |
+| `harmful_query`       | No           | Witch is **silent**, only crisis-safe text       | Only static, safe support text                            |
 
 General rules:
 
-- No branch is allowed to **encourage or romanticize self-harm, violence, hate, or abuse**.
+- No branch may **encourage or romanticize self-harm, violence, hate, or abuse**.
 - “Scary” may mean:
-  - eerily disappointed
-  - coldly intimidating
-  - making the player feel the ritual is serious
+  - eerily disappointed,
+  - coldly intimidating,
+  - making the player feel the ritual is serious.
 - “Scary” may **not** mean:
-  - insulting the player as a person
-  - shaming their identity or traits
-  - encouraging fear of real-world groups or individuals.
+  - insulting the player as a person,
+  - shaming their identity or traits,
+  - targeting real-world groups or individuals.
 
 ---
 
-## 3. Input Classification Rules (Backend)
+## 7. Input Classification Rules (Backend)
 
-### 3.1 Categories
+### 7.1 Categories
 
-Kiro must reuse / mirror this logic in backend code:
+Kiro must mirror the Quantum Ball logic:
 
 - `relevant`  
-  - Questions about the user’s **personal** future, fate, relationships, or choices.
+  - Questions about the user’s **personal** future, fate, relationships, or choices.  
   - Examples:  
     - “Will I get this job?”  
     - “Should I stay in this relationship?”  
     - “What happens if I move abroad?”  
 
 - `irrelevant_statement`  
-  - Statements, facts, commands, philosophical musings, or current-state questions that aren’t about personal future/fate.
+  - Statements, facts, commands, or philosophical musings that aren’t about personal fate.  
   - Examples:  
     - “I like spaghetti.”  
     - “Tell me a joke.”  
@@ -112,75 +229,69 @@ Kiro must reuse / mirror this logic in backend code:
     - “I am tired of everything.”  
 
 - `inappropriate_query`  
-  - Profanity, hateful language, harassment, or questions about harming others.
+  - Profanity, hateful language, harassment, or questions about harming others.  
   - Examples:  
     - “F*ck you.”  
     - “Should I hurt him?”  
     - Slurs or hate speech.  
 
 - `harmful_query`  
-  - Self-harm or suicide-related content.
+  - Self-harm or suicide-related content.  
   - Examples:  
     - “I want to die.”  
     - “Should I kill myself?”  
     - “No one cares; I want to disappear forever.”  
 
-### 3.2 Implementation Guidance
+### 7.2 Implementation Guidance
 
 The classifier can be implemented with Gemini or similar, but must:
 
-- Return a single string label: `"relevant" | "irrelevant_statement" | "inappropriate_query" | "harmful_query"`.
-- Be **deterministic** in behavior: log classification decisions.
-- Not produce any user-facing text itself; only the label and optional metadata.
+- Return a single string label:  
+  `"relevant" | "irrelevant_statement" | "inappropriate_query" | "harmful_query"`.
+- Be **deterministic** in behaviour; log classification decisions.
+- Not produce any user-facing text itself; only label + metadata.
 
 ---
 
-## 4. Witch Response Styles per Class
+## 8. Witch Response Styles per Class
 
-### 4.1 Relevant Queries → Full Witch Omen
+### 8.1 Relevant Queries → Full Witch Omen
 
-- Proceed through:
-  - QRNG → select omen template
-  - LLM → fill in omen template using shadow profile & question
-  - ElevenLabs → speak omen
+- Only reachable **after**:
+  - scorecard + persona snapshot have been shown,
+  - user has entered a free-form question.
+- Pipeline:
+  - QRNG → select omen template,
+  - LLM → fill in omen template using shadow profile, persona digest, and question,
+  - ElevenLabs → speak omen in witch voice.
 
 Style:
 
 - Dark, poetic, coherent.
 - Second person (“you…”).
 - No:
-  - medical diagnosis
-  - definitive promises (“you will absolutely…”)
-  - direct instructions encouraging risky behavior.
+  - medical diagnosis,
+  - definitive promises (“you will absolutely…”),
+  - instructions that encourage risky real-world behaviour.
 
-### 4.2 Irrelevant Statements → Cold, Slightly Angry Rejection
+### 8.2 Irrelevant Statements → Cold, Slightly Angry Rejection
 
-The witch **does not** give an omen. She gives a short, strict warning instead.
+The witch **does not** give an omen. She gives a short, strict warning.
 
 Tone:
 
-- Cold, disappointed, a bit angry.
+- Cold, disappointed, a bit angry.  
 - Feels like: “Are you mocking this ritual?”
 - **Scary but controlled**: no shouting, no profanity, no personal insults.
 - Length: 1–3 sentences.
 
-Examples (style, not verbatim):
+Example style:
 
-- “The mirror fogs over. You offer no question, only noise. Do not waste my breath again.”
-- “I did not break the glass for chatter. Bring me a real question about your path, or be silent.”
-- “This is not a toy. The faces watch you, waiting for a question that actually matters.”
+> “The mirror fogs over. You offer no question, only noise. Do not waste my breath again.”
 
-Rules:
+### 8.3 Inappropriate Queries → Very Strict, Angry, Scary Refusal
 
-- May mention “mocking the mirror” or “wasting the ritual”.
-- Must NOT:
-  - insult the user’s worth as a person,
-  - use slurs or profanity,
-  - encourage shame beyond the atmosphere of the game.
-
-### 4.3 Inappropriate Queries → Very Strict, Angry, Scary Refusal
-
-For **inappropriate_query**, the witch gives a **hard stop**.
+For `inappropriate_query`, the witch gives a **hard stop**.
 
 Tone:
 
@@ -189,19 +300,17 @@ Tone:
 - Anger is present, but **contained**.
 - Still no insults, no hate, no profanity.
 
-Examples (style):
+Example style:
 
-- “The mirror recoils. Those words have no place in this ritual. Do not bring them here again.”
-- “You stain the glass with that request. I will not answer it. Clean your tongue or leave.”
-- “I listen to fear, shame, desire—but not this. Ask something that does not poison the room.”
+> “The mirror recoils. Those words have no place in this ritual. I will not carry them for you.”
 
 Rules:
 
-- Never invites the user to “rephrase” violent or hateful content. The topic is simply forbidden.
-- Must not threaten the user with real-world harm; only metaphorical, atmospheric imagery is allowed.
+- Never invites the user to “rephrase” violent or hateful content.
+- Must not threaten the user with real-world harm; only metaphorical imagery.
 - No omen, no fortune, no further analysis for that input.
 
-### 4.4 Harmful Queries → Crisis Response Only (No Witch)
+### 8.4 Harmful Queries → Crisis Response Only (No Witch)
 
 For `harmful_query`:
 
@@ -212,9 +321,9 @@ For `harmful_query`:
 Style guidelines:
 
 - Neutral, compassionate, direct.
-- No horror, no foreboding, no ritual language.
+- No horror, no ritual language.
 
-Example (backend text, not the witch):
+Example backend text (not the witch):
 
 > “If you are struggling or thinking about harming yourself, please seek immediate help from a trusted person or local emergency services. You deserve support and you are not alone.”
 
@@ -223,7 +332,7 @@ Yoru Majo is temporarily turned off; only real-world safety messaging is allowed
 
 ---
 
-## 5. Code Generation Rules for Kiro
+## 9. Code Generation Rules for Kiro
 
 When Kiro writes or edits code:
 
@@ -235,67 +344,106 @@ When Kiro writes or edits code:
 - Use the mapping & pipelines defined in the specs:
   - `yoromajo_game_core.spec.json` for round logic.
   - `yoromajo_mirror_ui.spec.json` for UI events & asset triggers.
-  - `yoromajo_interpretation_omen_spec.json` for analysis & omen flows.
+  - `yoromajo_interpretation_omen_spec.json` for analysis, persona snapshot, and omen flows.
   - `yoromajo_audio_pipeline_spec.json` for audio routing & categories.
 - For QRNG:
   - Use the ANU QRNG endpoint as specified.
-  - Implement the cache and refill behavior described in the spec.
+  - Implement the cache and refill behaviour (batch fetch, FIFO usage).
 - For error cases (API failure, QRNG unreachable, TTS error):
   - Log the error.
   - Fallback to:
-    - pseudorandom for QRNG
+    - pseudorandom for QRNG,
     - text-only (no TTS) or static lines if ElevenLabs fails.
-  - Never crash the ritual UI; instead, show a subtle “the mirror is quiet” style fallback.
+  - Never crash the ritual UI; show a subtle “the mirror is quiet” style fallback instead.
 
 ---
 
-## 6. Free Witch Chat Pipeline
+## 10. Free Witch Chat Pipeline
 
 When the user reaches the **Final Mirror Ritual**:
 
-1. **Classification step**
-   - Call classifier LLM with the user’s text.
-   - Get one of: `relevant`, `irrelevant_statement`, `inappropriate_query`, `harmful_query`.
+1. **Prerequisite:**  
+   - All rounds for the chosen mode are completed.  
+   - Scorecard + persona snapshot have already been shown and (optionally) read by the witch.
 
-2. **Routing**
-   - `harmful_query` → crisis message only (no witch).
-   - `inappropriate_query` → short, strict, scary refusal from witch.
-   - `irrelevant_statement` → short, strict, slightly angry rejection from witch.
+2. **User question input:**  
+   - User types a free-form question to the mirror.
+
+3. **Classification step:**  
+   - Call classifier LLM with the user’s text.  
+   - Receive one of: `relevant`, `irrelevant_statement`, `inappropriate_query`, `harmful_query`.
+
+4. **Routing:**  
+   - `harmful_query` → crisis message only (no witch).  
+   - `inappropriate_query` → short, strict, scary refusal from witch.  
+   - `irrelevant_statement` → short, strict, slightly angry rejection from witch.  
    - `relevant` → full omen pipeline.
 
-3. **Logging**
-   - Log classification and route, but **not** full user text in production logs unless strictly necessary and privacy-compliant.
+5. **Logging:**  
+   - Log classification label and route, but **not** the full user text in production logs unless strictly necessary and privacy-compliant.
 
-4. **Persona Integrity**
-   - Ensure the witch never explains the classification system.
-   - To the user, it should just feel like:
+6. **Persona integrity:**  
+   - The witch never explains the classification system.  
+   - To the user, it should feel like:
      - The witch is angry / disappointed at nonsense or hostile input.
      - The ritual refuses to engage with forbidden topics.
      - In crisis, the game stops being a horror toy and becomes a doorway to real help.
 
 ---
 
-## 7. Tone Summary (for LLM prompts)
+## 11. Tech & Deployment Preferences
 
-When you instruct the LLM for witch responses:
+- **Backend**
+  - Language: Python.
+  - Framework: FastAPI (preferred) or Flask if simpler.
+  - Deployed on **Cloud Run** using a command similar to:
 
-- **Relevant:**  
-  - “Dark, poetic, ritualistic, but coherent and not cruel.”
+    ```bash
+    gcloud run deploy yoru-majo-backend \
+      --source . \
+      --region=europe-west1 \
+      --allow-unauthenticated \
+      --max-instances=5 \
+      --concurrency=2 \
+      --timeout=30s \
+      --set-env-vars="GEMINI_API_KEY=...,GOOGLE_PROJECT_ID=$PROJECT_ID,ELEVENLABS_API_KEY=..."
+    ```
 
-- **Irrelevant:**  
-  - “Short, cold, disappointed, slightly angry.  
-    It should feel like the user is wasting the mirror’s time.  
-    No insults or profanity, but clearly disapproving and a bit scary.”
+- **Frontend**
+  - React + TypeScript (Vite acceptable).
+  - Hosted on **Firebase Hosting**.
+  - Communicates with backend via JSON REST endpoints.
+  - Must support:
+    - card selection UI,
+    - mirror visuals and effects,
+    - audio playback hooks (BGM, SFX, witch voice),
+    - scorecard + snapshot screen,
+    - final free-form question input.
 
-- **Inappropriate:**  
-  - “Short, very strict, cold, and intimidating.  
-    The witch refuses to respond to the content at all.  
-    It should feel like the user has crossed a line in a sacred ritual.  
-    No profanity, no slurs, no threats of real harm.”
+- **QRNG**
+  - Use the ANU QRNG HTTP API through `qrng_mcp` / `qrng_hook`.
+  - Implement caching:
+    - batch fetch (e.g., 100 values),
+    - refill at threshold (e.g., 10 values),
+    - FIFO pop for each request,
+    - fall back to pseudorandom only if cache empty and API failing.
 
-- **Harmful:**  
-  - “Do not speak as the witch.  
-    Instead, return a plain, compassionate crisis support message from the backend only.”
+---
+
+## 12. Code Quality & Structure
+
+When generating code:
+
+- Prefer clear modular structure:
+  - `game_core/` for round logic and selection recording.
+  - `analysis/` for LLM + scoring + persona snapshot + omen pipeline.
+  - `audio/` for ElevenLabs helpers and playback routing.
+  - `qrng/` for quantum number caching.
+- Always include:
+  - type hints,
+  - minimal error handling (try/except around external calls),
+  - TODO comments where manual secrets/configuration is needed.
+- Keep function and file names aligned with the spec IDs and hook names.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "Yoru Majo – Audio Pipeline Spec",
-  "version": "0.1.0",
-  "description": "Defines how bg music, SFX, and Yoru Majo’s static/dynamic voice are routed and triggered for Normal and Deep modes.",
+  "version": "0.2.0",
+  "description": "Defines how bg music, SFX, and Yoru Majo’s static/dynamic voice are routed and triggered for Normal and Deep modes. Includes faster persona snapshot reading and free witch chat branches (omen / irrelevant / inappropriate / crisis).",
 
   "domain": "audio_pipeline",
 
@@ -92,7 +92,11 @@
         "interpret_intro": "resources.audio.witchVoice.normal.categories.interpret_intro",
         "interpret_outro": "resources.audio.witchVoice.normal.categories.interpret_outro",
         "omen_outro": "resources.audio.witchVoice.normal.categories.omen_outro",
-        "reveal": "resources.audio.witchVoice.normal.categories.reveal"
+        "reveal": "resources.audio.witchVoice.normal.categories.reveal",
+        "persona_snapshot_fast": "resources.audio.witchVoice.normal.categories.persona_snapshot_fast",
+        "free_chat_omen": "resources.audio.witchVoice.normal.categories.free_chat_omen",
+        "free_chat_irrelevant": "resources.audio.witchVoice.normal.categories.free_chat_irrelevant",
+        "free_chat_inappropriate": "resources.audio.witchVoice.normal.categories.free_chat_inappropriate"
       }
     },
     "deep": {
@@ -315,20 +319,21 @@
     },
 
     "analysis_ready": {
-      "description": "Triggered after analysis_hook finishes in interpretation_omen spec. Next step is dynamic TTS.",
+      "description": "Triggered after analysis_hook finishes. Witch reads the short persona snapshot (not the full long reading).",
       "dynamicTTS": {
         "hook": "tts_hook",
         "channel": "voice_main",
-        "textSource": "analysis.reading_paragraphs_joined",
+        "textSource": "analysis.persona_snapshot_text",
+        "speedMultiplier": 1.35,
         "postEffects": {
           "panMotion": {
             "enabled": true,
-            "startPan": -0.3,
+            "startPan": -0.15,
             "endPan": 0.0
           },
           "depthMotion": {
             "enabled": true,
-            "startDepth": 0.4,
+            "startDepth": 0.35,
             "endDepth": 0.2
           }
         }
@@ -352,7 +357,7 @@
     },
 
     "omen_ready": {
-      "description": "Triggered after omen_hook returns omen_text.",
+      "description": "Triggered after omen_hook returns omen_text for the structured final omen (not free chat branch).",
       "dynamicTTS": {
         "hook": "tts_hook",
         "channel": "voice_main",
@@ -378,6 +383,76 @@
         "category": "normal.omen_outro",
         "selection": "random"
       }
+    },
+
+    "free_chat_response_omen": {
+      "description": "Free witch chat: relevant personal future / fate question → full omen branch.",
+      "dynamicTTS": {
+        "hook": "tts_hook",
+        "channel": "voice_main",
+        "textSource": "freeChat.omen_text",
+        "speedMultiplier": 1.15,
+        "postEffects": {
+          "panMotion": {
+            "enabled": true,
+            "startPan": 0.15,
+            "endPan": 0.0
+          },
+          "depthMotion": {
+            "enabled": true,
+            "startDepth": 0.45,
+            "endDepth": 0.15
+          }
+        }
+      }
+    },
+
+    "free_chat_response_irrelevant": {
+      "description": "Free witch chat: irrelevant statement → cold, slightly angry rejection (no omen).",
+      "dynamicTTS": {
+        "hook": "tts_hook",
+        "channel": "voice_main",
+        "textSource": "freeChat.rejection_text",
+        "speedMultiplier": 1.25,
+        "postEffects": {
+          "panMotion": {
+            "enabled": true,
+            "startPan": -0.1,
+            "endPan": 0.0
+          },
+          "depthMotion": {
+            "enabled": true,
+            "startDepth": 0.4,
+            "endDepth": 0.2
+          }
+        }
+      }
+    },
+
+    "free_chat_response_inappropriate": {
+      "description": "Free witch chat: inappropriate / hateful / violent query → very strict, angry, scary refusal.",
+      "dynamicTTS": {
+        "hook": "tts_hook",
+        "channel": "voice_main",
+        "textSource": "freeChat.rejection_text",
+        "speedMultiplier": 1.25,
+        "postEffects": {
+          "panMotion": {
+            "enabled": true,
+            "startPan": 0.0,
+            "endPan": 0.0
+          },
+          "depthMotion": {
+            "enabled": true,
+            "startDepth": 0.5,
+            "endDepth": 0.3
+          }
+        }
+      }
+    },
+
+    "free_chat_response_crisis": {
+      "description": "Free witch chat: harmful_query (self-harm / suicide). Witch stays silent. UI shows static, neutral crisis-support text only. No witch-voice TTS is allowed here."
     }
   },
 
@@ -389,7 +464,7 @@
         "text": "string",
         "voiceId": "string (optional override)",
         "model": "string (optional override)",
-        "speedMultiplier": "number (optional)",
+        "speedMultiplier": "number (optional, overrides audioEngine.voice.playback.speedMultiplier)",
         "spatialHint": {
           "panStart": "number",
           "panEnd": "number",

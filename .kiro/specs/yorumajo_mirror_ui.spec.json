@@ -1,7 +1,7 @@
 {
   "name": "Yoru Majo – Mirror UI Spec",
-  "version": "0.1.0",
-  "description": "Visual layout, animations, and audio triggers for the haunted mirror ritual UI.",
+  "version": "0.2.0",
+  "description": "Visual layout, animations, scorecard + persona snapshot, and audio triggers for the haunted mirror ritual UI. Free witch chat only unlocks AFTER the scorecard + persona snapshot have been shown.",
   "domain": "ui",
 
   "screens": {
@@ -112,12 +112,33 @@
 
     "interpretation_screen": {
       "id": "interpretation_screen",
-      "description": "Mirror plus side-panel scribe book for psychological reading.",
+      "description": "Mirror plus side-panels for scorecard, persona snapshot, and deeper psychological reading.",
       "layout": {
         "background": "resources.visuals.backgrounds.bathroom",
         "mirrorArea": {
           "position": "left_two_thirds",
           "overlay": "resources.visuals.backgrounds.mirror_closeup"
+        },
+        "scorecardPanel": {
+          "position": "bottom_left",
+          "type": "panel",
+          "style": "scorecard_glass",
+          "widgets": {
+            "vectorChart": {
+              "type": "bar_chart",
+              "dataSource": "session.vectorScores",
+              "label": "F1–F8 profile"
+            }
+          }
+        },
+        "personaSnapshotPanel": {
+          "position": "top_center_overlay",
+          "type": "panel",
+          "style": "persona_card",
+          "sections": {
+            "snapshotTitle": { "type": "text_large" },
+            "snapshotParagraph": { "type": "text_medium" }
+          }
         },
         "scribeBookPanel": {
           "position": "right_one_third",
@@ -128,11 +149,19 @@
             "summaryParagraphs": { "type": "scrolling_text" },
             "ritualHint": { "type": "text_small" }
           }
+        },
+        "continueToFreeChatButton": {
+          "position": "bottom_right",
+          "type": "button",
+          "label": "Ask the mirror",
+          "enabledByDefault": false,
+          "tooltip": "Unlocks after the witch finishes reading your snapshot."
         }
       },
       "audio": {
         "witchInterpretIntroNormal": "resources.audio.witchVoice.normal.categories.interpret_intro",
         "witchInterpretIntroDeep": "resources.audio.witchVoice.deep.categories.interpret_intro",
+        "witchPersonaSnapshotRead": "resources.audio.witchVoice.normal.categories.persona_snapshot_fast",
         "interpretOutroNormal": "resources.audio.witchVoice.normal.categories.interpret_outro",
         "interpretOutroDeep": "resources.audio.witchVoice.deep.categories.outro"
       }
@@ -140,27 +169,37 @@
 
     "final_omen_screen": {
       "id": "final_omen_screen",
-      "description": "Free-form witch chat, omen reveal, and closing.",
+      "description": "Free-form witch chat, omen reveal, and closing (only available AFTER scorecard + persona snapshot).",
       "layout": {
         "background": "resources.visuals.backgrounds.mirror_closeup",
         "questionBox": {
           "position": "bottom_center",
           "type": "text_input",
-          "placeholder": "Whisper your question to the mirror..."
+          "placeholder": "Whisper your question to the mirror...",
+          "disabledByDefault": false
         },
-        "omenTextArea": {
+        "responseTextArea": {
           "position": "center",
           "type": "text",
           "style": "omen_large"
         },
         "microCracksOverlay": {
           "type": "animated_cracks",
-          "visibility": "visible_after_omen"
+          "visibility": "visible_after_omen_route_omen"
+        },
+        "returnButton": {
+          "position": "top_right",
+          "type": "button",
+          "label": "Back to mirror"
         }
       },
       "audio": {
         "omenIntro": "resources.audio.witchVoice.normal.categories.omen_outro",
-        "bgMusic": "resources.audio.bgMusic.ritual"
+        "bgMusic": "resources.audio.bgMusic.ritual",
+        "witchOmenVoice": "resources.audio.witchVoice.normal.categories.free_chat_omen",
+        "witchIrrelevantRejectionVoice": "resources.audio.witchVoice.normal.categories.free_chat_irrelevant",
+        "witchInappropriateRejectionVoice": "resources.audio.witchVoice.normal.categories.free_chat_inappropriate",
+        "crisisNeutralVoice": "resources.audio.systemVoice.safe_crisis_text"
       }
     }
   },
@@ -337,30 +376,63 @@
       }
     },
     {
-      "event": "onTestComplete",
+      "event": "testCompleted",
       "screen": "interpretation_screen",
       "behavior": {
         "navigateTo": "interpretation_screen",
-        "showShadowTitleAndSummary": true,
+        "renderScorecardFromVectorScores": true,
+        "renderPersonaSnapshotFromAnalysis": true,
+        "renderDeeperReadingFromAnalysis": true,
+        "lockFreeChatCta": true,
         "audio": {
           "playInterpretIntroNormal": "resources.audio.witchVoice.normal.categories.interpret_intro",
-          "playInterpretIntroDeep": "resources.audio.witchVoice.deep.categories.interpret_intro"
+          "playInterpretIntroDeep": "resources.audio.witchVoice.deep.categories.interpret_intro",
+          "playPersonaSnapshotRead": "resources.audio.witchVoice.normal.categories.persona_snapshot_fast"
+        },
+        "afterPersonaSnapshotFinished": {
+          "unlockFreeChatCta": true
         }
       }
     },
     {
-      "event": "onFreeQuestion",
+      "event": "navigateToFreeChatFromInterpretation",
+      "screen": "interpretation_screen",
+      "behavior": {
+        "onButtonClick": {
+          "buttonId": "continueToFreeChatButton",
+          "navigateTo": "final_omen_screen"
+        }
+      }
+    },
+    {
+      "event": "freeQuestionSubmitted",
       "screen": "final_omen_screen",
       "behavior": {
-        "navigateTo": "final_omen_screen",
-        "clearPreviousOmen": true,
-        "playOmenIntroVoice": "resources.audio.witchVoice.normal.categories.omen_outro",
-        "afterOmenGenerated": {
-          "renderOmenText": true,
-          "animateMirrorCracks": true,
-          "audio": {
-            "playDeepOutroIfNeeded": "resources.audio.witchVoice.deep.categories.outro"
-          }
+        "disableQuestionInputWhilePending": true,
+        "audio": {
+          "playOmenIntroVoice": "resources.audio.witchVoice.normal.categories.omen_outro"
+        },
+        "afterResponseRouted": {
+          "renderResponseText": true,
+          "styleByRoute": {
+            "omen": {
+              "animateMirrorCracks": true,
+              "useVoice": "witchOmenVoice"
+            },
+            "irrelevant_rejection": {
+              "animateMirrorCracks": false,
+              "useVoice": "witchIrrelevantRejectionVoice"
+            },
+            "inappropriate_rejection": {
+              "animateMirrorCracks": false,
+              "useVoice": "witchInappropriateRejectionVoice"
+            },
+            "crisis_support": {
+              "animateMirrorCracks": false,
+              "useVoice": "crisisNeutralVoice"
+            }
+          },
+          "reEnableQuestionInputUnlessCrisis": true
         }
       }
     }

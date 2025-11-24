@@ -1,8 +1,8 @@
 {
   "name": "Yoru Majo – Omen Hook",
   "id": "omen_hook",
-  "version": "0.1.0",
-  "description": "Uses QRNG + omen templates + LLM to generate the final witch omen text.",
+  "version": "0.2.0",
+  "description": "Uses QRNG + omen templates + LLM to generate the witch’s final omen text, both for the end-of-ritual omen and later free witch chat questions.",
 
   "provider": "backend",
   "domain": "omen_generation",
@@ -19,15 +19,21 @@
   "input": {
     "type": "object",
     "properties": {
-      "shadow_title": { "type": "string" },
-      "personality_digest": { "type": "string" },
+      "shadow_title": {
+        "type": "string",
+        "description": "Short shadow title produced by analysis_hook (e.g. ‘The Caretaker Who Vanishes First’)."
+      },
+      "personality_digest": {
+        "type": "string",
+        "description": "Single-paragraph summary from analysis_hook, used to condition the omen."
+      },
       "user_question": {
         "type": "string",
-        "description": "Free-form question posed to the mirror. May be empty if no question."
+        "description": "Free-form question posed to the mirror. May be empty for ‘no question’ end-of-ritual omens."
       },
       "qrng_value": {
         "type": "integer",
-        "description": "Quantum random value in [0, 255] from qrng_hook."
+        "description": "Quantum random value in [0, 255] from qrng_hook, used to pick and weight omen templates."
       }
     },
     "required": ["shadow_title", "personality_digest", "qrng_value"]
@@ -36,18 +42,29 @@
   "output": {
     "type": "object",
     "properties": {
-      "omen_text": { "type": "string" },
-      "chosen_template_id": { "type": "string" },
-      "qrng_value_used": { "type": "integer" }
+      "omen_text": {
+        "type": "string",
+        "description": "Final omen text to be spoken by the witch (and rendered in UI). Max ~80 words."
+      },
+      "chosen_template_id": {
+        "type": "string",
+        "description": "ID of the omen template chosen from the spec (e.g. ‘omen_03’)."
+      },
+      "qrng_value_used": {
+        "type": "integer",
+        "description": "The exact QRNG value that was used to select and weight the omen template."
+      }
     },
     "required": ["omen_text", "chosen_template_id", "qrng_value_used"]
   },
 
   "implementationNotes": [
-    "Map qrng_value to an omen template using the qrngMapping rules in yoromajo_interpretation_omen_spec.json (mod templates.length, then adjust by tone weights).",
-    "Build the omenUserTemplate prompt with shadow_title, personality_digest, user_question, omen_template, and qrng_context derived from qrng_value.",
-    "Use Gemini (gemini-3.0-flash) to generate a short omen (<= ~80 words), then speak it via the tts_hook.",
-    "Do not allow the LLM to output medical, legal, or financial advice; keep content within symbolic, metaphorical omen space.",
-    "Return the textual omen, not the audio URL; the caller can then request TTS via tts_hook."
+    "This hook is called in two main scenarios: (1) after the test is complete and the scorecard/reading are ready (initial final omen), and (2) during free witch chat, when the user asks additional relevant questions using the same profile.",
+    "Input.user_question is only passed here AFTER upstream classification has marked the query as ‘relevant’. Inappropriate or harmful content must be filtered before calling this hook.",
+    "Map qrng_value to an omen template using the qrngMapping rules in yorumajo_interpretation_omen_spec.json (mod templates.length, then adjust by tone weights).",
+    "Build the omenUserTemplate prompt with: shadow_title, personality_digest, user_question (may be empty), selected omen_template pattern, and a short qrng_context derived from qrng_value (e.g. which tone bucket or random index was chosen).",
+    "Use Gemini (e.g. gemini-3.0-flash) to generate a short omen (<= ~80 words). The content must stay symbolic, metaphorical, and horror-flavoured, NEVER giving real-world medical, legal, or financial advice, and NEVER encouraging self-harm or violence.",
+    "If user_question is empty, generate an omen anchored only in the profile (shadow_title + personality_digest) and the chosen template.",
+    "Return ONLY the textual omen and metadata; do not trigger TTS here. The caller (UI/audio pipeline) will invoke tts_hook to speak omen_text in the witch voice."
   ]
 }
