@@ -1,0 +1,252 @@
+/**
+ * SparkTrail component styles
+ * Spark trail effects for card selections
+ */
+
+.spark-trail {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 150;
+  /* Performance optimization: hint browser about transform changes */
+  will-change: transform;
+}
+
+.spark-trail__particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  /* Performance optimization: hint browser about opacity and transform changes */
+  will-change: opacity, transform;
+}
+
+/* Spark Trail - Fear selection (diagonal upward) */
+.spark-trail--spark_trail .spark-trail__particle {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 200, 100, 1) 0%,
+    rgba(255, 150, 50, 0.8) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 150, 50, 0.8);
+}
+
+.spark-trail--spark_trail .spark-trail__particle--1 {
+  animation: spark-trail-1 0.6s ease-out;
+}
+
+.spark-trail--spark_trail .spark-trail__particle--2 {
+  animation: spark-trail-2 0.6s ease-out 0.05s;
+}
+
+.spark-trail--spark_trail .spark-trail__particle--3 {
+  animation: spark-trail-3 0.6s ease-out 0.1s;
+}
+
+.spark-trail--spark_trail .spark-trail__particle--4 {
+  animation: spark-trail-4 0.6s ease-out 0.15s;
+}
+
+.spark-trail--spark_trail .spark-trail__particle--5 {
+  animation: spark-trail-5 0.6s ease-out 0.2s;
+}
+
+@keyframes spark-trail-1 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) translateX(200px);
+  }
+}
+
+@keyframes spark-trail-2 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(50deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(50deg) translateX(250px);
+  }
+}
+
+@keyframes spark-trail-3 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(40deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(40deg) translateX(220px);
+  }
+}
+
+@keyframes spark-trail-4 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(55deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(55deg) translateX(180px);
+  }
+}
+
+@keyframes spark-trail-5 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(35deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(35deg) translateX(240px);
+  }
+}
+
+/* Spark Trail Reverse - Closer selection (diagonal downward) */
+.spark-trail--spark_trail_reverse .spark-trail__particle {
+  background: radial-gradient(
+    circle at center,
+    rgba(100, 200, 255, 1) 0%,
+    rgba(50, 150, 255, 0.8) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(50, 150, 255, 0.8);
+}
+
+.spark-trail--spark_trail_reverse .spark-trail__particle--1 {
+  animation: spark-trail-reverse-1 0.6s ease-out;
+}
+
+.spark-trail--spark_trail_reverse .spark-trail__particle--2 {
+  animation: spark-trail-reverse-2 0.6s ease-out 0.05s;
+}
+
+.spark-trail--spark_trail_reverse .spark-trail__particle--3 {
+  animation: spark-trail-reverse-3 0.6s ease-out 0.1s;
+}
+
+.spark-trail--spark_trail_reverse .spark-trail__particle--4 {
+  animation: spark-trail-reverse-4 0.6s ease-out 0.15s;
+}
+
+.spark-trail--spark_trail_reverse .spark-trail__particle--5 {
+  animation: spark-trail-reverse-5 0.6s ease-out 0.2s;
+}
+
+@keyframes spark-trail-reverse-1 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-45deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-45deg) translateX(200px);
+  }
+}
+
+@keyframes spark-trail-reverse-2 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-50deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-50deg) translateX(250px);
+  }
+}
+
+@keyframes spark-trail-reverse-3 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-40deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-40deg) translateX(220px);
+  }
+}
+
+@keyframes spark-trail-reverse-4 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-55deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-55deg) translateX(180px);
+  }
+}
+
+@keyframes spark-trail-reverse-5 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-35deg) translateX(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-35deg) translateX(240px);
+  }
+}
+
+/* Mobile optimizations - reduce particle count for performance */
+@media (max-width: 767px) {
+  .spark-trail__particle--4,
+  .spark-trail__particle--5 {
+    display: none;
+  }
+  
+  .spark-trail__particle {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .spark-trail__particle {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}

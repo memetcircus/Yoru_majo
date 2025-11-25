@@ -1,0 +1,127 @@
+/**
+ * CardGrid component styles
+ * Implements 4×2 grid layout with responsive behavior
+ */
+
+.card-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card-grid__container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.card-grid__cell {
+  position: relative;
+  width: 100%;
+}
+
+/* Desktop (≥1024px) - Full mirror layout with optimal card sizing */
+@media (min-width: 1024px) {
+  .card-grid {
+    padding: 40px;
+    max-width: 1400px;
+  }
+
+  .card-grid__container {
+    gap: 28px;
+  }
+  
+  .card-grid__cell {
+    /* Optimal card sizing for desktop viewing */
+    min-width: 200px;
+  }
+}
+
+/* Large desktop (≥1440px) - Even more spacious layout */
+@media (min-width: 1440px) {
+  .card-grid {
+    max-width: 1600px;
+    padding: 60px;
+  }
+
+  .card-grid__container {
+    gap: 32px;
+  }
+}
+
+/* Tablet (768-1023px) - Adjust card grid to maintain readability */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card-grid {
+    padding: 30px;
+  }
+
+  .card-grid__container {
+    gap: 16px;
+  }
+}
+
+/* Mobile (<768px) - Use 2×4 grid for better vertical layout */
+@media (max-width: 767px) {
+  .card-grid {
+    padding: 16px;
+  }
+
+  .card-grid__container {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Very small screens - further reduce spacing */
+@media (max-width: 480px) {
+  .card-grid {
+    padding: 12px;
+  }
+
+  .card-grid__container {
+    gap: 8px;
+  }
+}
+
+/* Landscape orientation on mobile - adjust layout */
+@media (max-width: 767px) and (orientation: landscape) {
+  .card-grid {
+    padding: 8px;
+  }
+  
+  .card-grid__container {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Portrait orientation on tablet - optimize vertical space */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .card-grid__container {
+    gap: 20px;
+  }
+}
+
+/* Landscape orientation on tablet - optimize horizontal space */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .card-grid {
+    padding: 20px;
+  }
+  
+  .card-grid__container {
+    gap: 14px;
+  }
+}
+
+/* High DPI displays - ensure crisp rendering */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .card-grid__container {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}

@@ -1,0 +1,190 @@
+/**
+ * PersonaSnapshot component styles
+ * Card-style display for persona snapshot
+ */
+
+.persona-snapshot {
+  width: 100%;
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.persona-snapshot__card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 20, 40, 0.95) 0%,
+    rgba(40, 30, 50, 0.95) 100%
+  );
+  border-radius: 16px;
+  border: 2px solid rgba(150, 100, 150, 0.4);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  animation: card-fade-in 0.8s ease-out;
+}
+
+@keyframes card-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative corner accents */
+.persona-snapshot__card::before,
+.persona-snapshot__card::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(150, 100, 150, 0.3);
+}
+
+.persona-snapshot__card::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 16px;
+}
+
+.persona-snapshot__card::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 16px;
+}
+
+.persona-snapshot__header {
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid rgba(150, 100, 150, 0.2);
+  background: linear-gradient(
+    180deg,
+    rgba(50, 30, 60, 0.3) 0%,
+    transparent 100%
+  );
+}
+
+.persona-snapshot__title {
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: bold;
+  color: #e0d0ff;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.persona-snapshot__body {
+  padding: 32px;
+}
+
+.persona-snapshot__text {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d0c0e0;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  font-style: italic;
+}
+
+.persona-snapshot__footer {
+  padding: 16px 32px 24px;
+  text-align: right;
+  border-top: 1px solid rgba(150, 100, 150, 0.2);
+  background: linear-gradient(
+    0deg,
+    rgba(50, 30, 60, 0.3) 0%,
+    transparent 100%
+  );
+}
+
+.persona-snapshot__attribution {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: rgba(200, 180, 220, 0.7);
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+/* Subtle glow effect */
+.persona-snapshot__card {
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(150, 100, 150, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effect */
+.persona-snapshot__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(150, 100, 150, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease-out;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .persona-snapshot {
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .persona-snapshot__header {
+    padding: 24px 20px 16px;
+  }
+
+  .persona-snapshot__title {
+    font-size: 20px;
+  }
+
+  .persona-snapshot__body {
+    padding: 24px 20px;
+  }
+
+  .persona-snapshot__text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .persona-snapshot__footer {
+    padding: 12px 20px 20px;
+  }
+
+  .persona-snapshot__attribution {
+    font-size: 12px;
+  }
+
+  .persona-snapshot__card::before,
+  .persona-snapshot__card::after {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .persona-snapshot__card {
+    animation: none !important;
+  }
+
+  .persona-snapshot__card:hover {
+    transform: none;
+    transition: none;
+  }
+}

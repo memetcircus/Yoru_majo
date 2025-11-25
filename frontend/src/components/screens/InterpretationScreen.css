@@ -1,0 +1,297 @@
+/**
+ * InterpretationScreen styles
+ * 
+ * Dark, atmospheric styling for the psychological analysis screen
+ */
+
+.interpretation-screen {
+  position: relative;
+  min-height: 100vh;
+  background: #000;
+  color: #e0e0e0;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+/* Bathroom background - starts blurred, unblurs when witch finishes */
+.interpretation-screen::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/bg_bathroom_tokyo_night_4k.png');
+  background-size: cover;
+  background-position: center;
+  filter: blur(12px);
+  z-index: -1;
+  transition: filter 1.5s ease-out;
+}
+
+/* Unblur background when scorecard is visible */
+.interpretation-screen--unblurred::before {
+  filter: blur(3px);
+}
+
+.interpretation-screen__container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  opacity: 1;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.interpretation-screen__container--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Header */
+.interpretation-screen__header {
+  text-align: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.interpretation-screen__title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.5rem 0;
+  color: #f0f0f0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.interpretation-screen__subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+  color: #a0a0a0;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.interpretation-screen__section {
+  background: rgba(20, 20, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.interpretation-screen__section-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  margin: 0 0 1.5rem 0;
+  color: #d0d0d0;
+  text-align: center;
+}
+
+/* Reading Indicator */
+.interpretation-screen__reading-indicator {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* Deeper Reading */
+.interpretation-screen__reading {
+  background: rgba(30, 20, 40, 0.6);
+  border-color: rgba(150, 100, 200, 0.2);
+}
+
+.interpretation-screen__reading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.interpretation-screen__paragraph {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #c0c0c0;
+  margin: 0;
+  text-align: justify;
+}
+
+/* Ritual Hint */
+.interpretation-screen__ritual-hint {
+  background: rgba(40, 20, 20, 0.6);
+  border-color: rgba(200, 100, 100, 0.2);
+}
+
+.interpretation-screen__ritual-hint-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #d0b0b0;
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Action Section */
+.interpretation-screen__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 2rem;
+  background: rgba(10, 10, 20, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Ask the Mirror Button */
+.interpretation-screen__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 3rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4a1a4a 0%, #2a0a3a 100%);
+  border: 2px solid rgba(200, 100, 200, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(150, 50, 150, 0.3);
+}
+
+.interpretation-screen__button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a2a5a 0%, #3a1a4a 100%);
+  border-color: rgba(200, 100, 200, 0.8);
+  box-shadow: 0 6px 30px rgba(150, 50, 150, 0.5);
+  transform: translateY(-2px);
+}
+
+.interpretation-screen__button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(150, 50, 150, 0.4);
+}
+
+.interpretation-screen__button--locked {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-color: rgba(100, 100, 100, 0.3);
+  color: #808080;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.interpretation-screen__button--locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Touch device adjustments */
+@media (hover: none) and (pointer: coarse) {
+  .interpretation-screen__button {
+    /* Larger tap target for touch */
+    min-height: 60px;
+    -webkit-tap-highlight-color: rgba(200, 100, 200, 0.3);
+  }
+  
+  .interpretation-screen__button:active:not(:disabled) {
+    /* Immediate visual feedback on tap */
+    transform: scale(0.98);
+    transition: transform 0.1s ease-out;
+  }
+}
+
+.interpretation-screen__button-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.interpretation-screen__button-text {
+  line-height: 1;
+}
+
+.interpretation-screen__button-hint {
+  font-size: 0.9rem;
+  color: #909090;
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .interpretation-screen {
+    padding: 1rem 0.5rem;
+  }
+
+  .interpretation-screen__container {
+    gap: 1.5rem;
+  }
+
+  .interpretation-screen__title {
+    font-size: 2rem;
+  }
+
+  .interpretation-screen__section {
+    padding: 1.5rem;
+  }
+
+  .interpretation-screen__section-title {
+    font-size: 1.25rem;
+  }
+
+  .interpretation-screen__paragraph {
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .interpretation-screen__button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .interpretation-screen__title {
+    font-size: 1.5rem;
+  }
+
+  .interpretation-screen__section {
+    padding: 1rem;
+  }
+
+  .interpretation-screen__button {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Orientation-specific adjustments */
+@media (max-width: 767px) and (orientation: landscape) {
+  .interpretation-screen {
+    padding: 1rem 2rem;
+  }
+
+  .interpretation-screen__container {
+    gap: 1.5rem;
+  }
+
+  .interpretation-screen__section {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .interpretation-screen__container {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .interpretation-screen {
+    padding: 1.5rem 2rem;
+  }
+}

@@ -196,7 +196,7 @@
   },
 
   "llm": {
-    "engine": "gemini-3.0-flash",
+    "engine": "gemini-2.5-flash",
     "endpointHint": "Cloud Run backend using Gemini API",
     "envVars": {
       "google": "GEMINI_API_KEY",

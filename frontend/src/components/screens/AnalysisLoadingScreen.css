@@ -1,0 +1,146 @@
+/**
+ * AnalysisLoadingScreen styles
+ * 
+ * Atmospheric loading screen with animated text and pulsing dots.
+ */
+
+.analysis-loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+  z-index: 1000;
+}
+
+/* Background: bathroom mirror with blur effect (depth of field) */
+.analysis-loading-screen__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/bg_bathroom_tokyo_night_4k.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  filter: blur(12px);
+  z-index: 1;
+  animation: backgroundFadeIn 1.2s ease-out 0.3s forwards;
+}
+
+@keyframes backgroundFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* Content container */
+.analysis-loading-screen__content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Title text - atmospheric breathing effect with subtle blur */
+.analysis-loading-screen__title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #c0c0c0;
+  margin: 0 0 1.5rem 0;
+  opacity: 0.85;
+  text-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.4),
+    0 0 40px rgba(0, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.8);
+  animation: titleBreathing 3s ease-in-out infinite;
+  backdrop-filter: none;
+}
+
+/* Breathing animation - subtle blur + opacity + glow */
+@keyframes titleBreathing {
+  0%, 100% {
+    opacity: 0.75;
+    filter: blur(0.3px);
+    text-shadow: 
+      0 0 15px rgba(0, 255, 255, 0.3),
+      0 0 30px rgba(0, 255, 255, 0.15),
+      0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+  50% {
+    opacity: 0.95;
+    filter: blur(0px);
+    text-shadow: 
+      0 0 25px rgba(0, 255, 255, 0.5),
+      0 0 50px rgba(0, 255, 255, 0.25),
+      0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Pulsing dots */
+.analysis-loading-screen__dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.analysis-loading-screen__dots .dot {
+  width: 12px;
+  height: 12px;
+  background-color: #00ffff;
+  border-radius: 50%;
+  animation: dotPulse 1.4s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+.analysis-loading-screen__dots .dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.analysis-loading-screen__dots .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.analysis-loading-screen__dots .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .analysis-loading-screen__title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .analysis-loading-screen__title {
+    font-size: 1.2rem;
+  }
+  
+  .analysis-loading-screen__dots .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+

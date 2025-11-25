@@ -389,6 +389,28 @@ When the user reaches the **Final Mirror Ritual**:
      - The ritual refuses to engage with forbidden topics.
      - In crisis, the game stops being a horror toy and becomes a doorway to real help.
 
+### 10.9 Updated Implementation (MVP)
+
+**Screen Setup:**
+- Background: Tokyo bathroom (clear)
+- Witch: `overlay_witch_future_omen.png` with jitter
+- Input: Single-line (textbox + send button) at bottom
+
+**Flow:**
+1. User submits question → `/api/omen/ask` endpoint
+2. Backend classifies + generates response
+3. Witch speaks (except harmful queries)
+4. Post-speech: retry (if allowed) or fade to splash
+
+**Retry Logic:**
+- Max 2 attempts total
+- Retry for irrelevant/inappropriate (attempt 1 only)
+- No retry for relevant/harmful
+
+**Session End:**
+- All paths return to splash
+- Session/UI state reset
+
 ---
 
 ## 11. Tech & Deployment Preferences

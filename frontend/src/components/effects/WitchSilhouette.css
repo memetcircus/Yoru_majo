@@ -1,0 +1,87 @@
+/**
+ * WitchSilhouette component styles
+ * Occasional witch silhouette flash in deep mode
+ */
+
+.witch-silhouette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 300;
+  animation: silhouette-flash 0.3s ease-out;
+}
+
+@keyframes silhouette-flash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.witch-silhouette__image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  background-image: url('/assets/img/overlay_witch_silhouette_01.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0) opacity(0.7);
+  mix-blend-mode: overlay;
+}
+
+/* Add eerie glow effect */
+.witch-silhouette::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(100, 0, 100, 0.3) 0%,
+    transparent 60%
+  );
+  animation: glow-pulse 0.3s ease-out;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .witch-silhouette__image {
+    width: 80%;
+    height: 70%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .witch-silhouette {
+    animation: none !important;
+    opacity: 0.5;
+  }
+
+  .witch-silhouette::before {
+    animation: none !important;
+  }
+}

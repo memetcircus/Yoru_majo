@@ -1,0 +1,391 @@
+/**
+ * FinalOmenScreen styles
+ * 
+ * Dark, atmospheric final ritual screen with:
+ * - Bathroom background
+ * - Witch silhouette 02 with jitter
+ * - Input overlay at bottom
+ * - Response display
+ * - Fade out transition
+ */
+
+.final-omen-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  opacity: 1;
+  transition: opacity 1s ease-out;
+}
+
+.final-omen-screen--fading {
+  opacity: 0;
+}
+
+/* Bathroom background */
+.final-omen-screen__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/bg_bathroom_tokyo_night_4k.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+/* Witch silhouette (future omen variant) */
+.final-omen-screen__witch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  max-height: 1200px;
+  background-image: url('/assets/img/overlay_witch_future_omen.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+  
+  /* CSS variables for jitter (set by JavaScript) */
+  --jitter-x: 0px;
+  --jitter-y: 0px;
+  --jitter-opacity: 0.75;
+  
+  /* Apply jitter + breathing transform */
+  transform: translate(
+    calc(-50% + var(--jitter-x)),
+    calc(-50% + var(--jitter-y))
+  );
+  
+  opacity: var(--jitter-opacity);
+  
+  animation: 
+    witchFadeIn 1.5s ease-out forwards,
+    witchBreathing 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes witchFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--jitter-opacity);
+  }
+}
+
+/* Fade out witch during scream (for inappropriate queries) */
+.final-omen-screen__witch--fading-out {
+  animation: witchFadeOut 1.5s ease-out forwards !important;
+}
+
+@keyframes witchFadeOut {
+  from {
+    opacity: var(--jitter-opacity);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Breathing animation - subtle scale pulse (works with jitter) */
+@keyframes witchBreathing {
+  0%, 100% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) scale(1);
+    filter: blur(0.3px);
+  }
+  50% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) scale(1.01);
+    filter: blur(0px);
+  }
+}
+
+/* Input overlay at bottom */
+.final-omen-screen__input-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  z-index: 10;
+  animation: inputFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes inputFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form layout (single line: input + button) */
+.final-omen-screen__form {
+  display: flex;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Input field */
+.final-omen-screen__input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  background: rgba(20, 20, 30, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.final-omen-screen__input:focus {
+  border-color: rgba(200, 100, 200, 0.6);
+  box-shadow: 0 0 20px rgba(200, 100, 200, 0.3);
+}
+
+.final-omen-screen__input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.final-omen-screen__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Send button */
+.final-omen-screen__send {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #4a1a4a 0%, #2a0a3a 100%);
+  border: 2px solid rgba(200, 100, 200, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.final-omen-screen__send:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a2a5a 0%, #3a1a4a 100%);
+  border-color: rgba(200, 100, 200, 0.8);
+  box-shadow: 0 4px 20px rgba(150, 50, 150, 0.4);
+  transform: translateY(-2px);
+}
+
+.final-omen-screen__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading hint */
+.final-omen-screen__loading-hint {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(200, 150, 200, 0.8);
+  font-style: italic;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Retry hint */
+.final-omen-screen__retry-hint {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 100, 100, 0.8);
+  font-style: italic;
+}
+
+/* Response display */
+.final-omen-screen__response {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 700px;
+  padding: 2.5rem;
+  background: rgba(10, 10, 20, 0.95);
+  border: 2px solid rgba(200, 100, 200, 0.4);
+  border-radius: 12px;
+  z-index: 15;
+  animation: responseFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes responseFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.final-omen-screen__response-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #e0e0e0;
+  text-align: center;
+  margin: 0;
+}
+
+/* Response variants */
+.final-omen-screen__response--relevant {
+  border-color: rgba(100, 200, 100, 0.4);
+}
+
+.final-omen-screen__response--irrelevant_statement {
+  border-color: rgba(200, 200, 100, 0.4);
+}
+
+.final-omen-screen__response--inappropriate_query {
+  border-color: rgba(200, 100, 100, 0.6);
+}
+
+.final-omen-screen__response--harmful_query {
+  border-color: rgba(100, 100, 200, 0.4);
+  background: rgba(20, 20, 40, 0.95);
+}
+
+/* Retry button */
+.final-omen-screen__retry-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(100, 50, 100, 0.6);
+  border: 1px solid rgba(200, 100, 200, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final-omen-screen__retry-button:hover {
+  background: rgba(120, 60, 120, 0.8);
+  border-color: rgba(200, 100, 200, 0.6);
+}
+
+/* Return button (Start New Ritual) */
+.final-omen-screen__return-button {
+  margin-top: 1.5rem;
+  padding: 0.875rem 2.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #4a1a4a 0%, #2a0a3a 100%);
+  border: 2px solid rgba(200, 100, 200, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.final-omen-screen__return-button--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  animation: buttonFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.final-omen-screen__return-button--visible:hover {
+  background: linear-gradient(135deg, #5a2a5a 0%, #3a1a4a 100%);
+  border-color: rgba(200, 100, 200, 0.8);
+  box-shadow: 0 4px 20px rgba(150, 50, 150, 0.4);
+  transform: translateY(-2px);
+}
+
+.final-omen-screen__return-button:disabled {
+  cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .final-omen-screen__input-overlay {
+    padding: 1.5rem 1rem;
+  }
+  
+  .final-omen-screen__form {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .final-omen-screen__send {
+    width: 100%;
+  }
+  
+  .final-omen-screen__response {
+    max-width: 90%;
+    padding: 2rem 1.5rem;
+  }
+  
+  .final-omen-screen__response-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .final-omen-screen__input {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+  }
+  
+  .final-omen-screen__send {
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+  }
+  
+  .final-omen-screen__response {
+    padding: 1.5rem 1rem;
+  }
+  
+  .final-omen-screen__response-text {
+    font-size: 1rem;
+  }
+}

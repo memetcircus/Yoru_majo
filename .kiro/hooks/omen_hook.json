@@ -63,7 +63,7 @@
     "Input.user_question is only passed here AFTER upstream classification has marked the query as ‘relevant’. Inappropriate or harmful content must be filtered before calling this hook.",
     "Map qrng_value to an omen template using the qrngMapping rules in yorumajo_interpretation_omen_spec.json (mod templates.length, then adjust by tone weights).",
     "Build the omenUserTemplate prompt with: shadow_title, personality_digest, user_question (may be empty), selected omen_template pattern, and a short qrng_context derived from qrng_value (e.g. which tone bucket or random index was chosen).",
-    "Use Gemini (e.g. gemini-3.0-flash) to generate a short omen (<= ~80 words). The content must stay symbolic, metaphorical, and horror-flavoured, NEVER giving real-world medical, legal, or financial advice, and NEVER encouraging self-harm or violence.",
+    "Use Gemini (e.g. gemini-2.5-flash) to generate a short omen (<= ~80 words). The content must stay symbolic, metaphorical, and horror-flavoured, NEVER giving real-world medical, legal, or financial advice, and NEVER encouraging self-harm or violence.",
     "If user_question is empty, generate an omen anchored only in the profile (shadow_title + personality_digest) and the chosen template.",
     "Return ONLY the textual omen and metadata; do not trigger TTS here. The caller (UI/audio pipeline) will invoke tts_hook to speak omen_text in the witch voice."
   ]

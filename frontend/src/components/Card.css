@@ -1,0 +1,215 @@
+/**
+ * Card component styles
+ * Implements hover, selection, and locked states with animations
+ */
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+  perspective: 1000px;
+  /* Performance optimization: hint browser about transform changes */
+  will-change: transform;
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+  /* Performance optimization: hint browser about transform changes */
+  will-change: transform;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: filter 0.3s ease-out, opacity 0.3s ease-out;
+  user-select: none;
+}
+
+/* Hover state - scale and jitter */
+.card--hover {
+  animation: card-jitter 0.3s ease-in-out;
+}
+
+.card--hover .card__inner {
+  transform: scale(1.05);
+}
+
+@keyframes card-jitter {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px) rotate(-0.5deg); }
+  50% { transform: translateX(2px) rotate(0.5deg); }
+  75% { transform: translateX(-1px) rotate(-0.25deg); }
+}
+
+/* Selected state - subtle glow effect */
+.card--selected .card__image {
+  animation: card-glow 0.5s ease-out forwards;
+}
+
+@keyframes card-glow {
+  0% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(150, 100, 200, 0.8),
+                0 0 40px 8px rgba(150, 100, 200, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 15px 3px rgba(150, 100, 200, 0.6),
+                0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Locked state - darken and desaturate */
+.card--locked {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.card--locked .card__image {
+  filter: brightness(0.4) saturate(0.3);
+  opacity: 0.6;
+}
+
+/* Flash effect overlays */
+.card__flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  /* Performance optimization: hint browser about opacity and transform changes */
+  will-change: opacity, transform;
+}
+
+/* Fear selection - subtle red glow */
+.card__flash--fear {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 100, 100, 0.3) 0%,
+    rgba(255, 50, 50, 0.15) 50%,
+    transparent 100%
+  );
+  animation: flash-subtle 0.5s ease-out;
+}
+
+@keyframes flash-subtle {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Closer selection - subtle blue glow */
+.card__flash--closer {
+  background: radial-gradient(
+    circle at center,
+    rgba(100, 150, 255, 0.3) 0%,
+    rgba(50, 100, 255, 0.15) 50%,
+    transparent 100%
+  );
+  animation: flash-subtle 0.5s ease-out;
+}
+
+/* Spark trail effects */
+.card__spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  /* Performance optimization: hint browser about opacity and transform changes */
+  will-change: opacity, transform;
+}
+
+/* Fear selection - no spark trail (removed) */
+.card__spark--fear {
+  display: none;
+}
+
+/* Closer selection - no spark trail (removed) */
+.card__spark--closer {
+  display: none;
+}
+
+/* Accessibility - focus indicator */
+.card:focus-visible {
+  outline: 2px solid rgba(100, 150, 255, 0.8);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Touch device adjustments - replace hover with tap feedback */
+@media (hover: none) and (pointer: coarse) {
+  .card {
+    /* Add tap highlight for touch devices */
+    -webkit-tap-highlight-color: rgba(150, 150, 200, 0.3);
+  }
+  
+  .card--hover .card__inner {
+    /* Reduce hover effect on touch devices (triggered by tap) */
+    transform: scale(1.03);
+  }
+  
+  .card--hover {
+    /* Shorter animation for tap feedback */
+    animation: card-tap-feedback 0.2s ease-out;
+  }
+  
+  @keyframes card-tap-feedback {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: scale(0.98); }
+  }
+}
+
+/* Tablet (768-1023px) - Maintain readability */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card {
+    /* Slightly reduce scale on hover for tablet */
+    max-width: 100%;
+  }
+  
+  .card--hover .card__inner {
+    transform: scale(1.04);
+  }
+  
+  .card__image {
+    border-radius: 6px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__inner,
+  .card__image,
+  .card__flash,
+  .card__spark {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .card--hover .card__inner {
+    transform: scale(1.02);
+  }
+}

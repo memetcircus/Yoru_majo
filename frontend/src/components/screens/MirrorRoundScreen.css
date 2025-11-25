@@ -1,0 +1,162 @@
+/**
+ * MirrorRoundScreen styles
+ * Full-screen mirror ritual interface with card grid and atmospheric effects
+ */
+
+.mirror-round-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Instruction text - auto-hide */
+.mirror-round-screen__instruction {
+  position: absolute;
+  top: 6.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.875rem 2rem;
+  background: rgba(10, 10, 20, 0.85);
+  border: 1px solid rgba(200, 150, 200, 0.3);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  pointer-events: none;
+}
+
+.mirror-round-screen__instruction--visible {
+  opacity: 1;
+}
+
+.mirror-round-screen__instruction--hidden {
+  opacity: 0;
+}
+
+
+
+.mirror-round-screen__instruction-main {
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #e8e8f0;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.mirror-round-screen__instruction-sub {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(200, 150, 200, 0.8);
+  text-transform: uppercase;
+}
+
+.mirror-round-screen__grid-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Desktop (≥1024px) - Full mirror layout with optimal spacing */
+@media (min-width: 1024px) {
+  .mirror-round-screen__grid-container {
+    max-width: 1400px;
+    padding: 3rem;
+  }
+}
+
+/* Large desktop (≥1440px) - Maximum immersion */
+@media (min-width: 1440px) {
+  .mirror-round-screen__grid-container {
+    max-width: 1600px;
+    padding: 4rem;
+  }
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1023px) {
+  .mirror-round-screen__grid-container {
+    max-width: 900px;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mirror-round-screen__instruction {
+    top: 4.25rem;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .mirror-round-screen__instruction-main {
+    font-size: 1rem;
+  }
+  
+  .mirror-round-screen__instruction-sub {
+    font-size: 0.8rem;
+  }
+  
+  .mirror-round-screen__grid-container {
+    max-width: 100%;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mirror-round-screen__instruction {
+    top: 3.75rem;
+    padding: 0.625rem 1.25rem;
+    max-width: 90%;
+  }
+  
+  .mirror-round-screen__instruction-main {
+    font-size: 0.95rem;
+  }
+  
+  .mirror-round-screen__instruction-sub {
+    font-size: 0.75rem;
+  }
+  
+  .mirror-round-screen__grid-container {
+    padding: 0.5rem;
+  }
+}
+
+/* Orientation-specific adjustments */
+@media (max-width: 767px) and (orientation: landscape) {
+  .mirror-round-screen__grid-container {
+    padding: 0.75rem;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .mirror-round-screen__grid-container {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .mirror-round-screen__grid-container {
+    padding: 1.25rem;
+  }
+}

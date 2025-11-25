@@ -1,0 +1,266 @@
+/**
+ * Scorecard component styles
+ * Bar chart display of factor scores
+ */
+
+.scorecard {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 20, 40, 0.95) 0%,
+    rgba(30, 30, 50, 0.95) 100%
+  );
+  border-radius: 16px;
+  border: 2px solid rgba(100, 100, 150, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.scorecard__title {
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  color: #e0e0ff;
+  text-align: center;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: 2px;
+}
+
+.scorecard__subtitle {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: rgba(200, 200, 220, 0.7);
+  text-align: center;
+  margin: 0 0 32px 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.scorecard__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scorecard__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scorecard__label {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #c0c0d0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scorecard__badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scorecard__badge--dominant {
+  background: rgba(255, 100, 100, 0.3);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 100, 100, 0.5);
+}
+
+.scorecard__badge--rejected {
+  background: rgba(100, 100, 255, 0.3);
+  color: #6bb6ff;
+  border: 1px solid rgba(100, 100, 255, 0.5);
+}
+
+.scorecard__bar-container {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 100, 150, 0.2);
+}
+
+.scorecard__bar {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(100, 100, 150, 0.6) 0%,
+    rgba(120, 120, 180, 0.8) 100%
+  );
+  border-radius: 8px;
+  transition: width 0.8s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  box-shadow: 0 2px 8px rgba(100, 100, 150, 0.4);
+}
+
+.scorecard__bar--dominant {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 50, 50, 0.7) 0%,
+    rgba(255, 100, 100, 0.9) 100%
+  );
+  box-shadow: 0 2px 12px rgba(255, 100, 100, 0.6);
+}
+
+.scorecard__bar--rejected {
+  background: linear-gradient(
+    90deg,
+    rgba(50, 100, 200, 0.7) 0%,
+    rgba(100, 150, 255, 0.9) 100%
+  );
+  box-shadow: 0 2px 12px rgba(100, 150, 255, 0.6);
+}
+
+.scorecard__value {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.scorecard__legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(100, 100, 150, 0.2);
+}
+
+.scorecard__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #c0c0d0;
+}
+
+.scorecard__legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.scorecard__legend-color--dominant {
+  background: linear-gradient(
+    135deg,
+    rgba(200, 50, 50, 0.7) 0%,
+    rgba(255, 100, 100, 0.9) 100%
+  );
+}
+
+.scorecard__legend-color--rejected {
+  background: linear-gradient(
+    135deg,
+    rgba(50, 100, 200, 0.7) 0%,
+    rgba(100, 150, 255, 0.9) 100%
+  );
+}
+
+/* Animation on load */
+.scorecard__bar {
+  animation: bar-grow 0.8s ease-out;
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0 !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .scorecard {
+    padding: 20px;
+  }
+
+  .scorecard__title {
+    font-size: 22px;
+  }
+
+  .scorecard__subtitle {
+    font-size: 12px;
+  }
+
+  .scorecard__label {
+    font-size: 12px;
+  }
+
+  .scorecard__bar-container {
+    height: 28px;
+  }
+
+  .scorecard__legend {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .scorecard__bar {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Stacked bars for deep mode (light + dark breakdown) */
+.scorecard__bar-stacked {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.scorecard__bar--light {
+  background: linear-gradient(
+    90deg,
+    rgba(100, 120, 200, 0.6) 0%,
+    rgba(120, 140, 220, 0.8) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.scorecard__bar--dark {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 80, 80, 0.6) 0%,
+    rgba(220, 100, 100, 0.8) 100%
+  );
+}
+
+/* Legend colors for deep mode */
+.scorecard__legend-color--light {
+  background: linear-gradient(
+    90deg,
+    rgba(100, 120, 200, 0.8) 0%,
+    rgba(120, 140, 220, 1) 100%
+  );
+}
+
+.scorecard__legend-color--dark {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 80, 80, 0.8) 0%,
+    rgba(220, 100, 100, 1) 100%
+  );
+}

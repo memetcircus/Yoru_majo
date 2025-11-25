@@ -1,0 +1,235 @@
+/**
+ * ErrorBoundary component styles
+ * User-friendly error display
+ */
+
+.error-boundary {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 10, 30, 0.98) 0%,
+    rgba(30, 15, 40, 0.98) 100%
+  );
+  z-index: 9999;
+  padding: 20px;
+}
+
+.error-boundary__container {
+  max-width: 600px;
+  width: 100%;
+  padding: 48px;
+  background: linear-gradient(
+    135deg,
+    rgba(40, 20, 50, 0.95) 0%,
+    rgba(50, 25, 60, 0.95) 100%
+  );
+  border-radius: 16px;
+  border: 2px solid rgba(200, 100, 100, 0.4);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(200, 100, 100, 0.2);
+  text-align: center;
+  animation: error-fade-in 0.5s ease-out;
+}
+
+@keyframes error-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-boundary__icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  animation: icon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.error-boundary__title {
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff8080;
+  margin: 0 0 16px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: 2px;
+}
+
+.error-boundary__message {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d0c0e0;
+  margin: 0 0 32px 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.error-boundary__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.error-boundary__button {
+  padding: 12px 24px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+}
+
+.error-boundary__button--primary {
+  background: linear-gradient(
+    135deg,
+    rgba(200, 50, 50, 0.8) 0%,
+    rgba(150, 30, 30, 0.9) 100%
+  );
+  border-color: rgba(255, 100, 100, 0.6);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(200, 50, 50, 0.4);
+}
+
+.error-boundary__button--primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(220, 70, 70, 0.9) 0%,
+    rgba(170, 50, 50, 1) 100%
+  );
+  box-shadow: 0 6px 16px rgba(200, 50, 50, 0.6);
+  transform: translateY(-2px);
+}
+
+.error-boundary__button--secondary {
+  background: transparent;
+  border-color: rgba(150, 100, 150, 0.6);
+  color: #c0c0d0;
+}
+
+.error-boundary__button--secondary:hover {
+  background: rgba(150, 100, 150, 0.2);
+  border-color: rgba(150, 100, 150, 0.8);
+  transform: translateY(-2px);
+}
+
+.error-boundary__button:active {
+  transform: translateY(0);
+}
+
+.error-boundary__details {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(150, 100, 150, 0.2);
+  text-align: left;
+}
+
+.error-boundary__summary {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #a0a0b0;
+  cursor: pointer;
+  margin-bottom: 16px;
+  user-select: none;
+}
+
+.error-boundary__summary:hover {
+  color: #c0c0d0;
+}
+
+.error-boundary__error-info {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid rgba(100, 100, 150, 0.2);
+}
+
+.error-boundary__error-name {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #ff8080;
+  margin: 0 0 12px 0;
+  word-break: break-word;
+}
+
+.error-boundary__stack {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #a0a0b0;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .error-boundary__container {
+    padding: 32px 24px;
+  }
+
+  .error-boundary__icon {
+    font-size: 48px;
+  }
+
+  .error-boundary__title {
+    font-size: 22px;
+  }
+
+  .error-boundary__message {
+    font-size: 14px;
+  }
+
+  .error-boundary__actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .error-boundary__button {
+    width: 100%;
+    padding: 14px 20px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .error-boundary__container,
+  .error-boundary__icon {
+    animation: none !important;
+  }
+
+  .error-boundary__button {
+    transition: none !important;
+  }
+
+  .error-boundary__button:hover {
+    transform: none;
+  }
+}

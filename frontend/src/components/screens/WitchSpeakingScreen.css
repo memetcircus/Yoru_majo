@@ -1,0 +1,138 @@
+/**
+ * WitchSpeakingScreen styles
+ * 
+ * Creates atmospheric witch appearance with mirror closeup background.
+ * Completely covers scorecard during witch speech, then fades out to reveal it.
+ */
+
+.witch-speaking-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999; /* Always above to prevent scorecard flash */
+  opacity: 1; /* Start visible (background blurred) */
+  visibility: visible;
+  pointer-events: none;
+  background-color: #000;
+}
+
+/* When not visible, fade out smoothly */
+.witch-speaking-screen:not(.witch-speaking-screen--visible) {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  pointer-events: none;
+}
+
+.witch-speaking-screen--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Bathroom background - starts blurred like loading screen, then unblurs */
+.witch-speaking-screen__frost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/bg_bathroom_tokyo_night_4k.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 1; /* Always visible for seamless transition */
+  filter: blur(12px); /* Start blurred like loading screen */
+  z-index: 1;
+}
+
+.witch-speaking-screen--visible .witch-speaking-screen__frost {
+  animation: backgroundUnblur 1.5s ease-out forwards;
+}
+
+/* Remove blur - seamless transition from loading screen */
+@keyframes backgroundUnblur {
+  from {
+    filter: blur(12px);
+  }
+  to {
+    filter: blur(0px);
+  }
+}
+
+/* Witch silhouette - much larger, with audio-synced jitter (TV static effect) */
+.witch-speaking-screen__silhouette {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130%; 
+  max-width: 1300px;
+  height: 130%;
+  max-height: 1400px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+  opacity: 0;
+  
+  /* CSS variables for jitter (set by JavaScript) */
+  --jitter-x: 0px;
+  --jitter-y: 0px;
+  --jitter-opacity: 0.7;
+  
+  /* Apply jitter transform */
+  transform: translate(
+    calc(-50% + var(--jitter-x)),
+    calc(-50% + var(--jitter-y))
+  );
+}
+
+/* Witch fades in AFTER background unblurs, then breathes */
+.witch-speaking-screen--visible .witch-speaking-screen__silhouette {
+  animation: 
+    witchFadeIn 0.6s ease-out 1.5s forwards,
+    witchBreathing 3.5s ease-in-out 2.1s infinite;
+}
+
+/* Fade-in animation for witch silhouette (delayed after background) */
+@keyframes witchFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    /* Use jitter opacity from CSS variable (set by audio analyzer) */
+    opacity: var(--jitter-opacity);
+  }
+}
+
+/* Breathing animation - subtle scale + opacity pulse */
+@keyframes witchBreathing {
+  0%, 100% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) scale(1);
+    filter: blur(0.3px);
+  }
+  50% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) scale(1.01);
+    filter: blur(0px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .witch-speaking-screen__silhouette {
+    width: 60%;
+    height: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .witch-speaking-screen__silhouette {
+    width: 70%;
+    height: 45%;
+  }
+}
