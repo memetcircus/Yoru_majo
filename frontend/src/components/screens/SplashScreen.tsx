@@ -30,44 +30,35 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
   const setBgmPlaying = useAudioStore((state) => state.setBgmPlaying);
 
   /**
-   * Play entrance audio on component mount
+   * Play entrance audio on first user interaction (button click)
    * Requirements: 1.5
    */
-  useEffect(() => {
-    const playEntranceAudio = async () => {
-      try {
-        // Initialize audio if not already done
-        if (!audioService.isInitialized()) {
-          await audioService.initialize();
-        }
-
-        // Play BGM from menu pool
-        // Using the main loop BGM for splash screen
-        audioService.playBgm('bg/bg_music_yoromajo_main_loop.mp3', true);
-        setBgmPlaying(true, 'bg_music_yoromajo_main_loop');
-
-        // Play random entrance voice clip
-        // Entrance clips are numbered 01-06
-        const entranceClipNumber = Math.floor(Math.random() * 6) + 1;
-        const entranceClipId = `0${entranceClipNumber}`.slice(-2);
-        const entranceClipPath = `voice/normal/ym_entrance_${entranceClipId}.mp3`;
-        
-        audioService.playVoice(entranceClipPath);
-
-        console.log('[SplashScreen] Entrance audio started');
-      } catch (error) {
-        console.error('[SplashScreen] Failed to play entrance audio:', error);
-        // Don't block UI if audio fails
+  const playEntranceAudio = async () => {
+    try {
+      // Initialize audio if not already done
+      if (!audioService.isInitialized()) {
+        await audioService.initialize();
       }
-    };
 
-    playEntranceAudio();
+      // Play BGM from menu pool
+      // Using the main loop BGM for splash screen
+      audioService.playBgm('bg/bg_music_yoromajo_main_loop.mp3', true);
+      setBgmPlaying(true, 'bg_music_yoromajo_main_loop');
 
-    // Cleanup: stop BGM when leaving splash screen
-    return () => {
-      // Note: We don't stop BGM here as it should continue into the game
-    };
-  }, [setBgmPlaying]);
+      // Play random entrance voice clip
+      // Entrance clips are numbered 01-06
+      const entranceClipNumber = Math.floor(Math.random() * 6) + 1;
+      const entranceClipId = `0${entranceClipNumber}`.slice(-2);
+      const entranceClipPath = `voice/normal/ym_entrance_${entranceClipId}.mp3`;
+      
+      audioService.playVoice(entranceClipPath);
+
+      console.log('[SplashScreen] Entrance audio started');
+    } catch (error) {
+      console.error('[SplashScreen] Failed to play entrance audio:', error);
+      // Don't block UI if audio fails
+    }
+  };
 
   /**
    * Handle mode selection
@@ -77,6 +68,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
     if (isSelecting) {
       return; // Prevent double-clicks
     }
+
+    // Play entrance audio on first user interaction
+    await playEntranceAudio();
 
     setIsSelecting(true);
     setLoading(true);

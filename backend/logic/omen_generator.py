@@ -21,6 +21,54 @@ from google.genai import types
 
 
 # =================================
+# SZONDI VECTOR MEANINGS
+# Psychological interpretations of each vector
+# =================================
+VECTOR_MEANINGS = {
+    'V1': {
+        'name': 'Aggression/Assertion',
+        'high': 'strong will, dominance, anger, assertiveness',
+        'low': 'passivity, submission, fear of conflict, gentleness'
+    },
+    'V2': {
+        'name': 'Sexuality/Eros',
+        'high': 'desire, passion, sensuality, attraction',
+        'low': 'repression, coldness, detachment, distance'
+    },
+    'V3': {
+        'name': 'Paroxysmal Ego',
+        'high': 'intensity, explosiveness, raw emotion, volatility',
+        'low': 'control, suppression, rigidity, restraint'
+    },
+    'V4': {
+        'name': 'Epileptoid',
+        'high': 'accumulation, holding on, possessiveness, attachment',
+        'low': 'letting go, release, abandonment, detachment'
+    },
+    'V5': {
+        'name': 'Catatonic',
+        'high': 'rigidity, stubbornness, inflexibility, fixation',
+        'low': 'flexibility, adaptability, fluidity, change'
+    },
+    'V6': {
+        'name': 'Paranoid',
+        'high': 'projection, suspicion, vigilance, distrust',
+        'low': 'trust, openness, vulnerability, naivety'
+    },
+    'V7': {
+        'name': 'Depressive',
+        'high': 'guilt, self-blame, melancholy, remorse',
+        'low': 'self-acceptance, lightness, denial, avoidance'
+    },
+    'V8': {
+        'name': 'Manic',
+        'high': 'expansion, grandiosity, euphoria, optimism',
+        'low': 'contraction, humility, pessimism, restraint'
+    }
+}
+
+
+# =================================
 # QUANTUM RANDOM NUMBER CACHE
 # Thread-safe cache to prevent API rate limits
 # =================================
@@ -136,30 +184,47 @@ def generate_omen(
     
     print(f"[OmenGenerator] Quantum number: {quantum_number} → Tone: {tone}")
     
-    # Build context from shadow profile if available
+    # Build rich context from shadow profile if available
     profile_context = ""
     if shadow_profile:
         dominant = shadow_profile.get('dominant_factors', [])
         rejected = shadow_profile.get('rejected_factors', [])
         
         if dominant:
-            profile_context += f"\nThe user's dominant shadow traits: {', '.join(dominant)}."
+            profile_context += "\n\nDOMINANT SHADOW TRAITS (what they embrace):\n"
+            for vector in dominant:
+                meaning = VECTOR_MEANINGS.get(vector, {})
+                traits = meaning.get('high', 'unknown')
+                profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+        
         if rejected:
-            profile_context += f"\nThe user rejects or fears: {', '.join(rejected)}."
+            profile_context += "\nREJECTED SHADOW TRAITS (what they fear/suppress):\n"
+            for vector in rejected:
+                meaning = VECTOR_MEANINGS.get(vector, {})
+                traits = meaning.get('low', 'unknown')
+                profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+        
+        # Add psychological insight
+        if dominant and rejected:
+            profile_context += "\nThis creates internal tension and complexity in their psyche."
     
     # Generate omen with Gemini
     omen_prompt = (
-        "You are Yoru Majo, the Night Witch who speaks through a haunted Tokyo bathroom mirror. "
+        "You are Yoru Majo, the Night Witch who speaks through a haunted bathroom mirror. "
         f"A user has asked: '{user_question}'\n"
         f"{profile_context}\n"
         f"Your predetermined tone is: **{tone}**.\n"
+        f"Quantum seed (use for unique variation): {quantum_number}\n"
         "Generate a mystical omen response (2-4 sentences) that:\n"
         "- Addresses their question indirectly and poetically\n"
-        "- Uses dark, eerie imagery (mirrors, fog, shadows, Tokyo night)\n"
+        "- Uses dark, eerie imagery (mirrors, fog, shadows, night, reflections, darkness)\n"
+        "- Weaves in their shadow profile traits naturally\n"
         "- Speaks in second person ('you...')\n"
         "- Matches the tone (dark/ambiguous/hopeful)\n"
         "- Does NOT give medical advice or definitive promises\n"
         "- Does NOT encourage risky real-world behavior\n"
+        "- Does NOT mention specific cities or locations\n"
+        "- MUST be unique and different each time (use quantum seed for variation)\n"
         "Output in the exact JSON format provided."
     )
     
@@ -170,10 +235,13 @@ def generate_omen(
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=OmenResponse,
+                temperature=1.2,  # Higher temperature for more variation
             ),
         )
         
         omen_data = json.loads(response.text)
+        
+        print(f"[OmenGenerator] Generated omen: {omen_data['omen_text'][:100]}...")
         
         return {
             'omen_text': omen_data['omen_text'],
@@ -185,7 +253,7 @@ def generate_omen(
         print(f"[OmenGenerator] Generation error: {e}")
         # Fallback omen
         fallback_omens = {
-            'dark': "The mirror shows only fog. Your path is shrouded, and the night offers no comfort.",
+            'dark': "The mirror shows only fog. Your path is shrouded, and the darkness offers no comfort.",
             'ambiguous': "The mirror flickers between light and shadow. Your fate is not yet written.",
             'hopeful': "The mirror glows faintly. A path opens before you, though mist still clings to its edges."
         }

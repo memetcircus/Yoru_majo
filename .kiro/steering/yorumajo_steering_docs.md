@@ -379,22 +379,87 @@ When the user reaches the **Final Mirror Ritual**:
    - `irrelevant_statement` → short, strict, slightly angry rejection from witch.  
    - `relevant` → full omen pipeline.
 
-5. **Logging:**  
-   - Log classification label and route, but **not** the full user text in production logs unless strictly necessary and privacy-compliant.
+5. **Omen Generation Pipeline (for relevant queries):**
+   
+   **Step 1: QRNG**
+   - Get quantum random number (0-255) from ANU QRNG
+   - Cache system: batch fetch 100 numbers, FIFO usage, refill at threshold
+   
+   **Step 2: Tone Mapping**
+   - 0-84: dark (33%)
+   - 85-169: ambiguous (33%)
+   - 170-255: hopeful (33%)
+   
+   **Step 3: Shadow Profile Enrichment**
+   - Extract dominant factors (score > 0.3) and rejected factors (score < -0.3)
+   - Map each vector (V1-V8) to psychological meanings:
+     - V1: Aggression/Assertion (high = dominance, low = passivity)
+     - V2: Sexuality/Eros (high = passion, low = repression)
+     - V3: Paroxysmal Ego (high = intensity, low = control)
+     - V4: Epileptoid (high = possessiveness, low = letting go)
+     - V5: Catatonic (high = rigidity, low = flexibility)
+     - V6: Paranoid (high = suspicion, low = trust)
+     - V7: Depressive (high = guilt, low = self-acceptance)
+     - V8: Manic (high = grandiosity, low = pessimism)
+   - Build rich context with trait descriptions, not just vector labels
+   
+   **Step 4: LLM Generation**
+   - Model: gemini-2.0-flash-exp
+   - Temperature: 1.2 (for variation)
+   - Inputs:
+     - User question
+     - Shadow profile with psychological meanings
+     - Predetermined tone (dark/ambiguous/hopeful)
+     - Quantum seed (for unique variation)
+   - Prompt guidelines:
+     - Dark, eerie imagery (mirrors, fog, shadows, night, reflections, darkness)
+     - NO specific cities or locations (universal appeal)
+     - Weave shadow profile traits naturally
+     - Second person ('you...')
+     - 2-4 sentences
+     - No medical advice or definitive promises
+   - Output: Mystical omen text
 
-6. **Persona integrity:**  
+6. **Logging:**  
+   - Log classification label and route, but **not** the full user text in production logs unless strictly necessary and privacy-compliant.
+   - Log first 100 characters of generated omen for debugging.
+   - Log quantum number, tone, and shadow profile summary.
+
+7. **Persona integrity:**  
    - The witch never explains the classification system.  
    - To the user, it should feel like:
      - The witch is angry / disappointed at nonsense or hostile input.
      - The ritual refuses to engage with forbidden topics.
      - In crisis, the game stops being a horror toy and becomes a doorway to real help.
+     - The omen feels deeply personal, as if the witch truly sees their shadow.
 
-### 10.9 Updated Implementation (MVP)
+### 10.8 UI/UX Implementation
 
 **Screen Setup:**
-- Background: Tokyo bathroom (clear)
-- Witch: `overlay_witch_future_omen.png` with jitter
-- Input: Single-line (textbox + send button) at bottom
+- Background: Bathroom (no specific location mentioned)
+- Witch: `overlay_witch_future_omen.png` with jitter effect
+- Input: Single-line textbox + send button at bottom
+- NO breathing fog animation (removed for clarity)
+
+**Visual Effects:**
+- **Lights dimming:** When response appears, background slowly darkens (2s transition, brightness 0.3)
+- **Response display:**
+  - Completely transparent background (no box)
+  - Font: Rock Salt (hand-written, eerie style)
+  - Size: 1.8rem
+  - Color: rgba(150, 240, 240, 0.8) - pale cyan
+  - Text shadow: Multi-layer cyan glow + black shadows (foggy mirror effect)
+  - Blur: 0.5px for condensation effect
+  - Animation: Fade in with slight blur (witch writing on foggy glass)
+  - Width: 85% max-width, 900px fixed
+- **Return button:**
+  - "START NEW RITUAL"
+  - No border, transparent background
+  - Font: Cinzel, uppercase, letter-spacing 0.15em
+  - Size: 1.3rem
+  - Color: rgba(200, 255, 255, 0.9) with cyan glow
+  - Position: Below response text (margin-top 3rem)
+  - Hover: Stronger glow, slight lift
 
 **Flow:**
 1. User submits question → `/api/omen/ask` endpoint

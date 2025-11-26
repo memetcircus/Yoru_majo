@@ -85,33 +85,23 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
   const [cardIds, setCardIds] = useState<string[]>([]);
   const [fearSelections, setFearSelections] = useState<string[]>([]);
   const [closerSelections, setCloserSelections] = useState<string[]>([]);
-  const [showInstruction, setShowInstruction] = useState(true);
 
   // Initialize round on mount
   useEffect(() => {
     initializeRound();
   }, [sessionId, roundIndex]);
 
-  // Play round intro voice ONLY on first round
-  // Play phase transition voice on all rounds
+  // Play voice ONLY on first round, fear phase
+  // After that, user knows what to do - text indicator is enough
   useEffect(() => {
-    if (currentPhase === 'fear' && fearSelections.length === 0 && roundIndex === 0) {
-      // Only play full intro on first round
+    if (roundIndex === 0 && currentPhase === 'fear' && fearSelections.length === 0) {
+      // Play round intro voice only on first round
       playRoundIntroVoice();
-    } else if (currentPhase === 'closer' && closerSelections.length === 0) {
-      // Play closer phase voice on all rounds
-      playPhaseVoice('closer');
     }
+    // No voice for closer phase or subsequent rounds
   }, [currentPhase, roundIndex]);
 
-  // Auto-hide instruction text after 4 seconds
-  useEffect(() => {
-    setShowInstruction(true);
-    const timer = setTimeout(() => {
-      setShowInstruction(false);
-    }, 4000);
-    return () => clearTimeout(timer);
-  }, [currentPhase]);
+  // No auto-hide - instruction stays visible until phase completes
 
   /**
    * Initialize the round by fetching round data from backend
@@ -261,8 +251,7 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
         phase: 'closer',
       });
 
-      // Play phase transition voice
-      playPhaseVoice('closer');
+      // No voice for phase transition - text indicator is enough
     } else {
       // Update round data
       updateRound({
@@ -357,28 +346,16 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
       {/* Phase indicator */}
       <PhaseIndicator phase={currentPhase} />
 
-      {/* Instruction text - auto-hide after 4 seconds */}
-      <div className={`mirror-round-screen__instruction ${
-        showInstruction ? 'mirror-round-screen__instruction--visible' : 'mirror-round-screen__instruction--hidden'
-      }`}>
+      {/* Instruction text - stays visible, single line */}
+      <div className="mirror-round-screen__instruction">
         {currentPhase === 'fear' ? (
-          <>
-            <span className="mirror-round-screen__instruction-main">
-              Choose two faces you fear most
-            </span>
-            <span className="mirror-round-screen__instruction-sub">
-              {fearSelections.length}/2 selected
-            </span>
-          </>
+          <span className="mirror-round-screen__instruction-text">
+            Choose two faces you fear most · {fearSelections.length}/2 Selected
+          </span>
         ) : (
-          <>
-            <span className="mirror-round-screen__instruction-main">
-              Choose two faces you feel closer to
-            </span>
-            <span className="mirror-round-screen__instruction-sub">
-              {closerSelections.length}/2 selected
-            </span>
-          </>
+          <span className="mirror-round-screen__instruction-text">
+            Choose two faces you feel closer to · {closerSelections.length}/2 Selected
+          </span>
         )}
       </div>
 

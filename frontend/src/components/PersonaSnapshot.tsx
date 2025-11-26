@@ -26,7 +26,7 @@ export const PersonaSnapshot: React.FC<PersonaSnapshotProps> = ({
           <p className="persona-snapshot__text">{text}</p>
         </div>
         <div className="persona-snapshot__footer">
-          <span className="persona-snapshot__attribution">— The Mirror</span>
+          <span className="persona-snapshot__attribution">— Yoru Majo</span>
         </div>
       </div>
     </div>

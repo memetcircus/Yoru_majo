@@ -12,17 +12,15 @@
 
 .persona-snapshot__card {
   position: relative;
-  background: linear-gradient(
-    135deg,
-    rgba(30, 20, 40, 0.95) 0%,
-    rgba(40, 30, 50, 0.95) 100%
-  );
-  border-radius: 16px;
-  border: 2px solid rgba(150, 100, 150, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.1) inset;
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
   overflow: hidden;
   animation: card-fade-in 0.8s ease-out;
 }
@@ -45,7 +43,7 @@
   position: absolute;
   width: 60px;
   height: 60px;
-  border: 2px solid rgba(150, 100, 150, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .persona-snapshot__card::before {
@@ -53,7 +51,7 @@
   left: 0;
   border-right: none;
   border-bottom: none;
-  border-top-left-radius: 16px;
+  border-top-left-radius: 24px;
 }
 
 .persona-snapshot__card::after {
@@ -61,7 +59,7 @@
   right: 0;
   border-left: none;
   border-top: none;
-  border-bottom-right-radius: 16px;
+  border-bottom-right-radius: 24px;
 }
 
 .persona-snapshot__header {
@@ -75,14 +73,16 @@
 }
 
 .persona-snapshot__title {
-  font-family: 'Courier New', monospace;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
   font-size: 24px;
-  font-weight: bold;
-  color: #e0d0ff;
+  font-weight: 400;
+  color: #ffffff;
   text-align: center;
   margin: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-  letter-spacing: 1px;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(139, 0, 0, 0.3);
+  letter-spacing: 0.08em;
   line-height: 1.4;
 }
 
@@ -113,28 +113,22 @@
 }
 
 .persona-snapshot__attribution {
-  font-family: 'Courier New', monospace;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 14px;
-  color: rgba(200, 180, 220, 0.7);
+  color: rgba(255, 255, 255, 0.5);
   font-style: italic;
-  letter-spacing: 2px;
-}
-
-/* Subtle glow effect */
-.persona-snapshot__card {
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(150, 100, 150, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.1em;
 }
 
 /* Hover effect */
 .persona-snapshot__card:hover {
   transform: translateY(-4px);
   box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.7),
-    0 0 60px rgba(150, 100, 150, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.15) inset;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
   transition: all 0.3s ease-out;
 }
 

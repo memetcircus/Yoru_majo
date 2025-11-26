@@ -54,16 +54,20 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     // e.g., Sentry, LogRocket, etc.
   }
 
-  handleReset = (): void => {
-    this.setState({
-      hasError: false,
-      error: null,
-      errorInfo: null,
-    });
-  };
-
   handleReload = (): void => {
-    window.location.reload();
+    // Prevent any further React updates
+    this.setState({ hasError: true });
+    
+    // Clear all session data synchronously
+    try {
+      localStorage.removeItem('yoru_majo_session');
+      sessionStorage.clear();
+    } catch (e) {
+      console.error('Failed to clear storage:', e);
+    }
+    
+    // Force immediate hard reload (bypass cache)
+    window.location.replace(window.location.origin);
   };
 
   render(): ReactNode {
@@ -89,12 +93,6 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={this.handleReload}
               >
                 Restart Ritual
-              </button>
-              <button
-                className="error-boundary__button error-boundary__button--secondary"
-                onClick={this.handleReset}
-              >
-                Try Again
               </button>
             </div>
 

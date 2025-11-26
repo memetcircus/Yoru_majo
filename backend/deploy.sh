@@ -7,7 +7,7 @@ set -e
 # Load .env file if it exists and variables aren't already set
 if [ -f .env ]; then
     echo "Loading environment variables from .env file..."
-    export $(grep -v '^#' .env | grep -v '^$' | xargs)
+    export $(grep -v '^#' .env | xargs)
 fi
 
 # Configuration

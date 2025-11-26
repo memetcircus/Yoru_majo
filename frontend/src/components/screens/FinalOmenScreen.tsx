@@ -186,25 +186,41 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
         };
       });
       
+      // TTS finished - wait 2 seconds before showing response
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Start witch fade out
+      setWitchFadingOut(true);
+      
+      // Wait 1.5 seconds for fade out to complete, then hide witch completely
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      setHideWitch(true);
+      
     } catch (error) {
-      console.error('[FinalOmenScreen] TTS error:', error);
+      console.error('[FinalOmenScreen] TTS error - falling back to silent mode:', error);
+      
+      // TTS failed - proceed without audio
       setIsLoading(false);
       setIsSpeaking(false);
+      
+      // Simulate the same timing as if TTS played (shorter since no audio)
+      // Wait 3 seconds (simulated "reading time")
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      
+      // Start witch fade out
+      setWitchFadingOut(true);
+      
+      // Wait 1.5 seconds for fade out to complete, then hide witch completely
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      setHideWitch(true);
     }
   };
 
   return (
     <div className="final-omen-screen">
-      <div className="final-omen-screen__background" />
+      <div className={`final-omen-screen__background ${responseText && !isLoading && !isSpeaking ? 'final-omen-screen__background--dimmed' : ''}`} />
       
-      {/* Breathing fog - fast when loading/synthesizing, slow when idle/speaking */}
-      {/* Hide fog when witch fades out (inappropriate queries) */}
-      {!witchFadingOut && (
-        <BreathingFog 
-          intensity={0.35}
-          cycleSeconds={isLoading ? 3 : (isSpeaking ? 4 : 8)}
-        />
-      )}
+
       
       {/* Witch - hide after scream for inappropriate queries */}
       {!hideWitch && (
@@ -255,8 +271,8 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
         </div>
       )}
       
-      {/* Response display - show ONLY after speaking ends (not during loading or speaking) */}
-      {responseText && !isLoading && !isSpeaking && !allowRetry && (
+      {/* Response display - show ONLY after witch has faded out */}
+      {responseText && !isLoading && !isSpeaking && !allowRetry && hideWitch && (
         <div className={`final-omen-screen__response final-omen-screen__response--${classification}`}>
           <p className="final-omen-screen__response-text">{responseText}</p>
           

@@ -7,7 +7,7 @@
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 100%);
+  background: #000;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,55 +15,76 @@
   overflow: hidden;
 }
 
-/* Instruction text - auto-hide */
+/* Mirror closeup background */
+.mirror-round-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/img/bg_mirror_closeup_blur.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.65;
+  z-index: 0;
+}
+
+/* Vignette effect */
+.mirror-round-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+  z-index: 1;
+}
+
+/* Instruction text - single line, stays visible */
 .mirror-round-screen__instruction {
   position: absolute;
-  top: 6.5rem;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 4rem;
+  left: 0;
+  right: 0;
   z-index: 15;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.875rem 2rem;
-  background: rgba(10, 10, 20, 0.85);
-  border: 1px solid rgba(200, 150, 200, 0.3);
-  border-radius: 8px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  transition: opacity 0.6s ease-in-out;
   pointer-events: none;
-}
-
-.mirror-round-screen__instruction--visible {
-  opacity: 1;
-}
-
-.mirror-round-screen__instruction--hidden {
-  opacity: 0;
-}
-
-
-
-.mirror-round-screen__instruction-main {
-  font-family: 'Courier New', monospace;
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #e8e8f0;
+  animation: instructionFadeIn 0.8s ease-out forwards;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  padding: 0 2rem;
 }
 
-.mirror-round-screen__instruction-sub {
-  font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
+@keyframes instructionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mirror-round-screen__instruction-text {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  color: rgba(200, 150, 200, 0.8);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 
+    0 2px 12px rgba(0, 0, 0, 0.95),
+    0 0 30px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(139, 0, 0, 0.3);
+  white-space: nowrap;
+  opacity: 0.95;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mirror-round-screen__grid-container {
@@ -75,6 +96,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Ensure all content is above background layers */
+.mirror-round-screen > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* Desktop (≥1024px) - Full mirror layout with optimal spacing */
@@ -103,16 +130,13 @@
 
 @media (max-width: 768px) {
   .mirror-round-screen__instruction {
-    top: 4.25rem;
-    padding: 0.75rem 1.5rem;
+    top: 3rem;
+    padding: 0 1.5rem;
   }
   
-  .mirror-round-screen__instruction-main {
-    font-size: 1rem;
-  }
-  
-  .mirror-round-screen__instruction-sub {
-    font-size: 0.8rem;
+  .mirror-round-screen__instruction-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
   }
   
   .mirror-round-screen__grid-container {
@@ -123,17 +147,13 @@
 
 @media (max-width: 480px) {
   .mirror-round-screen__instruction {
-    top: 3.75rem;
-    padding: 0.625rem 1.25rem;
-    max-width: 90%;
+    top: 2.5rem;
+    padding: 0 1rem;
   }
   
-  .mirror-round-screen__instruction-main {
-    font-size: 0.95rem;
-  }
-  
-  .mirror-round-screen__instruction-sub {
+  .mirror-round-screen__instruction-text {
     font-size: 0.75rem;
+    letter-spacing: 0.06em;
   }
   
   .mirror-round-screen__grid-container {

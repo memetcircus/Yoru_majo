@@ -50,23 +50,15 @@
   75% { transform: translateX(-1px) rotate(-0.25deg); }
 }
 
-/* Selected state - subtle glow effect */
+/* Selected state - subtle glow + opacity (no border) */
 .card--selected .card__image {
-  animation: card-glow 0.5s ease-out forwards;
-}
-
-@keyframes card-glow {
-  0% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 20px 4px rgba(150, 100, 200, 0.8),
-                0 0 40px 8px rgba(150, 100, 200, 0.4);
-  }
-  100% {
-    box-shadow: 0 0 15px 3px rgba(150, 100, 200, 0.6),
-                0 4px 12px rgba(0, 0, 0, 0.5);
-  }
+  opacity: 0.85;
+  box-shadow: 
+    0 0 20px 2px rgba(255, 255, 255, 0.3),
+    0 0 40px 4px rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  transform: scale(1.02);
+  transition: all 0.3s ease-out;
 }
 
 /* Locked state - darken and desaturate */

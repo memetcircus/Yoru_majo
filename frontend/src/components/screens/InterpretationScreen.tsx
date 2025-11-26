@@ -207,10 +207,7 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
             }
           >
             {isFreeChatUnlocked ? (
-              <>
-                <span className="interpretation-screen__button-icon">🔮</span>
-                <span className="interpretation-screen__button-text">Ask the Mirror</span>
-              </>
+              <span className="interpretation-screen__button-text">Face Your Future</span>
             ) : (
               <>
                 <span className="interpretation-screen__button-icon">🔒</span>

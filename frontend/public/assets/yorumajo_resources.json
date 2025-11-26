@@ -3,6 +3,17 @@
   "description": "Yoru Majo – haunted mirror fortune ritual",
   "version": "0.1.0",
   "resources": {
+    "fonts": {
+      "rockSalt": {
+        "file": "assets/fonts/RockSalt-Regular.ttf",
+        "family": "Rock Salt",
+        "weight": 400,
+        "style": "normal",
+        "display": "block",
+        "usage": "Witch's omen text on final mirror screen"
+      }
+    },
+
     "cards": {
       "basePath": "assets/cards",
       "ids": [
@@ -20,7 +31,8 @@
     "visuals": {
       "backgrounds": {
         "bathroom": "assets/img/bg_bathroom_tokyo_night_4k.png",
-        "mirror_closeup": "assets/img/bg_mirror_closeup_blur.png"
+        "mirror_closeup": "assets/img/bg_mirror_closeup_blur.png",
+        "splash_screen": "assets/img/bg_splash_screen.png"
       },
       "effects": {
         "flash":              "assets/img/effect_card_flash.png",

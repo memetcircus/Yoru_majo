@@ -12,11 +12,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    135deg,
-    rgba(20, 10, 30, 0.98) 0%,
-    rgba(30, 15, 40, 0.98) 100%
-  );
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(0, 255, 255, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(20, 20, 30, 0.4) 0%, rgba(30, 30, 40, 0.5) 50%, rgba(20, 20, 30, 0.4) 100%);
   z-index: 9999;
   padding: 20px;
 }
@@ -25,16 +24,15 @@
   max-width: 600px;
   width: 100%;
   padding: 48px;
-  background: linear-gradient(
-    135deg,
-    rgba(40, 20, 50, 0.95) 0%,
-    rgba(50, 25, 60, 0.95) 100%
-  );
-  border-radius: 16px;
-  border: 2px solid rgba(200, 100, 100, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.8),
-    0 0 60px rgba(200, 100, 100, 0.2);
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.1) inset;
   text-align: center;
   animation: error-fade-in 0.5s ease-out;
 }
@@ -68,22 +66,25 @@
 }
 
 .error-boundary__title {
-  font-family: 'Courier New', monospace;
-  font-size: 28px;
-  font-weight: bold;
-  color: #ff8080;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
   margin: 0 0 16px 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-  letter-spacing: 2px;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(139, 0, 0, 0.3);
 }
 
 .error-boundary__message {
-  font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #d0c0e0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
   margin: 0 0 32px 0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  font-style: italic;
 }
 
 .error-boundary__actions {
@@ -94,48 +95,47 @@
 }
 
 .error-boundary__button {
-  padding: 12px 24px;
-  font-family: 'Courier New', monospace;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  padding: 1rem 2rem;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 2px solid;
-  border-radius: 8px;
+  border: 1px solid;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease-out;
+  backdrop-filter: blur(20px);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .error-boundary__button--primary {
-  background: linear-gradient(
-    135deg,
-    rgba(200, 50, 50, 0.8) 0%,
-    rgba(150, 30, 30, 0.9) 100%
-  );
-  border-color: rgba(255, 100, 100, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(200, 50, 50, 0.4);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
 .error-boundary__button--primary:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(220, 70, 70, 0.9) 0%,
-    rgba(170, 50, 50, 1) 100%
-  );
-  box-shadow: 0 6px 16px rgba(200, 50, 50, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
   transform: translateY(-2px);
 }
 
 .error-boundary__button--secondary {
-  background: transparent;
-  border-color: rgba(150, 100, 150, 0.6);
-  color: #c0c0d0;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .error-boundary__button--secondary:hover {
-  background: rgba(150, 100, 150, 0.2);
-  border-color: rgba(150, 100, 150, 0.8);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-2px);
 }
 

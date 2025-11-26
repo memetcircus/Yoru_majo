@@ -1,177 +1,130 @@
 /**
- * ErrorDisplay component styles
- * 
- * User-friendly error message display
- * Requirements: 8.3, 8.5
+ * ErrorDisplay styles
+ * Modern glass panel error display matching interpretation screen
  */
 
 .error-display {
   position: fixed;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10000;
-  max-width: 90%;
-  width: 500px;
-  animation: errorSlideIn 0.3s ease-out;
-}
-
-@keyframes errorSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(0, 255, 255, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(20, 20, 30, 0.4) 0%, rgba(30, 30, 40, 0.5) 50%, rgba(20, 20, 30, 0.4) 100%);
+  z-index: 9999;
+  padding: 2rem;
 }
 
 .error-display__container {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 16px 20px;
-  background: rgba(40, 10, 10, 0.95);
-  border: 1px solid rgba(200, 80, 80, 0.4);
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(200, 50, 50, 0.3);
-  backdrop-filter: blur(8px);
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.1) inset;
+  text-align: center;
 }
 
 .error-display__icon {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  color: rgba(255, 120, 120, 0.9);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
 .error-display__icon-svg {
-  width: 100%;
-  height: 100%;
+  width: 64px;
+  height: 64px;
+  color: #fbbf24;
+  filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.5));
 }
 
 .error-display__content {
-  flex: 1;
-  min-width: 0;
+  margin-bottom: 2rem;
 }
 
 .error-display__title {
-  margin: 0 0 4px 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 200, 200, 0.95);
-  letter-spacing: 0.3px;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(139, 0, 0, 0.3);
 }
 
 .error-display__message {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(255, 220, 220, 0.85);
-  word-wrap: break-word;
+  font-style: italic;
 }
 
 .error-display__dismiss {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: rgba(255, 180, 180, 0.7);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
   cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .error-display__dismiss:hover {
-  color: rgba(255, 200, 200, 0.95);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
   transform: scale(1.1);
 }
 
-.error-display__dismiss:active {
-  transform: scale(0.95);
-}
-
-.error-display__dismiss:focus {
-  outline: 2px solid rgba(255, 150, 150, 0.5);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 .error-display__dismiss-icon {
-  width: 100%;
-  height: 100%;
+  width: 20px;
+  height: 20px;
 }
 
 /* Mobile adjustments */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .error-display {
-    top: 16px;
-    max-width: 95%;
+    padding: 1rem;
   }
 
   .error-display__container {
-    padding: 14px 16px;
-    gap: 12px;
+    padding: 2rem 1.5rem;
   }
 
-  .error-display__icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .error-display__title {
-    font-size: 15px;
-  }
-
-  .error-display__message {
-    font-size: 13px;
-  }
-
-  .error-display__dismiss {
-    width: 20px;
-    height: 20px;
-  }
-}
-
-/* Very small mobile */
-@media (max-width: 479px) {
-  .error-display {
-    top: 12px;
-  }
-
-  .error-display__container {
-    padding: 12px 14px;
-    gap: 10px;
+  .error-display__icon-svg {
+    width: 48px;
+    height: 48px;
   }
 
   .error-display__title {
-    font-size: 14px;
+    font-size: 1.25rem;
   }
 
   .error-display__message {
-    font-size: 12px;
-  }
-}
-
-/* Accessibility: Respect prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  .error-display {
-    animation: none;
-  }
-
-  .error-display__dismiss {
-    transition: none;
-  }
-}
-
-/* Touch device optimizations */
-@media (hover: none) and (pointer: coarse) {
-  .error-display__dismiss {
-    /* Ensure minimum tap target size */
-    min-width: 44px;
-    min-height: 44px;
-    padding: 10px;
+    font-size: 0.9rem;
   }
 }
