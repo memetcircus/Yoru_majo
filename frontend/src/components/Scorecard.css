@@ -4,6 +4,7 @@
  */
 
 .scorecard {
+  position: relative;
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
@@ -24,7 +25,6 @@
   font-size: 28px;
   font-weight: 400;
   color: #ffffff;
-  text-align: center;
   margin: 0 0 8px 0;
   text-shadow: 
     0 2px 8px rgba(0, 0, 0, 0.9),
@@ -37,8 +37,7 @@
   font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.6);
-  text-align: center;
-  margin: 0 0 32px 0;
+  margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.15em;
 }
@@ -268,4 +267,112 @@
     rgba(200, 80, 80, 0.8) 0%,
     rgba(220, 100, 100, 1) 100%
   );
+}
+
+/* Label container with tooltip */
+.scorecard__label-container {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 200px;
+}
+
+.scorecard__label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scorecard__label-main {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scorecard__label-spectrum {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.02em;
+}
+
+/* Hover tooltip */
+.scorecard__tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  background: rgba(20, 20, 30, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  min-width: 280px;
+  max-width: 350px;
+  z-index: 100;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(139, 0, 0, 0.2);
+  animation: tooltipFadeIn 0.2s ease-out;
+  pointer-events: none;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.scorecard__tooltip-description {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+}
+
+.scorecard__tooltip-score {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scorecard__tooltip-score strong {
+  color: rgba(150, 200, 255, 0.9);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .scorecard__tooltip {
+    position: fixed;
+    left: 50%;
+    top: auto;
+    bottom: 20px;
+    transform: translateX(-50%);
+    margin-left: 0;
+    max-width: 90%;
+  }
+  
+  @keyframes tooltipFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
 }

@@ -26,8 +26,8 @@ export const CardGrid: React.FC<CardGridProps> = ({
   onCardHover,
   onCardClick,
 }) => {
-  // Ensure we have exactly 8 cards
-  if (cardIds.length !== 8) {
+  // Ensure we have exactly 8 cards (skip warning during initial load)
+  if (cardIds.length > 0 && cardIds.length !== 8) {
     console.warn(`CardGrid expects 8 cards, received ${cardIds.length}`);
   }
 

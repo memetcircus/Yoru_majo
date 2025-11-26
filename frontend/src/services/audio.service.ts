@@ -148,6 +148,7 @@ class AudioService {
     // Create new Howl instance
     const sound = new Howl({
       src: [fullPath],
+      format: ['mp3'], // All audio files are mp3
       loop: options.loop || false,
       volume: options.volume || 1.0,
       rate: options.rate || 1.0,
@@ -620,6 +621,7 @@ class AudioService {
       const sound = this.getOrCreateSound(this.whisperChannel, whisperId, {
         loop: false,
         volume: this.whisperVolume,
+        format: ['mp3'],
         onend: () => {
           this.whisperChannel.currentSound = null;
         },

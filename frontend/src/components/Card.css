@@ -32,6 +32,15 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   transition: filter 0.3s ease-out, opacity 0.3s ease-out;
   user-select: none;
+  
+  /* Polaroid-style vintage filter + subtle blur */
+  filter: 
+    brightness(0.92)
+    contrast(1.08)
+    saturate(0.85)
+    sepia(0.12)
+    hue-rotate(-5deg)
+    blur(0.6px);
 }
 
 /* Hover state - scale and jitter */
@@ -68,7 +77,11 @@
 }
 
 .card--locked .card__image {
-  filter: brightness(0.4) saturate(0.3);
+  filter: 
+    brightness(0.4)
+    saturate(0.3)
+    sepia(0.12)
+    hue-rotate(-5deg);
   opacity: 0.6;
 }
 

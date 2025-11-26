@@ -186,10 +186,10 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
       return;
     }
 
-    // Play random whisper with cooldown (randomly select from 1-3)
-    const whisperVariant = Math.floor(Math.random() * 3) + 1;
-    const whisperId = `ritual_whisper_hit${whisperVariant}`;
-    audioService.playWhisper(whisperId);
+    // Whisper SFX disabled - too annoying on hover
+    // const whisperVariant = Math.floor(Math.random() * 3) + 1;
+    // const whisperId = `sfx/sfx_ritual_whisper_hit${whisperVariant}.mp3`;
+    // audioService.playWhisper(whisperId);
   };
 
   /**

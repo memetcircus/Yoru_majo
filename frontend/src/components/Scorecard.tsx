@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { GameMode } from '../types/session.types';
 import './Scorecard.css';
 
@@ -52,6 +52,68 @@ export const Scorecard: React.FC<ScorecardProps> = ({
     return Math.max(0, Math.min(100, ((score + 6) / 12) * 100));
   };
 
+  const [hoveredFactor, setHoveredFactor] = useState<string | null>(null);
+
+  // Extended factor labels with spectrum
+  const factorInfo: Record<string, { name: string; spectrum: string; description: string }> = {
+    V1: {
+      name: 'F1: Hermaphrodite',
+      spectrum: 'Aggression ↔ Passivity',
+      description: 'Assertiveness and dominance versus submission',
+    },
+    V2: {
+      name: 'F2: Sadist',
+      spectrum: 'Passion ↔ Repression',
+      description: 'Intensity of desires versus restraint',
+    },
+    V3: {
+      name: 'F3: Epileptic',
+      spectrum: 'Intensity ↔ Control',
+      description: 'Emotional volatility versus self-control',
+    },
+    V4: {
+      name: 'F4: Hysteric',
+      spectrum: 'Possessiveness ↔ Letting Go',
+      description: 'Attachment versus acceptance and release',
+    },
+    V5: {
+      name: 'F5: Catatonic',
+      spectrum: 'Rigidity ↔ Flexibility',
+      description: 'Adherence to structure versus adaptability',
+    },
+    V6: {
+      name: 'F6: Paranoid',
+      spectrum: 'Suspicion ↔ Trust',
+      description: 'Vigilance and distrust versus openness',
+    },
+    V7: {
+      name: 'F7: Depressive',
+      spectrum: 'Guilt ↔ Self-Acceptance',
+      description: 'Self-criticism versus self-compassion',
+    },
+    V8: {
+      name: 'F8: Manic',
+      spectrum: 'Grandiosity ↔ Pessimism',
+      description: 'Expansiveness versus deflation',
+    },
+  };
+
+  const getScoreInterpretation = (score: number, factor: string): string => {
+    const spectrum = factorInfo[factor].spectrum.split(' ↔ ');
+    const leftTrait = spectrum[0].trim();
+    const rightTrait = spectrum[1].trim();
+    
+    if (score > 0.3) {
+      // Positive score = rejected these faces = lean toward opposite (right trait)
+      return `You avoid ${leftTrait.toLowerCase()} — lean toward ${rightTrait.toLowerCase()}`;
+    }
+    if (score < -0.3) {
+      // Negative score = chose these faces = lean toward this trait (left trait)
+      return `You embrace ${leftTrait.toLowerCase()} — avoid ${rightTrait.toLowerCase()}`;
+    }
+    return 'Balanced between both traits';
+  };
+
   return (
     <div className="scorecard" role="region" aria-label="Factor scores">
       <h2 className="scorecard__title">Shadow Profile</h2>
@@ -82,11 +144,29 @@ export const Scorecard: React.FC<ScorecardProps> = ({
             .join(' ');
 
           return (
-            <div key={factor} className="scorecard__row">
-              <div className="scorecard__label">
-                {factorLabels[factor]}
-                {isDominant && <span className="scorecard__badge scorecard__badge--dominant">Dominant</span>}
-                {isRejected && <span className="scorecard__badge scorecard__badge--rejected">Rejected</span>}
+            <div
+              key={factor}
+              className="scorecard__row"
+              onMouseEnter={() => setHoveredFactor(factor)}
+              onMouseLeave={() => setHoveredFactor(null)}
+            >
+              <div className="scorecard__label-container">
+                <div className="scorecard__label">
+                  <div className="scorecard__label-main">
+                    {factorInfo[factor].name}
+                    {isDominant && <span className="scorecard__badge scorecard__badge--dominant">Dominant</span>}
+                    {isRejected && <span className="scorecard__badge scorecard__badge--rejected">Rejected</span>}
+                  </div>
+                  <div className="scorecard__label-spectrum">{factorInfo[factor].spectrum}</div>
+                </div>
+                {hoveredFactor === factor && (
+                  <div className="scorecard__tooltip">
+                    <div className="scorecard__tooltip-description">{factorInfo[factor].description}</div>
+                    <div className="scorecard__tooltip-score">
+                      Score: <strong>{score.toFixed(1)}</strong> — {getScoreInterpretation(score, factor)}
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="scorecard__bar-container">
                 {mode === 'deep' && (lightScore !== 0 || darkScore !== 0) ? (
@@ -136,6 +216,7 @@ export const Scorecard: React.FC<ScorecardProps> = ({
           </div>
         </div>
       )}
+
     </div>
   );
 };

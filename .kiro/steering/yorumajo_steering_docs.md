@@ -445,12 +445,12 @@ When the user reaches the **Final Mirror Ritual**:
 - **Lights dimming:** When response appears, background slowly darkens (2s transition, brightness 0.3)
 - **Response display:**
   - Completely transparent background (no box)
-  - Font: Rock Salt (hand-written, eerie style)
+  - Font: Rock Salt (self-hosted from `/assets/fonts/RockSalt-Regular.ttf`, hand-written, eerie style)
   - Size: 1.8rem
   - Color: rgba(150, 240, 240, 0.8) - pale cyan
   - Text shadow: Multi-layer cyan glow + black shadows (foggy mirror effect)
   - Blur: 0.5px for condensation effect
-  - Animation: Fade in with slight blur (witch writing on foggy glass)
+  - Animation: None (instant display, no fade-in)
   - Width: 85% max-width, 900px fixed
 - **Return button:**
   - "START NEW RITUAL"
