@@ -166,7 +166,13 @@ Kiro must keep these roles **distinct in code, prompts, and copy**.
   - Dark, slightly horror-flavoured, but human and empathic.  
   - Feels like: “The mirror really saw me”, not “a clinical report”.
 - Length:
-  - 2–4 sentences, maximum ~120 words.
+  - 8–12 short sentences, ~120-150 words.
+  - Must cover all major factors (scores with |value| >= 1.5)
+- Style:
+  - Simple, everyday English words (no fancy vocabulary like "perceptible", "discerning", "counsel")
+  - Short sentences (10-15 words max per sentence)
+  - Concrete images, not abstract concepts
+  - Dark but accessible
 - Example style (not literal):
 
 > “You flinch at rigid faces yet carry a small judge inside your own chest.  
@@ -535,3 +541,109 @@ When generating code:
 ---
 
 End of `yoromajo_steering_docs.md`.
+
+--
+-
+
+## UPDATES (Latest Changes)
+
+### Persona Snapshot Length Update (2024)
+
+**Previous:** 2-4 sentences, ~100-120 words max  
+**Current:** 8-12 short sentences, ~120-150 words
+
+**Reason:** LLM was being too conservative with word limits, producing only 40-50 words and missing important factors. The new limit allows coverage of all major factors (|score| >= 1.5) while remaining readable for TTS (~60-75 seconds @ 1.3x speed).
+
+**Style requirements:**
+- Simple, everyday English (no "perceptible", "discerning", "counsel", "resolve", "yielding")
+- Short sentences: 10-15 words maximum
+- Concrete images, not abstract concepts
+- Dark but accessible
+
+**Extended example:**
+> "You flinch at rigid faces yet carry a small judge inside your own chest.  
+>  You keep watch over others' moods, terrified of being the one who fails them.  
+>  It is easier to disappear into thought than to admit how much you want someone to stay.  
+>  You crave order but fear being locked down. You need to move, to change.  
+>  The mirror sees you standing alone, never letting your guard down.  
+>  You hold your feelings back, afraid of what might spill out."
+
+### Szondi Score Interpretation (Critical Fix)
+
+**CRITICAL:** In Szondi logic, score polarity is **inverted**:
+- **Negative score (-2.0):** User **chose** these faces (fear/closer) → They **avoid/reject** this trait
+- **Positive score (+2.0):** User **rejected** these faces → They are **drawn to/embrace** this trait
+
+**Example:**
+- F1 (Aggression) score: -2.3 → User avoids aggression, leans toward passivity
+- F6 (Suspicion) score: +4.3 → User embraces suspicion, vigilance, distrust
+
+This mapping is implemented in `backend/hooks/clients.py` in the `VECTOR_TRAITS` dictionary.
+
+### Deeper Reading Optimization (2024)
+
+**Previous:** 2-3 paragraphs, max ~350 words, often repetitive of persona snapshot  
+**Current:** 2-3 paragraphs, TARGET 200-250 words, MAX 280 words
+
+**Key improvements:**
+- **Anti-repetition:** Do NOT repeat persona snapshot verbatim, jump straight into NEW insights
+- **Focus on WHY/HOW:** Explain why patterns exist and how they affect daily life
+- **Unique metaphors:** Use completely different imagery than persona snapshot
+- **Simple language:** Keep it accessible, no fancy words
+- **Consequences:** Each paragraph should reveal something the snapshot didn't say
+
+**Example structure:**
+- Paragraph 1: Expand on first major theme, explain WHY it exists
+- Paragraph 2: Expand on second major theme, explain HOW it affects life
+- Paragraph 3: Connect themes, reveal consequences and patterns
+
+**Good example:**
+> "Your outward strength is a chosen armor, worn to turn away any sign of weakness. This fear keeps your true self hidden, locked away. This is how you protect what you believe is most fragile within you."
+
+**Bad example (too repetitive):**
+> "You show a calm face of letting go. You act as if attachments mean little." ← This just restates the persona snapshot
+
+**Implementation:** Prompt in `backend/hooks/clients.py` under `reading_paragraphs` field.
+
+
+### Deep Mode Overall Score Calculation (2024)
+
+**Formula:** Weighted average instead of simple sum
+
+```
+Overall Score = (Surface × 1 + Shadow × 2) ÷ 3
+```
+
+**Example:**
+- F4 Surface: -2.0, Shadow: -6.0
+- Overall: (-2×1 + -6×2) ÷ 3 = -4.7 (not -6.0)
+
+**Reason:** Shadow is more important (2x weight), but we don't want to lose surface information entirely. Weighted average provides better balance and prevents extreme clamping.
+
+**Implementation:** `backend/logic/scoring.py` in `compute_vector_scores()` function.
+
+---
+
+## Summary of All Optimizations (2024)
+
+### 1. Persona Snapshot
+- **Length:** 8-12 sentences, 120-150 words (was 2-4 sentences, ~100-120 words)
+- **Style:** Simple everyday English, short sentences (10-15 words max)
+- **Coverage:** Must cover ALL major factors (|score| >= 1.5)
+
+### 2. Deeper Reading
+- **Length:** 200-250 words, MAX 280 words (was 250-300 words, MAX 350 words)
+- **Anti-repetition:** Jump straight into NEW insights, don't restate persona snapshot
+- **Focus:** WHY and HOW, not just WHAT
+- **Metaphors:** Use completely different imagery than persona snapshot
+
+### 3. Szondi Score Interpretation
+- **Negative score:** User CHOSE these faces → AVOIDS/REJECTS this trait
+- **Positive score:** User REJECTED these faces → DRAWN TO/EMBRACES this trait
+- **Critical:** This is inverted from intuitive understanding!
+
+### 4. Deep Mode Scoring
+- **Overall:** Weighted average (Surface×1 + Shadow×2) ÷ 3
+- **Reason:** Shadow more important but don't lose surface info
+
+All implementations are in `backend/hooks/clients.py` and `backend/logic/scoring.py`.

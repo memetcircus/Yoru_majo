@@ -330,9 +330,15 @@ REQUIRED PATTERN: "You show X. But Y." or "You pretend X. You don't."
 - Immediately contradict with shadow truth
 - Use "The mirror sees..." to reveal hidden truth
 
-Format: 8-12 short sentences, ~120-150 words. Second person ("you").
+FORMAT REQUIREMENTS (STRICT):
+- MINIMUM 8 sentences, MAXIMUM 12 sentences
+- MINIMUM 120 words, TARGET 130-150 words
+- Second person ("you")
+- Cover ALL major factors (very strong + strong traits)
+- If you write less than 100 words, you FAILED
 
-GOOD EXAMPLE: "You show people you can let go. You can't. Your shadow grips tight, terrified someone will leave. You pretend you don't care. You do. The mirror sees you acting calm while your hands stay clenched." """
+GOOD EXAMPLE (this is TOO SHORT, yours must be LONGER):
+"You show people you can let go. You can't. Your shadow grips tight, terrified someone will leave. You pretend you don't care. You do. The mirror sees you acting calm while your hands stay clenched. [CONTINUE WITH MORE FACTORS...]" """
         
         else:
             # Normal mode: surface only
@@ -374,9 +380,15 @@ REQUIRED STYLE:
 - Concrete: "grip tight", "locked down", "wear like armor"
 - Dark but clear: "terrified", "hungry", "desperate", "empty"
 
-Format: 8-12 short sentences, ~120-150 words. Second person ("you").
+FORMAT REQUIREMENTS (STRICT):
+- MINIMUM 8 sentences, MAXIMUM 12 sentences
+- MINIMUM 120 words, TARGET 130-150 words
+- Second person ("you")
+- Cover ALL major factors (very strong + strong traits)
+- If you write less than 100 words, you FAILED
 
-GOOD EXAMPLE: "You keep your distance. People see someone who watches more than they speak. There's something coiled tight inside you, always ready. You don't trust easily. You never quite let your guard down." """
+GOOD EXAMPLE (this is TOO SHORT, yours must be LONGER):
+"You keep your distance. People see someone who watches more than they speak. There's something coiled tight inside you, always ready. You don't trust easily. You never quite let your guard down. [CONTINUE WITH MORE FACTORS...]" """
         
         user_prompt = f"""You are writing a persona snapshot for someone who completed a mirror ritual.
 
@@ -387,10 +399,17 @@ INSTRUCTIONS:
 
 Return JSON with these fields:
 1) persona_snapshot_title: short headline (max 8 words) that the witch can speak
-2) persona_snapshot_text: the snapshot paragraph (2-4 sentences, ~100-120 words)
+2) persona_snapshot_text: the snapshot paragraph (8-12 sentences, MINIMUM 120 words, TARGET 130-150 words)
 3) witch_voice_summary: very short (30-50 words) dark summary for witch to speak before showing scorecard
 4) shadow_title: short technical title (max 6 words) for internal use
-5) reading_paragraphs: 2-3 paragraph deeper reading (max ~350 words total)
+5) reading_paragraphs: 2-3 paragraph deeper reading (TARGET 200-250 words total, MAX 280 words)
+   - CRITICAL: Do NOT repeat persona_snapshot_text verbatim
+   - Do NOT start paragraphs by restating what was already said
+   - Jump straight into NEW insights, consequences, and patterns
+   - Explain WHY these patterns exist and HOW they affect daily life
+   - Use completely different metaphors and imagery
+   - Keep language simple and direct (no fancy words)
+   - Each paragraph should reveal something the snapshot didn't say
 6) ritual_hint: tiny ritual suggestion (1-2 sentences, occult language)
 7) personality_digest: short summary (~60-100 words) for omen prompt
 
