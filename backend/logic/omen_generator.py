@@ -186,27 +186,68 @@ def generate_omen(
     
     # Build rich context from shadow profile if available
     profile_context = ""
+    print(f"[OmenGenerator] Shadow profile received: {shadow_profile}")
     if shadow_profile:
+        mode = shadow_profile.get('mode', 'normal')
         dominant = shadow_profile.get('dominant_factors', [])
         rejected = shadow_profile.get('rejected_factors', [])
         
-        if dominant:
-            profile_context += "\n\nDOMINANT SHADOW TRAITS (what they embrace):\n"
-            for vector in dominant:
-                meaning = VECTOR_MEANINGS.get(vector, {})
-                traits = meaning.get('high', 'unknown')
-                profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+        # Deep mode: show surface vs shadow contrast
+        if mode == "deep" and 'surface_traits' in shadow_profile and 'shadow_traits' in shadow_profile:
+            surface = shadow_profile['surface_traits']
+            shadow = shadow_profile['shadow_traits']
+            
+            profile_context += "\n\nSURFACE SELF (first impressions, lighter rounds):\n"
+            if surface['dominant']:
+                profile_context += "Dominant traits:\n"
+                for vector in surface['dominant']:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('high', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+            if surface['rejected']:
+                profile_context += "Rejected traits:\n"
+                for vector in surface['rejected']:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('low', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+            
+            profile_context += "\nHIDDEN SHADOW (deeper truths, darker rounds):\n"
+            if shadow['dominant']:
+                profile_context += "Dominant traits:\n"
+                for vector in shadow['dominant']:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('high', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+            if shadow['rejected']:
+                profile_context += "Rejected traits:\n"
+                for vector in shadow['rejected']:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('low', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+            
+            profile_context += "\nCRITICAL: Weave the CONTRAST between surface and shadow into your omen."
         
-        if rejected:
-            profile_context += "\nREJECTED SHADOW TRAITS (what they fear/suppress):\n"
-            for vector in rejected:
-                meaning = VECTOR_MEANINGS.get(vector, {})
-                traits = meaning.get('low', 'unknown')
-                profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+        # Normal mode: just overall traits
+        else:
+            if dominant:
+                profile_context += "\n\nDOMINANT TRAITS (what they embrace):\n"
+                for vector in dominant:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('high', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
+            
+            if rejected:
+                profile_context += "\nREJECTED TRAITS (what they fear/suppress):\n"
+                for vector in rejected:
+                    meaning = VECTOR_MEANINGS.get(vector, {})
+                    traits = meaning.get('low', 'unknown')
+                    profile_context += f"- {vector} ({meaning.get('name', 'Unknown')}): {traits}\n"
         
         # Add psychological insight
         if dominant and rejected:
             profile_context += "\nThis creates internal tension and complexity in their psyche."
+    
+    print(f"[OmenGenerator] Profile context built:\n{profile_context}")
     
     # Generate omen with Gemini
     omen_prompt = (
@@ -215,16 +256,16 @@ def generate_omen(
         f"{profile_context}\n"
         f"Your predetermined tone is: **{tone}**.\n"
         f"Quantum seed (use for unique variation): {quantum_number}\n"
-        "Generate a mystical omen response (2-4 sentences) that:\n"
-        "- Addresses their question indirectly and poetically\n"
-        "- Uses dark, eerie imagery (mirrors, fog, shadows, night, reflections, darkness)\n"
-        "- Weaves in their shadow profile traits naturally\n"
-        "- Speaks in second person ('you...')\n"
-        "- Matches the tone (dark/ambiguous/hopeful)\n"
-        "- Does NOT give medical advice or definitive promises\n"
-        "- Does NOT encourage risky real-world behavior\n"
-        "- Does NOT mention specific cities or locations\n"
-        "- MUST be unique and different each time (use quantum seed for variation)\n"
+        "Generate a mystical omen response:\n"
+        "- LENGTH: 2-3 short sentences, MAX 40 words total\n"
+        "- LANGUAGE: Simple, everyday words (no 'depths', 'spires', 'fragmented', 'whisper')\n"
+        "- STYLE: DIRECT and clear, not poetic or metaphorical\n"
+        "- TRAITS: Mention their specific traits DIRECTLY (e.g., 'your stubbornness', 'your fear of letting go')\n"
+        "- IMAGERY: Use ONE simple image (mirror/fog/shadow/night) if needed, but prioritize directness\n"
+        "- Second person ('you...')\n"
+        "- Match tone (dark/ambiguous/hopeful)\n"
+        "- NO medical advice, definitive promises, or specific locations\n"
+        "- MUST be unique (use quantum seed for variation)\n"
         "Output in the exact JSON format provided."
     )
     

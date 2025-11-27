@@ -649,15 +649,37 @@ async def ask_omen(request: OmenAskRequest):
                     'V8': session.vectorScores.V8,
                 }
                 
-                # Simple dominant/rejected detection
+                # Simple dominant/rejected detection from overall scores
                 # Dominant: scores > 0.3, Rejected: scores < -0.3
                 dominant = [k for k, v in scores_dict.items() if v > 0.3]
                 rejected = [k for k, v in scores_dict.items() if v < -0.3]
                 
                 shadow_profile = {
+                    'mode': session.mode,
                     'dominant_factors': dominant[:3],  # Top 3
-                    'rejected_factors': rejected[:3]   # Top 3
+                    'rejected_factors': rejected[:3],   # Top 3
                 }
+                
+                # Add surface/shadow breakdown for deep mode
+                if session.mode == "deep" and session.vectorScores.light_scores and session.vectorScores.dark_scores:
+                    # Convert F notation to V notation
+                    light_scores_v = {f"V{i}": session.vectorScores.light_scores.get(f"F{i}", 0) for i in range(1, 9)}
+                    dark_scores_v = {f"V{i}": session.vectorScores.dark_scores.get(f"F{i}", 0) for i in range(1, 9)}
+                    
+                    # Detect surface vs shadow differences
+                    surface_dominant = [k for k, v in light_scores_v.items() if v > 0.3]
+                    surface_rejected = [k for k, v in light_scores_v.items() if v < -0.3]
+                    shadow_dominant = [k for k, v in dark_scores_v.items() if v > 0.3]
+                    shadow_rejected = [k for k, v in dark_scores_v.items() if v < -0.3]
+                    
+                    shadow_profile['surface_traits'] = {
+                        'dominant': surface_dominant[:3],
+                        'rejected': surface_rejected[:3]
+                    }
+                    shadow_profile['shadow_traits'] = {
+                        'dominant': shadow_dominant[:3],
+                        'rejected': shadow_rejected[:3]
+                    }
             
             # Generate omen with QRNG
             omen_result = generate_omen(
