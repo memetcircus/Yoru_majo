@@ -87,6 +87,50 @@ class AnalysisClient:
     Calls Gemini LLM to generate persona snapshot and deeper reading.
     """
     
+    # Vector trait descriptions for LLM
+    VECTOR_TRAITS = {
+        "V1": {
+            "name": "Aggression vs Passivity",
+            "negative": "embrace aggression, assertion, and dominance",
+            "positive": "avoid aggression, lean toward passivity and submission"
+        },
+        "V2": {
+            "name": "Passion vs Repression",
+            "negative": "embrace passionate intensity and desire",
+            "positive": "avoid passion, lean toward restraint and repression"
+        },
+        "V3": {
+            "name": "Intensity vs Control",
+            "negative": "embrace emotional volatility and explosive intensity",
+            "positive": "avoid intensity, lean toward self-control and restraint"
+        },
+        "V4": {
+            "name": "Possessiveness vs Letting Go",
+            "negative": "embrace possessiveness and attachment, fear loss and abandonment",
+            "positive": "avoid possessiveness, lean toward acceptance and release"
+        },
+        "V5": {
+            "name": "Rigidity vs Flexibility",
+            "negative": "embrace rigid structure and order, crave control",
+            "positive": "avoid rigidity, lean toward flexibility and adaptability"
+        },
+        "V6": {
+            "name": "Suspicion vs Trust",
+            "negative": "embrace suspicion, vigilance, and distrust",
+            "positive": "avoid suspicion, lean toward trust and openness"
+        },
+        "V7": {
+            "name": "Guilt vs Self-Acceptance",
+            "negative": "embrace guilt, self-criticism, and harsh self-judgment",
+            "positive": "avoid guilt, lean toward self-acceptance and compassion"
+        },
+        "V8": {
+            "name": "Grandiosity vs Pessimism",
+            "negative": "embrace grandiosity, expansiveness, and optimism",
+            "positive": "avoid grandiosity, lean toward pessimism and deflation"
+        }
+    }
+    
     def __init__(self):
         self.api_key = os.getenv("GEMINI_API_KEY")
         self.project_id = os.getenv("GOOGLE_PROJECT_ID")
@@ -99,12 +143,94 @@ class AnalysisClient:
             self.client = None
             logger.warning("GEMINI_API_KEY not set, using placeholder responses")
     
+    def _format_scores_for_llm(self, scores: Dict[str, float]) -> Dict[str, List[str]]:
+        """Convert numeric scores to descriptive text for LLM."""
+        very_strong = []
+        strong = []
+        moderate = []
+        balanced = []
+        
+        for vector, score in scores.items():
+            abs_score = abs(score)
+            trait = self.VECTOR_TRAITS.get(vector, {})
+            name = trait.get("name", vector)
+            
+            # Determine magnitude
+            if abs_score >= 3.0:
+                magnitude = "VERY STRONGLY"
+            elif abs_score >= 1.5:
+                magnitude = "STRONGLY"
+            elif abs_score >= 0.5:
+                magnitude = "MODERATELY"
+            else:
+                magnitude = None
+            
+            # Build description
+            if magnitude:
+                if score < 0:
+                    desc = f"{name} (score: {score:.1f}): They {magnitude} {trait.get('negative', 'lean negative')}"
+                else:
+                    desc = f"{name} (score: {score:.1f}): They {magnitude} {trait.get('positive', 'lean positive')}"
+                
+                # Categorize
+                if abs_score >= 3.0:
+                    very_strong.append(desc)
+                elif abs_score >= 1.5:
+                    strong.append(desc)
+                else:
+                    moderate.append(desc)
+            else:
+                # Balanced
+                if abs_score < 0.3:
+                    balanced.append(f"{name} (score: {score:.1f}): Nearly balanced")
+                else:
+                    direction = "slight lean toward " + (trait.get("negative", "negative") if score < 0 else trait.get("positive", "positive"))
+                    balanced.append(f"{name} (score: {score:.1f}): Mostly balanced, {direction}")
+        
+        return {
+            "very_strong": very_strong,
+            "strong": strong,
+            "moderate": moderate,
+            "balanced": balanced
+        }
+    
+    def _detect_tensions(self, light_scores: Dict[str, float], dark_scores: Dict[str, float]) -> List[str]:
+        """Detect major tensions between surface and shadow."""
+        tensions = []
+        
+        for vector in light_scores.keys():
+            light = light_scores.get(vector, 0)
+            dark = dark_scores.get(vector, 0)
+            
+            # Check for opposite signs and both significant
+            if (light > 0.8 and dark < -0.8) or (light < -0.8 and dark > 0.8):
+                trait = self.VECTOR_TRAITS.get(vector, {})
+                name = trait.get("name", vector)
+                
+                # Determine which trait is surface vs shadow
+                if light < 0:
+                    surface_trait = trait.get("negative", "negative")
+                    shadow_trait = trait.get("positive", "positive")
+                else:
+                    surface_trait = trait.get("positive", "positive")
+                    shadow_trait = trait.get("negative", "negative")
+                
+                magnitude = "EXTREME" if (abs(light) > 2.0 and abs(dark) > 2.0) else "MAJOR"
+                tensions.append(
+                    f"{name} (surface {light:.1f} vs shadow {dark:.1f}): {magnitude} CONFLICT - "
+                    f"Surface shows {surface_trait}, but shadow {shadow_trait}"
+                )
+        
+        return tensions
+    
     async def analyze(
         self,
         mode: str,
         selections: List[Dict],
         factor_scores: Dict[str, float],
-        derived_flags: Dict
+        derived_flags: Dict,
+        light_scores: Optional[Dict[str, float]] = None,
+        dark_scores: Optional[Dict[str, float]] = None
     ) -> Dict:
         """
         Generate psychological analysis from selections and scores.
@@ -114,44 +240,130 @@ class AnalysisClient:
             selections: Per-round card selections
             factor_scores: F1-F8 scores
             derived_flags: Contradictions, compensations, etc.
+            light_scores: Surface scores (A,B,C rounds) for deep mode
+            dark_scores: Shadow scores (D,E,F rounds) for deep mode
         
         Returns:
             Dictionary with analysis results
         """
         system_prompt = (
-            "You are the silent scribe of a haunted mirror ritual, turning Szondi-style "
-            "face preferences into a poetic, psychologically coherent reading. You never "
-            "sound like a modern clinician; instead, you sound like an old, precise occult "
-            "analyst who has watched people repeat the same patterns for centuries. You do "
-            "NOT speak as the witch; you are the scribe behind her. Your words will be shown "
-            "as text, and part of them (the persona snapshot) will be read aloud by the witch."
+            "You are a quiet occult analyst writing persona snapshots for a haunted mirror ritual. "
+            "You sound like an old, precise observer who has watched people repeat the same patterns "
+            "for centuries. You are NOT a modern clinician. You are the scribe behind the witch. "
+            "Your words will be shown as text, and the persona snapshot will be read aloud by the witch."
         )
         
-        user_prompt = f"""You are given a user's card choices across multiple rounds of a Szondi-like test. You must produce both a short card-style persona snapshot (for the player-facing scorecard) and a deeper psychological reading.
+        # Build mode-specific prompt
+        if mode == "deep" and light_scores and dark_scores:
+            # Deep mode: surface vs shadow
+            surface_traits = self._format_scores_for_llm(light_scores)
+            shadow_traits = self._format_scores_for_llm(dark_scores)
+            tensions = self._detect_tensions(light_scores, dark_scores)
+            
+            traits_section = f"""SCORE SCALE EXPLANATION:
+Scores range from -6 to +6. Negative means they chose these faces (embrace the trait), positive means they rejected these faces (avoid the trait).
+- Very strong: |score| >= 3.0
+- Strong: |score| >= 1.5
+- Moderate: |score| >= 0.5
+- Weak/Balanced: |score| < 0.5
 
-Data:
-- Mode: {mode}
-- Raw selections per round: {json.dumps(selections)}
-- Factor scores (F1–F8, normalized -1.0 to 1.0): {json.dumps(factor_scores)}
-- Derived flags: {json.dumps(derived_flags)}
+SURFACE TRAITS (first 3 rounds - lighter faces):
 
-Write JSON with the following fields:
-1) persona_snapshot_title: short card headline (max 8 words) that the witch can speak, e.g. 'You are tired of false authority.'
-2) persona_snapshot_text: one compact paragraph (~90–160 words) in second person ('you'), dark and atmospheric, summarising the main drives, fears, and contradictions. This should feel like a pop-psychology Szondi card, not a diagnostic report. It must be easy to read aloud.
-3) witch_voice_summary: very short (30-50 words), dark and ominous summary of the persona_snapshot_text that can be read aloud in ~15 seconds. Must be atmospheric and haunting, like a curse or prophecy. Use second person ('you'). This is what the witch will speak before showing the full scorecard.
-4) shadow_title: a short, slightly more technical shadow title (max 6 words) for internal use.
-5) reading_paragraphs: a 2–3 paragraph deeper psychological reading (max ~350 words total) in second person, combining:
-   - surface pattern (A–C decks)
-   - shadow pulls (D–F decks, if present)
-   - any contradictions (e.g. 'you reject strict authority but choose it in darkness').
-6) ritual_hint: a tiny ritual/action suggestion (1–2 sentences, grounded, not magical, but in occult language).
-7) personality_digest: one short paragraph (~60–100 words) summarising the user's pattern for use in the omen prompt.
+Very Strong:
+{chr(10).join('- ' + t for t in surface_traits['very_strong']) if surface_traits['very_strong'] else '(none)'}
 
-Style:
-- Dark, poetic, but coherent and concrete.
-- No diagnosis words, no DSM, no clinical labels.
-- Do NOT include the factor names (F1… F8). Work only with their meanings.
-- Respond ONLY with valid JSON containing these fields."""
+Strong:
+{chr(10).join('- ' + t for t in surface_traits['strong']) if surface_traits['strong'] else '(none)'}
+
+Moderate:
+{chr(10).join('- ' + t for t in surface_traits['moderate']) if surface_traits['moderate'] else '(none)'}
+
+Balanced:
+{chr(10).join('- ' + t for t in surface_traits['balanced']) if surface_traits['balanced'] else '(none)'}
+
+SHADOW TRAITS (deeper 3 rounds - darker faces):
+
+Very Strong:
+{chr(10).join('- ' + t for t in shadow_traits['very_strong']) if shadow_traits['very_strong'] else '(none)'}
+
+Strong:
+{chr(10).join('- ' + t for t in shadow_traits['strong']) if shadow_traits['strong'] else '(none)'}
+
+Moderate:
+{chr(10).join('- ' + t for t in shadow_traits['moderate']) if shadow_traits['moderate'] else '(none)'}
+
+Balanced:
+{chr(10).join('- ' + t for t in shadow_traits['balanced']) if shadow_traits['balanced'] else '(none)'}
+
+MAJOR TENSIONS (surface vs shadow conflicts):
+{chr(10).join('- ' + t for t in tensions) if tensions else '(none - surface and shadow are aligned)'}"""
+            
+            snapshot_instructions = """Write a persona snapshot that reveals the CONTRAST between surface and shadow.
+
+Focus on:
+- What they show vs what they hide
+- The tension between appearance and depths
+- What the mirror revealed that they conceal
+- Use the MAJOR TENSIONS to highlight contradictions
+
+Tone: Darker, revealing, unsettling but empathic. "The mirror really saw you."
+
+Format: 2-4 sentences, ~100-120 words max. Second person ("you"). No diagnosis, no clinical terms.
+
+Example style: "You show restraint on the surface, but your shadow clings with fierce possessiveness. What you present as letting go is a mask — beneath it, you grip tightly, terrified of loss. The mirror sees the hunger you hide." """
+        
+        else:
+            # Normal mode: surface only
+            surface_traits = self._format_scores_for_llm(factor_scores)
+            
+            traits_section = f"""SCORE SCALE EXPLANATION:
+Scores range from -6 to +6. Negative means they chose these faces (embrace the trait), positive means they rejected these faces (avoid the trait).
+- Very strong: |score| >= 3.0
+- Strong: |score| >= 1.5
+- Moderate: |score| >= 0.5
+- Weak/Balanced: |score| < 0.5
+
+SURFACE TRAITS (from their choices):
+
+Very Strong:
+{chr(10).join('- ' + t for t in surface_traits['very_strong']) if surface_traits['very_strong'] else '(none)'}
+
+Strong:
+{chr(10).join('- ' + t for t in surface_traits['strong']) if surface_traits['strong'] else '(none)'}
+
+Moderate:
+{chr(10).join('- ' + t for t in surface_traits['moderate']) if surface_traits['moderate'] else '(none)'}
+
+Weak/Balanced:
+{chr(10).join('- ' + t for t in surface_traits['balanced']) if surface_traits['balanced'] else '(none)'}"""
+            
+            snapshot_instructions = """Write a persona snapshot describing their SURFACE SELF — how they appear, their visible traits, first impressions.
+
+Tone: Observational, describing what shows on the surface. Dark and atmospheric but not revealing hidden depths.
+
+Format: 2-4 sentences, ~100-120 words max. Second person ("you"). No diagnosis, no clinical terms.
+
+Example style: "You present yourself with careful control, keeping intensity beneath the surface. Others see someone who weighs their words, who watches before acting." """
+        
+        user_prompt = f"""You are writing a persona snapshot for someone who completed a mirror ritual.
+
+{traits_section}
+
+INSTRUCTIONS:
+{snapshot_instructions}
+
+Return JSON with these fields:
+1) persona_snapshot_title: short headline (max 8 words) that the witch can speak
+2) persona_snapshot_text: the snapshot paragraph (2-4 sentences, ~100-120 words)
+3) witch_voice_summary: very short (30-50 words) dark summary for witch to speak before showing scorecard
+4) shadow_title: short technical title (max 6 words) for internal use
+5) reading_paragraphs: 2-3 paragraph deeper reading (max ~350 words total)
+6) ritual_hint: tiny ritual suggestion (1-2 sentences, occult language)
+7) personality_digest: short summary (~60-100 words) for omen prompt
+
+Style: Dark, poetic, coherent. No diagnosis, no DSM, no clinical labels. No factor names (V1-V8).
+
+Respond ONLY with valid JSON."""
         
         # Use real Gemini API if available
         if self.client:

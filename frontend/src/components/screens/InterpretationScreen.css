@@ -345,3 +345,65 @@
     padding: 1.5rem 2rem;
   }
 }
+
+/* Ritual Hint with candle flames */
+.interpretation-screen__ritual-hint-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.interpretation-screen__candle-flame {
+  width: 32px;
+  height: 48px;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 12px rgba(255, 150, 50, 0.6));
+}
+
+.interpretation-screen__ritual-hint-header h2 {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  transform: translateY(-14px);
+}
+
+.interpretation-screen__candle-flame--left {
+  animation: candleFlicker 2.5s ease-in-out infinite;
+}
+
+.interpretation-screen__candle-flame--right {
+  animation: candleFlicker 2.8s ease-in-out infinite reverse;
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.85;
+    transform: scale(0.98) translateY(1px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02) translateY(-1px);
+  }
+  75% {
+    opacity: 0.88;
+    transform: scale(0.99) translateY(0.5px);
+  }
+}
+
+.interpretation-screen__ritual-hint-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  margin: 0;
+}

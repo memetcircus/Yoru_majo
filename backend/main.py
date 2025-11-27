@@ -441,12 +441,18 @@ async def complete_test(session_id: str):
     # Convert factor scores for analysis
     factor_scores = {f"F{i}": light_scores[f"F{i}"] + dark_scores.get(f"F{i}", 0) for i in range(1, 9)}
     
+    # Convert to V notation for analysis client
+    light_scores_v = {f"V{i}": light_scores[f"F{i}"] for i in range(1, 9)}
+    dark_scores_v = {f"V{i}": dark_scores.get(f"F{i}", 0) for i in range(1, 9)} if dark_scores else None
+    
     # Call analysis hook
     analysis_result = await analysis_client.analyze(
         mode=session.mode,
         selections=selections,
         factor_scores=factor_scores,
-        derived_flags=derived_flags
+        derived_flags=derived_flags,
+        light_scores=light_scores_v,
+        dark_scores=dark_scores_v
     )
     
     # Store analysis results in session

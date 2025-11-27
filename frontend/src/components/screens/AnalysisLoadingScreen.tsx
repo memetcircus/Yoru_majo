@@ -22,13 +22,13 @@ export interface AnalysisLoadingScreenProps {
  * Random loading messages for atmospheric effect
  */
 const LOADING_MESSAGES = [
-  'The mirror awaits you...',
-  'Reading the mirror…',
-  'Tracing your shadow…',
-  'Listening to the other side…',
-  'The ritual is starting.',
-  'Let the mirror speak.',
-  'Searching for your echo.',
+  'The mirror awaits you',
+  'Reading the mirror',
+  'Tracing your shadow',
+  'Listening to the other side',
+  'The ritual is starting',
+  'Let the mirror speak',
+  'Searching for your echo',
 ];
 
 /**

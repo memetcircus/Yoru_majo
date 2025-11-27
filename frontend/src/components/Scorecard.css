@@ -90,9 +90,11 @@
   height: 32px;
   background: rgba(0, 0, 0, 0.6);
   border-radius: 8px;
-  overflow: hidden;
+  overflow: visible; /* Changed from hidden to show overall score */
   border: 1px solid rgba(139, 0, 0, 0.2);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
 }
 
 .scorecard__bar {
@@ -136,6 +138,27 @@
   font-weight: bold;
   color: #ffffff;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Overall score displayed outside the bar in deep mode */
+.scorecard__value--overall {
+  position: absolute;
+  right: 8px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+.scorecard__value--overall:hover {
+  background: rgba(0, 0, 0, 0.95);
+  border-color: rgba(150, 200, 255, 0.5);
+  box-shadow: 0 0 8px rgba(150, 200, 255, 0.3);
 }
 
 .scorecard__legend {
@@ -229,10 +252,14 @@
 
 /* Stacked bars for deep mode (light + dark breakdown) */
 .scorecard__bar-stacked {
-  position: relative;
+  position: absolute;
   display: flex;
   height: 100%;
   width: 100%;
+  left: 0;
+  top: 0;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .scorecard__bar--light {
@@ -242,6 +269,12 @@
     rgba(120, 140, 220, 0.8) 100%
   );
   border-right: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.scorecard__bar--light:hover {
+  filter: brightness(1.2);
 }
 
 .scorecard__bar--dark {
@@ -250,6 +283,12 @@
     rgba(200, 80, 80, 0.6) 0%,
     rgba(220, 100, 100, 0.8) 100%
   );
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.scorecard__bar--dark:hover {
+  filter: brightness(1.2);
 }
 
 /* Legend colors for deep mode */

@@ -185,7 +185,21 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
         {/* Ritual Hint Section */}
         {ritual_hint && (
           <section className="interpretation-screen__section interpretation-screen__ritual-hint">
-            <h2 className="interpretation-screen__section-title">Ritual Hint</h2>
+            <div className="interpretation-screen__ritual-hint-header">
+              <img 
+                src="/assets/img/candle_flame.gif" 
+                alt="" 
+                className="interpretation-screen__candle-flame interpretation-screen__candle-flame--left"
+                aria-hidden="true"
+              />
+              <h2 className="interpretation-screen__section-title">Ritual Hint</h2>
+              <img 
+                src="/assets/img/candle_flame.gif" 
+                alt="" 
+                className="interpretation-screen__candle-flame interpretation-screen__candle-flame--right"
+                aria-hidden="true"
+              />
+            </div>
             <p className="interpretation-screen__ritual-hint-text">
               {ritual_hint}
             </p>
