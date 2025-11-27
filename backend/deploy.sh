@@ -42,7 +42,7 @@ gcloud run deploy ${SERVICE_NAME} \
   --allow-unauthenticated \
   --max-instances=5 \
   --concurrency=2 \
-  --timeout=30s \
+  --timeout=60s \
   --set-env-vars="GEMINI_API_KEY=${GEMINI_API_KEY},GOOGLE_PROJECT_ID=${PROJECT_ID},ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}" \
   --project=${PROJECT_ID}
 

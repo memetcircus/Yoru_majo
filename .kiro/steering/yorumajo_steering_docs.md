@@ -647,3 +647,63 @@ Overall Score = (Surface × 1 + Shadow × 2) ÷ 3
 - **Reason:** Shadow more important but don't lose surface info
 
 All implementations are in `backend/hooks/clients.py` and `backend/logic/scoring.py`.
+
+
+### Omen Generation Optimization (2024)
+
+**System:** QRNG (Quantum Random Number Generator) + Gemini AI
+
+**Previous issues:**
+- Omens were too long (~60 words)
+- Too poetic and metaphorical ("mirrored depths", "sunlit spires")
+- Traits were subtle and indirect
+- Hard to understand
+
+**Current implementation:**
+
+#### Length & Style:
+- **Target:** 2-3 short sentences, MAX 40 words
+- **Language:** Simple, everyday words (forbidden: 'depths', 'spires', 'fragmented', 'whisper')
+- **Style:** DIRECT and clear, not poetic or metaphorical
+- **Traits:** Mention specific traits DIRECTLY (e.g., "your stubbornness", "your fear of letting go")
+
+#### Mode-Aware Context:
+
+**Normal Mode:**
+- Uses overall scores (V1-V8)
+- Shows dominant and rejected traits
+- Example: "Your stubbornness clouds the glass. The job's shadow dances in the fog of your distrust."
+
+**Deep Mode:**
+- Uses BOTH surface and shadow scores
+- Shows surface vs shadow CONTRAST
+- Example: "You show calm. But your shadow grips tight, terrified of loss."
+
+#### QRNG Tone Mapping:
+- 0-84: **dark** (33%)
+- 85-169: **ambiguous** (33%)
+- 170-255: **hopeful** (33%)
+
+#### Implementation:
+- `backend/logic/omen_generator.py` - Omen generation with QRNG
+- `backend/main.py` - Shadow profile construction (lines 640-680)
+- Shadow profile includes:
+  - `mode`: "normal" or "deep"
+  - `dominant_factors`: Top 3 positive traits
+  - `rejected_factors`: Top 3 negative traits
+  - `surface_traits`: (deep mode only) Surface dominant/rejected
+  - `shadow_traits`: (deep mode only) Shadow dominant/rejected
+
+#### Example Outputs:
+
+**Normal Mode (V5 +1 rigidity, V6 -1 trust):**
+> "Your stubbornness clouds the glass. The job's shadow dances in the fog of your distrust. Maybe."
+
+**Deep Mode (F4 surface -2.0, shadow +1.7):**
+> "You show letting go. But your shadow grips tight. The mirror sees both."
+
+**Key Success Metrics:**
+- ✅ Length: 15-40 words (was 60+)
+- ✅ Direct trait mentions (was subtle metaphors)
+- ✅ Mode-aware (surface vs shadow contrast in deep mode)
+- ✅ Simple language (no fancy words)
