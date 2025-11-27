@@ -88,46 +88,48 @@ class AnalysisClient:
     """
     
     # Vector trait descriptions for LLM
+    # CRITICAL: In Szondi logic, NEGATIVE scores mean REJECTION (chose these faces = fear/avoid trait)
+    #           POSITIVE scores mean ATTRACTION (rejected these faces = drawn to trait)
     VECTOR_TRAITS = {
         "V1": {
             "name": "Aggression vs Passivity",
-            "negative": "embrace aggression, assertion, and dominance",
-            "positive": "avoid aggression, lean toward passivity and submission"
+            "negative": "avoid aggression, lean toward passivity and submission",  # Chose aggressive faces = fear aggression
+            "positive": "embrace aggression, assertion, and dominance"  # Rejected aggressive faces = drawn to aggression
         },
         "V2": {
             "name": "Passion vs Repression",
-            "negative": "embrace passionate intensity and desire",
-            "positive": "avoid passion, lean toward restraint and repression"
+            "negative": "avoid passion, lean toward restraint and repression",  # Chose passionate faces = fear passion
+            "positive": "embrace passionate intensity and desire"  # Rejected passionate faces = drawn to passion
         },
         "V3": {
             "name": "Intensity vs Control",
-            "negative": "embrace emotional volatility and explosive intensity",
-            "positive": "avoid intensity, lean toward self-control and restraint"
+            "negative": "avoid intensity, lean toward self-control and restraint",  # Chose intense faces = fear intensity
+            "positive": "embrace emotional volatility and explosive intensity"  # Rejected intense faces = drawn to intensity
         },
         "V4": {
             "name": "Possessiveness vs Letting Go",
-            "negative": "embrace possessiveness and attachment, fear loss and abandonment",
-            "positive": "avoid possessiveness, lean toward acceptance and release"
+            "negative": "avoid possessiveness, lean toward acceptance and release",  # Chose possessive faces = fear possessiveness
+            "positive": "embrace possessiveness and attachment, fear loss and abandonment"  # Rejected possessive faces = drawn to possessiveness
         },
         "V5": {
             "name": "Rigidity vs Flexibility",
-            "negative": "embrace rigid structure and order, crave control",
-            "positive": "avoid rigidity, lean toward flexibility and adaptability"
+            "negative": "avoid rigidity, lean toward flexibility and adaptability",  # Chose rigid faces = fear rigidity
+            "positive": "embrace rigid structure and order, crave control"  # Rejected rigid faces = drawn to rigidity
         },
         "V6": {
             "name": "Suspicion vs Trust",
-            "negative": "embrace suspicion, vigilance, and distrust",
-            "positive": "avoid suspicion, lean toward trust and openness"
+            "negative": "avoid suspicion, lean toward trust and openness",  # Chose suspicious faces = fear suspicion
+            "positive": "embrace suspicion, vigilance, and distrust"  # Rejected suspicious faces = drawn to suspicion
         },
         "V7": {
             "name": "Guilt vs Self-Acceptance",
-            "negative": "embrace guilt, self-criticism, and harsh self-judgment",
-            "positive": "avoid guilt, lean toward self-acceptance and compassion"
+            "negative": "avoid guilt, lean toward self-acceptance and compassion",  # Chose guilty faces = fear guilt
+            "positive": "embrace guilt, self-criticism, and harsh self-judgment"  # Rejected guilty faces = drawn to guilt
         },
         "V8": {
             "name": "Grandiosity vs Pessimism",
-            "negative": "embrace grandiosity, expansiveness, and optimism",
-            "positive": "avoid grandiosity, lean toward pessimism and deflation"
+            "negative": "avoid grandiosity, lean toward pessimism and deflation",  # Chose grandiose faces = fear grandiosity
+            "positive": "embrace grandiosity, expansiveness, and optimism"  # Rejected grandiose faces = drawn to grandiosity
         }
     }
     
@@ -247,10 +249,18 @@ class AnalysisClient:
             Dictionary with analysis results
         """
         system_prompt = (
-            "You are a quiet occult analyst writing persona snapshots for a haunted mirror ritual. "
-            "You sound like an old, precise observer who has watched people repeat the same patterns "
-            "for centuries. You are NOT a modern clinician. You are the scribe behind the witch. "
-            "Your words will be shown as text, and the persona snapshot will be read aloud by the witch."
+            "You write dark persona snapshots for a haunted mirror ritual. "
+            "CRITICAL RULES:\n"
+            "1. Use ONLY simple, everyday English words. Pretend you're writing for a 16-year-old.\n"
+            "2. NO fancy vocabulary: no 'perceptible', 'discerning', 'counsel', 'resolve', 'yielding'\n"
+            "3. Short sentences ONLY. Maximum 15 words per sentence.\n"
+            "4. Use concrete images, not abstract concepts.\n"
+            "5. Dark and atmospheric but ACCESSIBLE.\n\n"
+            "BAD: 'You project an air of deep-seated purpose'\n"
+            "GOOD: 'You move with purpose. Something drives you forward.'\n\n"
+            "BAD: 'Others perceive you as discerning and measured'\n"
+            "GOOD: 'People see someone who watches, who never quite relaxes'\n\n"
+            "The persona snapshot will be read aloud. Keep it simple and powerful."
         )
         
         # Build mode-specific prompt
@@ -300,17 +310,29 @@ MAJOR TENSIONS (surface vs shadow conflicts):
             
             snapshot_instructions = """Write a persona snapshot that reveals the CONTRAST between surface and shadow.
 
-Focus on:
-- What they show vs what they hide
-- The tension between appearance and depths
-- What the mirror revealed that they conceal
-- Use the MAJOR TENSIONS to highlight contradictions
+CRITICAL: Write like you're talking to a friend, not writing an academic paper.
 
-Tone: Darker, revealing, unsettling but empathic. "The mirror really saw you."
+FORBIDDEN WORDS (never use these):
+- perceptible, discerning, counsel, resolve, yielding, measured, steadfast
+- deep-seated, unguarded, fleeting, keen, vigilant, calculated, profound
+- Any word you wouldn't use in everyday conversation
 
-Format: 2-4 sentences, ~100-120 words max. Second person ("you"). No diagnosis, no clinical terms.
+REQUIRED STYLE:
+- Simple words only: "see", "watch", "hide", "fear", "want", "cling", "grip"
+- Short sentences: 10-15 words maximum
+- Concrete: "grip tight", "locked down", "hands clenched", "terrified"
+- Dark but clear: "hungry", "desperate", "empty", "afraid"
 
-Example style: "You show restraint on the surface, but your shadow clings with fierce possessiveness. What you present as letting go is a mask — beneath it, you grip tightly, terrified of loss. The mirror sees the hunger you hide." """
+Focus on surface vs shadow contrast. Use MAJOR TENSIONS.
+
+REQUIRED PATTERN: "You show X. But Y." or "You pretend X. You don't."
+- Start with what they show
+- Immediately contradict with shadow truth
+- Use "The mirror sees..." to reveal hidden truth
+
+Format: 8-12 short sentences, ~120-150 words. Second person ("you").
+
+GOOD EXAMPLE: "You show people you can let go. You can't. Your shadow grips tight, terrified someone will leave. You pretend you don't care. You do. The mirror sees you acting calm while your hands stay clenched." """
         
         else:
             # Normal mode: surface only
@@ -339,11 +361,22 @@ Weak/Balanced:
             
             snapshot_instructions = """Write a persona snapshot describing their SURFACE SELF — how they appear, their visible traits, first impressions.
 
-Tone: Observational, describing what shows on the surface. Dark and atmospheric but not revealing hidden depths.
+CRITICAL: Write like you're talking to a friend, not writing an academic paper.
 
-Format: 2-4 sentences, ~100-120 words max. Second person ("you"). No diagnosis, no clinical terms.
+FORBIDDEN WORDS (never use these):
+- perceptible, discerning, counsel, resolve, yielding, measured, steadfast
+- deep-seated, unguarded, fleeting, keen, vigilant, calculated
+- Any word you wouldn't use in everyday conversation
 
-Example style: "You present yourself with careful control, keeping intensity beneath the surface. Others see someone who weighs their words, who watches before acting." """
+REQUIRED STYLE:
+- Simple words only: "see", "watch", "hide", "fear", "want", "need"
+- Short sentences: 10-15 words maximum
+- Concrete: "grip tight", "locked down", "wear like armor"
+- Dark but clear: "terrified", "hungry", "desperate", "empty"
+
+Format: 8-12 short sentences, ~120-150 words. Second person ("you").
+
+GOOD EXAMPLE: "You keep your distance. People see someone who watches more than they speak. There's something coiled tight inside you, always ready. You don't trust easily. You never quite let your guard down." """
         
         user_prompt = f"""You are writing a persona snapshot for someone who completed a mirror ritual.
 

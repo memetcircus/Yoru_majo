@@ -98,12 +98,25 @@ def compute_vector_scores(
             else:
                 dark_scores[factor] += weight
     
-    # Combine scores
+    # Combine scores with weighted average
     total_scores = VectorScores()
     for i in range(1, 9):
         factor = f"F{i}"
-        total = light_scores[factor] + dark_scores[factor]
-        setattr(total_scores, f"V{i}", total)
+        light_score = light_scores[factor]
+        dark_score = dark_scores[factor]
+        
+        if mode == "deep":
+            # Deep mode: weighted average (shadow 2x more important)
+            # Light weight: 1, Dark weight: 2
+            weighted_total = (light_score * 1 + dark_score * 2) / 3
+        else:
+            # Normal mode: just light score (no dark rounds)
+            weighted_total = light_score
+        
+        # Clamp to -6 to +6 range (max possible in Szondi)
+        clamped_total = max(-6.0, min(6.0, weighted_total))
+        
+        setattr(total_scores, f"V{i}", clamped_total)
     
     # Store breakdown for analysis
     total_scores.light_scores = light_scores

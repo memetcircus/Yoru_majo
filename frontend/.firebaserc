@@ -1,8 +1,8 @@
 {
   "projects": {
-    "default": "your-project-id",
-    "staging": "your-project-id-staging",
-    "production": "your-project-id-prod"
+    "default": "yoru-majo-mainproject",
+    "staging": "yoru-majo-mainproject",
+    "production": "yoru-majo-mainproject"
   },
   "targets": {},
   "etags": {}

@@ -45,14 +45,7 @@ export default defineConfig({
       },
     },
     // Minification and compression
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true, // Remove console.log in production
-        drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info'], // Remove specific console methods
-      },
-    },
+    minify: 'esbuild',
     // Chunk size warnings
     chunkSizeWarningLimit: 500, // Warn if chunk exceeds 500kb
   },
