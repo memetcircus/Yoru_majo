@@ -57,15 +57,16 @@ class AudioService {
   private maxConcurrentSfx: number = 4;
 
   // Volume settings
-  private readonly bgmBaseVolume: number = 0.4;
-  private readonly backgroundMusicVolume: number = 0.35; // Lower volume for ambient BG music
+  private readonly bgmBaseVolume: number = 0.15; // Much lower - deep background ambience
+  private readonly backgroundMusicVolume: number = 0.15; // Lower volume for ambient BG music
   private readonly voiceVolume: number = 0.9;
   private readonly sfxVolume: number = 0.7;
   private readonly whisperVolume: number = 0.5;
-  private readonly duckingFactor: number = 0.5; // -6dB ≈ 0.5x
+  private readonly duckingFactor: number = 0.4; // Even more ducking when voice plays
 
   // Background music state
   private backgroundMusicSound: Howl | null = null;
+  private selectedBgmTrack: string | null = null; // Track selected for this session
 
   /**
    * Initialize the audio system
@@ -205,24 +206,59 @@ class AudioService {
   // ============================================================================
 
   /**
+   * Select a random BGM track for this session
+   * Should be called once at session start
+   */
+  selectSessionBgm(): string {
+    const bgmTracks = [
+      '/assets/audio/bg/bg_music_yorumajo_main_loop_01.mp3',
+      '/assets/audio/bg/bg_music_yorumajo_main_loop_02.mp3',
+      '/assets/audio/bg/bg_music_yorumajo_main_loop_03.mp3',
+      '/assets/audio/bg/bg_music_yorumajo_main_loop_04.mp3',
+      '/assets/audio/bg/bg_music_yorumajo_main_loop_05.mp3',
+    ];
+
+    const randomIndex = Math.floor(Math.random() * bgmTracks.length);
+    this.selectedBgmTrack = bgmTracks[randomIndex];
+    
+    console.log(`[AudioService] Selected BGM for session: ${this.selectedBgmTrack}`);
+    return this.selectedBgmTrack;
+  }
+
+  /**
+   * Get the currently selected BGM track for this session
+   */
+  getSelectedBgm(): string | null {
+    return this.selectedBgmTrack;
+  }
+
+  /**
    * Play background music
-   * @param trackId - Track identifier or path
+   * @param trackId - Track identifier or path (optional - uses selected track if not provided)
    * @param loop - Whether to loop the track (default: true)
    */
-  playBgm(trackId: string, loop: boolean = true): void {
+  playBgm(trackId?: string, loop: boolean = true): void {
     if (!this.initialized) {
       console.warn('[AudioService] Cannot play BGM: not initialized');
       return;
     }
 
     try {
+      // Use selected track if no trackId provided
+      const track = trackId || this.selectedBgmTrack;
+      
+      if (!track) {
+        console.warn('[AudioService] No BGM track selected or provided');
+        return;
+      }
+
       // Stop current BGM if playing
       if (this.bgmChannel.currentSound) {
         this.bgmChannel.currentSound.stop();
       }
 
-      // Create and play new BGM
-      const sound = this.getOrCreateSound(this.bgmChannel, trackId, {
+      // Create and play new BGM with lower volume
+      const sound = this.getOrCreateSound(this.bgmChannel, track, {
         loop,
         volume: this.isDucking ? this.bgmBaseVolume * this.duckingFactor : this.bgmBaseVolume,
       });
@@ -230,7 +266,7 @@ class AudioService {
       sound.play();
       this.bgmChannel.currentSound = sound;
 
-      console.log(`[AudioService] Playing BGM: ${trackId}, loop: ${loop}`);
+      console.log(`[AudioService] Playing BGM: ${track}, loop: ${loop}, volume: ${this.bgmBaseVolume}`);
     } catch (error) {
       console.error('[AudioService] Failed to play BGM:', error);
     }

@@ -69,11 +69,19 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
       return; // Prevent double-clicks
     }
 
-    // Initialize audio on first user interaction (but don't play entrance)
+    // Initialize audio on first user interaction
     try {
       if (!audioService.isInitialized()) {
         await audioService.initialize();
       }
+      
+      // Select BGM for this session (once per session)
+      const selectedBgm = audioService.selectSessionBgm();
+      console.log(`[SplashScreen] Selected BGM for session: ${selectedBgm}`);
+      
+      // Start playing the selected BGM
+      audioService.playBgm();
+      setBgmPlaying(true, selectedBgm);
     } catch (error) {
       console.error('[SplashScreen] Failed to initialize audio:', error);
     }

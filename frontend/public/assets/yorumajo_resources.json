@@ -53,25 +53,25 @@
 
     "audio": {
       "bgMusic": {
-        "main_loop_long": {
-          "file": "assets/audio/bg/bg_music_yoromajo_main_loop_long.mp3",
-          "weight": 2,
-          "durationHintSec": 105
+        "main_loop_01": {
+          "file": "assets/audio/bg/bg_music_yorumajo_main_loop_01.mp3",
+          "weight": 1
         },
-        "main_loop": {
-          "file": "assets/audio/bg/bg_music_yoromajo_main_loop.mp3",
-          "weight": 2,
-          "durationHintSec": 45
+        "main_loop_02": {
+          "file": "assets/audio/bg/bg_music_yorumajo_main_loop_02.mp3",
+          "weight": 1
         },
-        "rainy_neon": {
-          "file": "assets/audio/bg/bg_music_yoromajo_rainy_neon_loop.mp3",
-          "weight": 1,
-          "durationHintSec": 30
+        "main_loop_03": {
+          "file": "assets/audio/bg/bg_music_yorumajo_main_loop_03.mp3",
+          "weight": 1
         },
-        "ritual": {
-          "file": "assets/audio/bg/bg_music_yoromajo_ritual_loop.mp3",
-          "weight": 1,
-          "durationHintSec": 30
+        "main_loop_04": {
+          "file": "assets/audio/bg/bg_music_yorumajo_main_loop_04.mp3",
+          "weight": 1
+        },
+        "main_loop_05": {
+          "file": "assets/audio/bg/bg_music_yorumajo_main_loop_05.mp3",
+          "weight": 1
         }
       },
 
