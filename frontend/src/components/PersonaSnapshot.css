@@ -63,8 +63,8 @@
 }
 
 .persona-snapshot__header {
-  padding: 32px 32px 24px;
-  border-bottom: 1px solid rgba(150, 100, 150, 0.2);
+  padding: 32px 32px 8px;
+  border-bottom: none;
   background: linear-gradient(
     180deg,
     rgba(50, 30, 60, 0.3) 0%,
@@ -87,24 +87,26 @@
 }
 
 .persona-snapshot__body {
-  padding: 32px;
+  padding: 16px 32px 32px;
 }
 
 .persona-snapshot__text {
   font-family: Georgia, serif;
-  font-size: 16px;
-  line-height: 1.8;
-  color: #d0c0e0;
+  font-size: 17px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.88);
   text-align: center;
   margin: 0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-  font-style: italic;
+  text-shadow: 
+    0 1px 4px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(100, 200, 200, 0.15);
+  font-style: normal;
 }
 
 .persona-snapshot__footer {
-  padding: 16px 32px 24px;
+  padding: 1px 32px 8px;
   text-align: right;
-  border-top: 1px solid rgba(150, 100, 150, 0.2);
+  border-top: none;
   background: linear-gradient(
     0deg,
     rgba(50, 30, 60, 0.3) 0%,
@@ -113,11 +115,13 @@
 }
 
 .persona-snapshot__attribution {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  font-style: italic;
-  letter-spacing: 0.1em;
+  font-family: 'Rock Salt', cursive;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: normal;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  font-weight: 400;
 }
 
 /* Hover effect */
@@ -140,7 +144,7 @@
   }
 
   .persona-snapshot__header {
-    padding: 24px 20px 16px;
+    padding: 24px 20px 8px;
   }
 
   .persona-snapshot__title {
@@ -148,20 +152,20 @@
   }
 
   .persona-snapshot__body {
-    padding: 24px 20px;
+    padding: 12px 20px 24px;
   }
 
   .persona-snapshot__text {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.8;
   }
 
   .persona-snapshot__footer {
-    padding: 12px 20px 20px;
+    padding: 6px 20px 12px;
   }
 
   .persona-snapshot__attribution {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .persona-snapshot__card::before,

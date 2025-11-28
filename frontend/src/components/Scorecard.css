@@ -25,12 +25,13 @@
   font-size: 28px;
   font-weight: 400;
   color: #ffffff;
-  margin: 0 0 8px 0;
+  margin: 0 0 24px 0;
   text-shadow: 
     0 2px 8px rgba(0, 0, 0, 0.9),
     0 0 20px rgba(139, 0, 0, 0.3);
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .scorecard__subtitle {
@@ -55,13 +56,14 @@
 }
 
 .scorecard__label {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Cinzel', Georgia, serif;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   gap: 8px;
-  font-style: italic;
+  font-style: normal;
+  font-weight: 500;
 }
 
 .scorecard__badge {
@@ -167,7 +169,7 @@
   gap: 24px;
   margin-top: 32px;
   padding-top: 24px;
-  border-top: 1px solid rgba(100, 100, 150, 0.2);
+  border-top: none;
 }
 
 .scorecard__legend-item {
@@ -175,15 +177,18 @@
   align-items: center;
   gap: 8px;
   font-family: 'Courier New', monospace;
-  font-size: 12px;
-  color: #c0c0d0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .scorecard__legend-color {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .scorecard__legend-color--dominant {
@@ -265,12 +270,13 @@
 .scorecard__bar--light {
   background: linear-gradient(
     90deg,
-    rgba(100, 120, 200, 0.6) 0%,
-    rgba(120, 140, 220, 0.8) 100%
+    rgba(80, 140, 255, 0.6) 0%,
+    rgba(100, 160, 255, 0.8) 100%
   );
   border-right: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: filter 0.2s ease;
+  box-shadow: 0 2px 12px rgba(90, 150, 255, 0.4);
 }
 
 .scorecard__bar--light:hover {
@@ -280,11 +286,12 @@
 .scorecard__bar--dark {
   background: linear-gradient(
     90deg,
-    rgba(200, 80, 80, 0.6) 0%,
-    rgba(220, 100, 100, 0.8) 100%
+    rgba(204, 85, 0, 0.7) 0%,
+    rgba(220, 95, 10, 0.85) 100%
   );
   cursor: pointer;
   transition: filter 0.2s ease;
+  box-shadow: 0 2px 12px rgba(204, 85, 0, 0.5);
 }
 
 .scorecard__bar--dark:hover {
@@ -295,17 +302,19 @@
 .scorecard__legend-color--light {
   background: linear-gradient(
     90deg,
-    rgba(100, 120, 200, 0.8) 0%,
-    rgba(120, 140, 220, 1) 100%
+    rgba(80, 140, 255, 0.8) 0%,
+    rgba(100, 160, 255, 1) 100%
   );
+  box-shadow: 0 0 8px rgba(90, 150, 255, 0.3);
 }
 
 .scorecard__legend-color--dark {
   background: linear-gradient(
     90deg,
-    rgba(200, 80, 80, 0.8) 0%,
-    rgba(220, 100, 100, 1) 100%
+    rgba(204, 85, 0, 0.9) 0%,
+    rgba(220, 95, 10, 1) 100%
   );
+  box-shadow: 0 0 8px rgba(204, 85, 0, 0.4);
 }
 
 /* Label container with tooltip */
@@ -323,19 +332,20 @@
 
 .scorecard__label-main {
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   gap: 8px;
+  text-shadow: 0 0 8px rgba(100, 200, 200, 0.3);
 }
 
 .scorecard__label-spectrum {
   font-family: Georgia, serif;
-  font-size: 11px;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.7);
   letter-spacing: 0.02em;
 }
 
@@ -345,10 +355,10 @@
   left: 50%;
   bottom: 100%;
   transform: translateX(-50%);
-  margin-bottom: 8px;
+  margin-bottom: -30px;
   padding: 12px 16px;
   background: rgba(20, 20, 30, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 8px;
   min-width: 280px;
   max-width: 350px;
@@ -373,22 +383,22 @@
 
 .scorecard__tooltip-description {
   font-family: Georgia, serif;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.95);
   margin-bottom: 8px;
 }
 
 .scorecard__tooltip-score {
   font-family: Georgia, serif;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .scorecard__tooltip-score strong {
-  color: rgba(150, 200, 255, 0.9);
+  color: rgba(150, 200, 255, 1);
   font-weight: 600;
 }
 

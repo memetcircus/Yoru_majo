@@ -78,12 +78,13 @@
 
 .interpretation-screen__subtitle {
   font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   font-weight: 400;
   letter-spacing: 0.15em;
   margin: 0;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 /* Sections - Transparent wrapper, no visual styling */
@@ -102,7 +103,7 @@
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 1rem 0;
   color: #ffffff;
   text-align: center;
   text-shadow: 
@@ -138,12 +139,13 @@
 
 .interpretation-screen__paragraph {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.05rem;
-  line-height: 1.9;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  line-height: 2.0;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
-  text-align: justify;
-  font-style: italic;
+  text-align: left;
+  font-style: normal;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 /* Ritual Hint */
@@ -190,32 +192,47 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  padding: 1rem 2.5rem;
+  padding: 0;
   font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-  font-size: 1.1rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
+  color: rgba(255, 255, 255, 1);
+  background: transparent;
+  border: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(20px);
-  box-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.2),
-    0 1px 0 rgba(255, 255, 255, 0.1) inset;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(100, 200, 200, 0.5),
+    0 0 30px rgba(100, 200, 200, 0.3),
+    0 0 40px rgba(100, 200, 200, 0.2);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
 }
 
 .interpretation-screen__button:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-  box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.3),
-    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  color: rgba(255, 255, 255, 1);
+  transform: translateY(-2px) scale(1.05);
+  text-shadow: 
+    0 2px 12px rgba(0, 0, 0, 1),
+    0 0 40px rgba(100, 200, 200, 0.9),
+    0 0 60px rgba(100, 200, 200, 0.7),
+    0 0 80px rgba(100, 200, 200, 0.5);
+  animation: none;
+  opacity: 1;
+  filter: drop-shadow(0 0 20px rgba(100, 200, 200, 0.6));
 }
 
 .interpretation-screen__button:active:not(:disabled) {
@@ -400,10 +417,11 @@
 
 .interpretation-screen__ritual-hint-text {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 15px;
-  font-style: italic;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.85);
-  text-align: center;
+  font-size: 1.1rem;
+  font-style: normal;
+  line-height: 2.0;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: left;
   margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }

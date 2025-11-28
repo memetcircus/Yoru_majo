@@ -248,9 +248,6 @@ export const Scorecard: React.FC<ScorecardProps> = ({
   return (
     <div className="scorecard" role="region" aria-label="Factor scores">
       <h2 className="scorecard__title">Shadow Profile</h2>
-      <div className="scorecard__subtitle">
-        {mode === 'deep' ? 'Deep Analysis' : 'Surface Reading'}
-      </div>
 
       <div className="scorecard__chart">
         {factors.map((factor) => {
