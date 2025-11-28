@@ -142,20 +142,20 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
             className="mode-button mode-button-normal"
             onClick={() => handleModeSelect('normal')}
             disabled={isSelecting}
-            aria-label="Start Normal Ritual - 3 rounds"
+            aria-label="Start Surface Ritual - 3 rounds"
           >
-            <span className="mode-button-title">Normal Ritual</span>
-            <span className="mode-button-description">3 rounds · Surface reading</span>
+            <span className="mode-button-title">Surface Ritual</span>
+            <span className="mode-button-description">3 rounds</span>
           </button>
 
           <button
             className="mode-button mode-button-deep"
             onClick={() => handleModeSelect('deep')}
             disabled={isSelecting}
-            aria-label="Start Deep Ritual - 6 rounds"
+            aria-label="Start Shadow Ritual - 6 rounds"
           >
-            <span className="mode-button-title">Deep Ritual</span>
-            <span className="mode-button-description">6 rounds · Shadow reading</span>
+            <span className="mode-button-title">Shadow Ritual</span>
+            <span className="mode-button-description">6 rounds</span>
           </button>
         </div>
 
