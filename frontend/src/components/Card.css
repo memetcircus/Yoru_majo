@@ -85,6 +85,22 @@
   opacity: 0.6;
 }
 
+/* Lock indicator - subtle cyan glow matching mirror theme */
+.card__lock-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 1.2rem;
+  color: rgba(100, 200, 200, 0.7);
+  text-shadow: 
+    0 0 8px rgba(100, 200, 200, 0.6),
+    0 0 16px rgba(100, 200, 200, 0.3);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.8;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
 /* Flash effect overlays */
 .card__flash {
   position: absolute;

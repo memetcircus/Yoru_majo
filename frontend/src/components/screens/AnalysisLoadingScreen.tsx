@@ -71,11 +71,13 @@ export const AnalysisLoadingScreen: React.FC<AnalysisLoadingScreenProps> = ({ mo
           {loadingMessage}
         </h2>
         
-        {/* Pulsing dots animation */}
-        <div className="analysis-loading-screen__dots">
-          <span className="dot"></span>
-          <span className="dot"></span>
-          <span className="dot"></span>
+        {/* Kiro icon hunting animation */}
+        <div className="analysis-loading-screen__icon-container">
+          <img 
+            src="/assets/img/kiro_base_icon.png" 
+            alt="Loading" 
+            className="analysis-loading-screen__icon"
+          />
         </div>
       </div>
 

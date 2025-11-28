@@ -69,8 +69,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
       return; // Prevent double-clicks
     }
 
-    // Play entrance audio on first user interaction
-    await playEntranceAudio();
+    // Initialize audio on first user interaction (but don't play entrance)
+    try {
+      if (!audioService.isInitialized()) {
+        await audioService.initialize();
+      }
+    } catch (error) {
+      console.error('[SplashScreen] Failed to initialize audio:', error);
+    }
 
     setIsSelecting(true);
     setLoading(true);

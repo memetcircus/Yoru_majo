@@ -46,7 +46,8 @@
         "spark_trail_reverse":"assets/img/effect_card_spark_trail_reverse.png",
         "burst":              "assets/img/effect_card_burst.png",
         "witch_silhouette":   "assets/img/overlay_witch_silhouette_01.png",
-        "witch_silhouette_02":"assets/img/overlay_witch_future_omen.png"
+        "witch_silhouette_02":"assets/img/overlay_witch_future_omen.png",
+        "kiro_icon":"kiro_base_icon.png"
       }
     },
 

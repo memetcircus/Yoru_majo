@@ -707,3 +707,60 @@ All implementations are in `backend/hooks/clients.py` and `backend/logic/scoring
 - ✅ Direct trait mentions (was subtle metaphors)
 - ✅ Mode-aware (surface vs shadow contrast in deep mode)
 - ✅ Simple language (no fancy words)
+
+
+### Round Intro Voice Optimization (2024)
+
+**Previous issues:**
+- Entrance voice (`ym_entrance_XX.mp3`) was playing on mode selection
+- Round intro voice was playing immediately after, cutting off entrance
+- Deep mode used different voice series (`ym_deep_intro_XX.mp3`)
+- Multiple voices playing simultaneously, causing audio conflicts
+
+**Current implementation:**
+
+#### Voice Playback Rules:
+1. **NO entrance voice** - Removed from SplashScreen mode selection
+2. **Single round intro voice** - Both normal and deep modes use `ym_round_normal_XX.mp3` (01-06)
+3. **Play once only** - `useRef` flag prevents double-play in React Strict Mode
+4. **First round only** - Voice plays only on roundIndex=0, fear phase
+
+#### Implementation Details:
+- **Location:** `frontend/src/components/screens/MirrorRoundScreen.tsx`
+- **Function:** `getRandomVoiceClip()` - Maps both modes to `ym_round_normal`
+- **Trigger:** `useEffect` with `introVoicePlayed.current` flag
+- **Path:** `/assets/audio/voice/normal/ym_round_normal_XX.mp3`
+
+#### Key Changes:
+```typescript
+// SplashScreen.tsx - Removed entrance audio
+const handleModeSelect = async (mode: GameMode) => {
+  // Initialize audio but don't play entrance
+  if (!audioService.isInitialized()) {
+    await audioService.initialize();
+  }
+  // ... proceed with session start
+}
+
+// MirrorRoundScreen.tsx - Unified voice for both modes
+const categoryMap = {
+  'round_normal': 'ym_round_normal',
+  'round_deep': 'ym_round_normal',  // Same as normal
+  // ...
+};
+
+// Prevent double-play with useRef
+const introVoicePlayed = React.useRef(false);
+useEffect(() => {
+  if (roundIndex === 0 && !introVoicePlayed.current) {
+    playRoundIntroVoice();
+    introVoicePlayed.current = true;
+  }
+}, [/* deps */]);
+```
+
+**Result:**
+- ✅ Clean audio flow - no overlapping voices
+- ✅ Single voice on mode selection
+- ✅ Consistent experience across normal/deep modes
+- ✅ No React Strict Mode double-play issues

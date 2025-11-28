@@ -138,6 +138,13 @@ export const Card: React.FC<CardProps> = ({
         {isSelected && (
           <div className={`card__spark card__spark--${selectionPhase}`} />
         )}
+        
+        {/* Lock indicator for locked cards */}
+        {isLocked && (
+          <div className="card__lock-indicator">
+            🔒
+          </div>
+        )}
       </div>
     </div>
   );

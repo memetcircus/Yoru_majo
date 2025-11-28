@@ -12,20 +12,18 @@ import './MirrorRoundScreen.css';
 
 // Helper to get random voice clip from a category
 const getRandomVoiceClip = (category: VoiceCategory, mode: 'normal' | 'deep'): string | null => {
-  // This would ideally come from the loaded resource manifest
-  // For now, we'll construct the path based on the pattern
-  const basePath = mode === 'normal' 
-    ? '/assets/audio/voice/normal'
-    : '/assets/audio/voice/deep';
+  // Both normal and deep modes use the same voice clips from /normal folder
+  const basePath = '/assets/audio/voice/normal';
   
   // Map categories to file patterns
+  // Note: Both modes use ym_round_normal for round intro
   const categoryMap: Record<string, string> = {
     'round_normal': 'ym_round_normal',
-    'round_deep': 'ym_deep_intro',
+    'round_deep': 'ym_round_normal',  // Deep mode also uses ym_round_normal
     'fear_normal': 'ym_fear_normal',
-    'fear_deep': 'ym_deep_fear',
+    'fear_deep': 'ym_fear_normal',
     'closer_normal': 'ym_closer_normal',
-    'closer_deep': 'ym_deep_closer',
+    'closer_deep': 'ym_closer_normal',
   };
 
   const key = `${category}_${mode}`;
@@ -85,21 +83,31 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
   const [cardIds, setCardIds] = useState<string[]>([]);
   const [fearSelections, setFearSelections] = useState<string[]>([]);
   const [closerSelections, setCloserSelections] = useState<string[]>([]);
+  
+  // Track if intro voice has been played to prevent double-play in React Strict Mode
+  const introVoicePlayed = React.useRef(false);
 
   // Initialize round on mount
   useEffect(() => {
     initializeRound();
   }, [sessionId, roundIndex]);
 
-  // Play voice ONLY on first round, fear phase
+  // Play voice ONLY on first round, fear phase, ONCE
   // After that, user knows what to do - text indicator is enough
   useEffect(() => {
-    if (roundIndex === 0 && currentPhase === 'fear' && fearSelections.length === 0) {
+    if (
+      roundIndex === 0 && 
+      currentPhase === 'fear' && 
+      fearSelections.length === 0 && 
+      cardIds.length > 0 &&
+      !introVoicePlayed.current
+    ) {
       // Play round intro voice only on first round
       playRoundIntroVoice();
+      introVoicePlayed.current = true;
     }
     // No voice for closer phase or subsequent rounds
-  }, [currentPhase, roundIndex]);
+  }, [currentPhase, roundIndex, fearSelections.length, cardIds.length, mode]);
 
   // No auto-hide - instruction stays visible until phase completes
 
