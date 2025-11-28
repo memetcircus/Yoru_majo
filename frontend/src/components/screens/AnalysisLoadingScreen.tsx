@@ -44,15 +44,24 @@ export const AnalysisLoadingScreen: React.FC<AnalysisLoadingScreenProps> = ({ mo
   });
 
   useEffect(() => {
-    // Play interpret intro voice immediately
+    if (!audioService.isInitialized()) {
+      return;
+    }
+
+    // Play loading SFX (random selection from 3 files)
+    const loadingSfxNumber = Math.floor(Math.random() * 3) + 1;
+    const loadingSfxPath = `/assets/audio/sfx/loading_screen_0${loadingSfxNumber}.mp3`;
+    
+    console.log(`[AnalysisLoadingScreen] Playing loading SFX: ${loadingSfxPath}`);
+    audioService.playSfx(loadingSfxPath);
+
+    // Play interpret intro voice immediately (parallel with SFX)
     const voiceClip = getInterpretIntroVoice(mode);
     
-    if (audioService.isInitialized()) {
-      console.log(`[AnalysisLoadingScreen] Playing intro voice: ${voiceClip}`);
-      audioService.playVoice(voiceClip, () => {
-        console.log('[AnalysisLoadingScreen] Intro voice finished');
-      }, STATIC_VOICE_PLAYBACK_RATE);
-    }
+    console.log(`[AnalysisLoadingScreen] Playing intro voice: ${voiceClip}`);
+    audioService.playVoice(voiceClip, () => {
+      console.log('[AnalysisLoadingScreen] Intro voice finished');
+    }, STATIC_VOICE_PLAYBACK_RATE);
 
     // Cleanup: stop voice on unmount
     return () => {
