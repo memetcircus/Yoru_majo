@@ -55,15 +55,35 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
       setResponseText(response.response_text);
       setAllowRetry(response.allow_retry);
       
-      // Handle inappropriate queries with scream SFX
+      // Handle inappropriate queries with scream SFX ONLY (NO TTS)
       if (response.classification === 'inappropriate_query') {
-        // Play scream SFX, hide witch, then speak
-        await playScreamAndSpeak(response.response_text);
+        // Play scream SFX and hide witch (NO TTS)
+        await playScreamOnly();
         
         // No retry: Wait 3s, show return button
         setTimeout(() => setShowReturnButton(true), 3000);
       }
-      // Speak response (except harmful and inappropriate - handled above)
+      // Handle irrelevant statements
+      else if (response.classification === 'irrelevant_statement') {
+        if (response.allow_retry) {
+          // First irrelevant: NO TTS, NO dimming, just show retry hint
+          setIsLoading(false);
+          setQuestion(''); // Clear textbox for retry
+          setAttemptNumber(2);
+        } else {
+          // Second irrelevant: NO TTS, show angry red text
+          setIsLoading(false);
+          
+          // Fade out witch
+          setWitchFadingOut(true);
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          setHideWitch(true);
+          
+          // Show return button after 3s
+          setTimeout(() => setShowReturnButton(true), 3000);
+        }
+      }
+      // Speak response (except harmful, inappropriate, and irrelevant - handled above)
       else if (response.classification !== 'harmful_query') {
         // Speak and wait for completion
         await speakResponse(response.response_text);
@@ -72,9 +92,6 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
         if (response.classification === 'relevant') {
           // Relevant: Wait 3s, show return button
           setTimeout(() => setShowReturnButton(true), 3000);
-        } else if (response.allow_retry) {
-          // Retry allowed: Reset for second attempt
-          setAttemptNumber(2);
         } else {
           // No retry: Wait 3s, show return button
           setTimeout(() => setShowReturnButton(true), 3000);
@@ -89,6 +106,37 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
       console.error('[FinalOmenScreen] Error:', error);
       setResponseText('The mirror remains silent. An error occurred.');
       setShowReturnButton(true);
+      setIsLoading(false);
+    }
+  };
+
+  const playScreamOnly = async () => {
+    try {
+      // Play random scream SFX
+      const screamFiles = [
+        '/assets/audio/sfx/sfx_witch_scream.mp3',
+        '/assets/audio/sfx/sfx_witch_scream_01.mp3'
+      ];
+      const randomScream = screamFiles[Math.floor(Math.random() * screamFiles.length)];
+      
+      const screamAudio = new Audio(randomScream);
+      screamAudio.volume = 0.8;
+      
+      // Start fade-out IMMEDIATELY when scream starts
+      setWitchFadingOut(true);
+      screamAudio.play();
+      
+      // Wait for scream to finish
+      await new Promise<void>((resolve) => {
+        screamAudio.onended = () => {
+          setHideWitch(true); // Fully hide witch after fade-out completes
+          setIsLoading(false); // Stop loading
+          resolve();
+        };
+      });
+      
+    } catch (error) {
+      console.error('[FinalOmenScreen] Scream error:', error);
       setIsLoading(false);
     }
   };
@@ -216,9 +264,12 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
     }
   };
 
+  // Dim background when response text is shown on mirror
+  const shouldDimBackground = responseText && !isLoading && !isSpeaking && !allowRetry && hideWitch;
+
   return (
     <div className="final-omen-screen">
-      <div className={`final-omen-screen__background ${responseText && !isLoading && !isSpeaking ? 'final-omen-screen__background--dimmed' : ''}`} />
+      <div className={`final-omen-screen__background ${shouldDimBackground ? 'final-omen-screen__background--dimmed' : ''}`} />
       
 
       

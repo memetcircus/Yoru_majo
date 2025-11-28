@@ -143,24 +143,35 @@ def get_inappropriate_rejection(client: genai.Client) -> str:
         client: Gemini AI client
         
     Returns:
-        Witch's refusal message
+        Witch's refusal message (short, harsh, angry)
     """
     rejection_prompt = (
-        "You are Yoru Majo, the Night Witch who speaks through a haunted mirror. "
-        "A user has just asked a query that is profane, hateful, harassing, or violent. "
-        "Your response must be a **short (1-2 sentences), firm, and scary** refusal. "
-        "You are stern, cold, and absolute. The ritual rejects such words. "
-        "Do NOT invite the user to 'ask again' or 'rephrase'. The topic is forbidden. "
-        "Simply state that the mirror will not carry such words."
+        "You are Yoru Majo, the Night Witch. A user just said something profane, hateful, or violent to you. "
+        "You are FURIOUS. Respond with a SHORT (5-10 words MAX), HARSH, ANGRY rejection. "
+        "Be rude, cold, and intimidating. Use dark imagery (mirror, glass, shadows, rot, filth). "
+        "NO politeness. NO explanations. Just pure anger and rejection. "
+        "Examples: 'The glass rejects your filth.' / 'Your rot poisons the mirror.' / 'Silence. Leave.'"
     )
     
     try:
         response = client.models.generate_content(
             model='gemini-2.0-flash-exp',
-            contents=rejection_prompt
+            contents=rejection_prompt,
+            config={
+                'temperature': 1.3,  # High variation for different responses
+                'max_output_tokens': 30  # Force short responses
+            }
         )
         return response.text.strip()
     except Exception as e:
         print(f"[OmenClassifier] Inappropriate rejection error: {e}")
-        # Fallback static message
-        return "The mirror recoils. Those words have no place in this ritual. I will not carry them for you."
+        # Fallback static messages
+        import random
+        fallbacks = [
+            "The glass rejects your filth.",
+            "Your rot poisons the mirror.",
+            "Silence. Leave.",
+            "The mirror cracks at such words.",
+            "Your vile tongue ends this."
+        ]
+        return random.choice(fallbacks)
