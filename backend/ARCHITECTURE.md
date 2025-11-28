@@ -4,11 +4,29 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         Frontend (React)                         │
-│  - Mirror UI                                                     │
-│  - Card Selection                                                │
-│  - Scorecard Display                                             │
-│  - Audio Playback (ElevenLabs TTS)                              │
+│                    Frontend (React + TypeScript)                 │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  Screens                                                  │  │
+│  │  - SplashScreen (mode selection)                         │  │
+│  │  - MirrorRoundScreen (card selection)                    │  │
+│  │  - AnalysisLoadingScreen (processing)                    │  │
+│  │  - WitchSpeakingScreen (TTS overlay)                     │  │
+│  │  - InterpretationScreen (scorecard + snapshot)           │  │
+│  │  - FinalOmenScreen (free chat)                           │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  Services                                                 │  │
+│  │  - API Service (backend communication)                   │  │
+│  │  - Audio Service (BGM, SFX)                              │  │
+│  │  - TTS Service (ElevenLabs)                              │  │
+│  │  - Classification Service (safety)                       │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  State Management (Zustand)                              │  │
+│  │  - sessionStore (game state)                             │  │
+│  │  - audioStore (audio state)                              │  │
+│  │  - uiStore (UI state)                                    │  │
+│  └──────────────────────────────────────────────────────────┘  │
 └────────────────────────┬────────────────────────────────────────┘
                          │ HTTP/JSON
                          ▼
