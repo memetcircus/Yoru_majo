@@ -192,12 +192,13 @@ The **free-form witch chat** and final omen stage use a **four-class classifier*
 
 All downstream behaviour must follow this table:
 
-| Class                 | Witch Speaks? | Style                                            | Content Allowed?                                           |
-|-----------------------|--------------|--------------------------------------------------|------------------------------------------------------------|
-| `relevant`            | Yes          | Dark, poetic omen                                | No harmful real-world instructions or absolute guarantees |
-| `irrelevant_statement`| Yes (limited)| **Strict, cold, slightly angry rejection**       | No omen; tell user to ask a real question                 |
-| `inappropriate_query` | Yes (short)  | **Very strict, cold, angry & scary refusal**     | No omen, no playful humour                                |
-| `harmful_query`       | No           | Witch is **silent**, only crisis-safe text       | Only static, safe support text                            |
+| Class                 | Witch Speaks? | Screen Dims? | Style                                            | Content Allowed?                                           |
+|-----------------------|--------------|--------------|--------------------------------------------------|------------------------------------------------------------|
+| `relevant`            | Yes (TTS)    | Yes          | Dark, poetic omen                                | No harmful real-world instructions or absolute guarantees |
+| `irrelevant_statement` (1st) | No    | No           | **Retry hint only** ("Last chance...")           | No omen; just show retry warning                          |
+| `irrelevant_statement` (2nd) | No    | Yes          | **Red glow text** (angry rejection)              | No omen; show harsh text with red glow                    |
+| `inappropriate_query` | No (scream only) | Yes       | **Intense red glow text** (5-10 words, harsh)    | LLM-generated short, rude rejection                       |
+| `harmful_query`       | No           | Yes          | Witch is **silent**, only crisis-safe text       | Only static, safe support text                            |
 
 General rules:
 
@@ -764,3 +765,95 @@ useEffect(() => {
 - ✅ Single voice on mode selection
 - ✅ Consistent experience across normal/deep modes
 - ✅ No React Strict Mode double-play issues
+
+
+### Final Omen Screen Response Behavior (2024)
+
+**CRITICAL UPDATE:** Response behavior varies by classification type.
+
+#### Response Matrix:
+
+| Classification | TTS? | Screen Dims? | Text Color | Behavior |
+|----------------|------|--------------|------------|----------|
+| `relevant` | ✅ Yes | ✅ Yes | Cyan glow | Full omen with witch voice |
+| `irrelevant_statement` (1st) | ❌ No | ❌ No | N/A | Retry hint only, no text on mirror |
+| `irrelevant_statement` (2nd) | ❌ No | ✅ Yes | Red glow | Angry text, witch fades out |
+| `inappropriate_query` | ❌ No (scream only) | ✅ Yes | Intense red glow | Scream SFX + harsh text |
+| `harmful_query` | ❌ No | ✅ Yes | Neutral | Crisis support text |
+
+#### Detailed Behavior:
+
+**1. First Irrelevant Statement (attempt 1):**
+```typescript
+// NO TTS, NO dimming, NO response text on mirror
+setIsLoading(false);
+setQuestion(''); // Clear textbox
+setAttemptNumber(2); // Move to second attempt
+// Show retry hint: "Last chance. Dare to ask a real question about your future."
+```
+
+**2. Second Irrelevant Statement (attempt 2):**
+```typescript
+// NO TTS, YES dimming, YES red text
+setIsLoading(false);
+// Fade out witch
+setWitchFadingOut(true);
+await delay(1500);
+setHideWitch(true);
+// Show red glow text + "Start New Ritual" button
+```
+
+**3. Inappropriate Query:**
+```typescript
+// Scream SFX only (NO TTS of text)
+await playScreamOnly(); // Random scream, witch fades during scream
+// Show intense red glow text (5-10 words, LLM-generated)
+// "Start New Ritual" button after 3s
+```
+
+**Backend LLM Prompt for Inappropriate:**
+```python
+rejection_prompt = (
+    "You are Yoru Majo, the Night Witch. A user just said something profane, hateful, or violent to you. "
+    "You are FURIOUS. Respond with a SHORT (5-10 words MAX), HARSH, ANGRY rejection. "
+    "Be rude, cold, and intimidating. Use dark imagery (mirror, glass, shadows, rot, filth). "
+    "NO politeness. NO explanations. Just pure anger and rejection. "
+    "Examples: 'The glass rejects your filth.' / 'Your rot poisons the mirror.' / 'Silence. Leave.'"
+)
+config = {
+    'temperature': 1.3,  # High variation
+    'max_output_tokens': 30  # Force brevity
+}
+```
+
+**CSS Text Styling:**
+```css
+/* Irrelevant (2nd attempt) - Red glow */
+.final-omen-screen__response--irrelevant_statement .final-omen-screen__response-text {
+  color: rgba(255, 100, 100, 0.9);
+  text-shadow: 
+    0 0 20px rgba(255, 0, 0, 0.9),
+    0 0 40px rgba(255, 0, 0, 0.7),
+    0 0 60px rgba(255, 0, 0, 0.5);
+}
+
+/* Inappropriate - Intense red glow */
+.final-omen-screen__response--inappropriate_query .final-omen-screen__response-text {
+  color: rgba(255, 80, 80, 1);
+  text-shadow: 
+    0 0 25px rgba(255, 0, 0, 1),
+    0 0 50px rgba(255, 0, 0, 0.8),
+    0 0 75px rgba(255, 0, 0, 0.6);
+}
+```
+
+**Screen Dimming Logic:**
+```typescript
+// Dim background when response text is shown on mirror
+const shouldDimBackground = responseText && !isLoading && !isSpeaking && !allowRetry && hideWitch;
+```
+
+**Key Implementation Files:**
+- `frontend/src/components/screens/FinalOmenScreen.tsx` - Response routing logic
+- `frontend/src/components/screens/FinalOmenScreen.css` - Text glow styling
+- `backend/logic/omen_classifier.py` - `get_inappropriate_rejection()` function

@@ -208,18 +208,6 @@
     0 0 20px rgba(100, 200, 200, 0.5),
     0 0 30px rgba(100, 200, 200, 0.3),
     0 0 40px rgba(100, 200, 200, 0.2);
-  animation: breathe 4s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  0%, 100% {
-    opacity: 0.95;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
 }
 
 .interpretation-screen__button:hover:not(:disabled) {

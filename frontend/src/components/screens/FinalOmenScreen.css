@@ -91,7 +91,8 @@
   
   animation: 
     witchFadeIn 1.5s ease-out forwards,
-    witchBreathing 4s ease-in-out 1.5s infinite;
+    witchBreathing 4s ease-in-out 1.5s infinite,
+    witchHeadTilt 7s ease-in-out 2s infinite;
 }
 
 @keyframes witchFadeIn {
@@ -123,15 +124,43 @@
     transform: translate(
       calc(-50% + var(--jitter-x)),
       calc(-50% + var(--jitter-y))
-    ) scale(1);
+    ) scale(1) rotate(0deg);
     filter: blur(0.3px);
   }
   50% {
     transform: translate(
       calc(-50% + var(--jitter-x)),
       calc(-50% + var(--jitter-y))
-    ) scale(1.01);
+    ) scale(1.01) rotate(0deg);
     filter: blur(0px);
+  }
+}
+
+/* Head tilt animation - very subtle head movement */
+@keyframes witchHeadTilt {
+  0%, 100% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) rotate(0deg);
+  }
+  25% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) rotate(-0.3deg);
+  }
+  50% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) rotate(0.4deg);
+  }
+  75% {
+    transform: translate(
+      calc(-50% + var(--jitter-x)),
+      calc(-50% + var(--jitter-y))
+    ) rotate(-0.2deg);
   }
 }
 
