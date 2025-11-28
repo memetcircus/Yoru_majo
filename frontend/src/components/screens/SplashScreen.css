@@ -17,29 +17,20 @@
   overflow: hidden;
 }
 
-/* Background image with subtle zoom animation */
-.splash-screen::before {
-  content: '';
+/* Video background */
+.splash-screen__video {
   position: absolute;
-  top: -5%;
-  left: -5%;
-  width: 110%;
-  height: 110%;
-  background-image: url('/assets/img/bg_splash_screen.png');
-  background-size: cover;
-  background-position: center;
-  opacity: 1;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
   z-index: 0;
-  animation: subtleZoom 20s ease-in-out infinite;
-}
-
-@keyframes subtleZoom {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+  object-fit: cover;
+  opacity: 1;
+  filter: blur(3px);
 }
 
 /* Dark overlay for better text readability */
@@ -97,16 +88,22 @@
 .title-subtitle {
   font-size: 1.5rem;
   font-weight: 300;
-  color: #a0a0a0;
+  color: #d0d0d0;
   letter-spacing: 0.3em;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 20px rgba(255, 255, 255, 0.3);
 }
 
 .splash-tagline {
   font-size: 1rem;
-  color: #808080;
+  color: #c0c0c0;
   margin: 0 0 3rem 0;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 15px rgba(255, 255, 255, 0.2);
 }
 
 /* Mode selection */
@@ -226,12 +223,15 @@
 /* Warning text */
 .splash-warning {
   font-size: 0.95rem;
-  color: #909090;
+  color: #b0b0b0;
   line-height: 1.7;
   font-style: normal;
   font-weight: 400;
   margin: 0;
   letter-spacing: 0.03em;
+  text-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(0, 0, 0, 0.7);
 }
 
 /* Responsive design */

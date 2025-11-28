@@ -125,8 +125,31 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
     }
   };
 
+  // Ref for video element to control playback
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  // Slow down video playback for smoother loop
+  React.useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.75; // 75% speed for smoother effect
+      videoRef.current.volume = 0; // Ensure no sound
+    }
+  }, []);
+
   return (
     <div className="splash-screen">
+      {/* Video background */}
+      <video
+        ref={videoRef}
+        className="splash-screen__video"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source src="/assets/video/bg_splash_video.mp4" type="video/mp4" />
+      </video>
+      
       <div className="splash-content">
         {/* Title */}
         <h1 className="splash-title">

@@ -79,6 +79,9 @@
   --jitter-y: 0px;
   --jitter-opacity: 0.7;
   
+  /* Set rotation origin to elbow position (left-top, where arm bends) */
+  transform-origin: 15% 25%;
+  
   /* Apply jitter transform */
   transform: translate(
     calc(-50% + var(--jitter-x)),
@@ -86,11 +89,12 @@
   );
 }
 
-/* Witch fades in AFTER background unblurs, then breathes */
+/* Witch fades in AFTER background unblurs, then breathes + hand movement */
 .witch-speaking-screen--visible .witch-speaking-screen__silhouette {
   animation: 
     witchFadeIn 0.6s ease-out 1.5s forwards,
-    witchBreathing 3.5s ease-in-out 2.1s infinite;
+    witchBreathing 2.5s ease-in-out 2.1s infinite,
+    witchHandMovement 10s ease-in-out 2.5s infinite;
 }
 
 /* Fade-in animation for witch silhouette (delayed after background) */
@@ -104,21 +108,63 @@
   }
 }
 
-/* Breathing animation - subtle scale + opacity pulse */
+/* Breathing animation - visible scale pulse (chest rising/falling) */
 @keyframes witchBreathing {
   0%, 100% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) scale(1);
+    transform: translate(-50%, -50%) 
+      translate(var(--jitter-x), var(--jitter-y))
+      scale(1) rotate(0deg);
     filter: blur(0.3px);
   }
   50% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) scale(1.01);
+    transform: translate(-50%, -50%)
+      translate(var(--jitter-x), var(--jitter-y))
+      scale(1.05) rotate(0deg);
     filter: blur(0px);
+  }
+}
+
+/* Hand movement animation - organic, irregular hand sway (non-repetitive) */
+@keyframes witchHandMovement {
+  0% {
+    transform: translate(-50%, -50%)
+      translate(var(--jitter-x), var(--jitter-y))
+      rotate(0deg);
+  }
+  12% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) - 0.8px), var(--jitter-y))
+      rotate(-0.12deg);
+  }
+  28% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) + 1.2px), var(--jitter-y))
+      rotate(0.18deg);
+  }
+  43% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) - 0.5px), var(--jitter-y))
+      rotate(-0.08deg);
+  }
+  59% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) + 0.9px), var(--jitter-y))
+      rotate(0.14deg);
+  }
+  74% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) - 1.1px), var(--jitter-y))
+      rotate(-0.16deg);
+  }
+  88% {
+    transform: translate(-50%, -50%)
+      translate(calc(var(--jitter-x) + 0.6px), var(--jitter-y))
+      rotate(0.1deg);
+  }
+  100% {
+    transform: translate(-50%, -50%)
+      translate(var(--jitter-x), var(--jitter-y))
+      rotate(0deg);
   }
 }
 
