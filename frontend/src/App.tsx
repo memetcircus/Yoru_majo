@@ -9,6 +9,7 @@ import { apiService } from './services/api.service';
 import { audioService } from './services/audio.service';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoadingIndicator } from './components/LoadingIndicator';
+import { PreloadScreen } from './components/screens/PreloadScreen';
 import { VoiceIndicator } from './components/VoiceIndicator';
 import { ErrorDisplay } from './components/ErrorDisplay';
 import { analyticsService } from './services/analytics.service';
@@ -334,26 +335,16 @@ const App: React.FC = () => {
   };
 
   /**
-   * Render loading indicator during initialization
-   * Requirement 11.3: Show loading progress
+   * Render preload screen during initialization
+   * Requirement 11.3: Show loading progress with atmospheric UI
    */
   if (isInitializing) {
-    const progressPercent = loadingProgress.total > 0 
-      ? Math.round((loadingProgress.loaded / loadingProgress.total) * 100)
-      : 0;
-    
-    const message = loadingProgress.message || 'Initializing ritual...';
-    const progressText = loadingProgress.total > 0 
-      ? ` (${loadingProgress.loaded}/${loadingProgress.total})`
-      : '';
-
     return (
-      <div className="app">
-        <LoadingIndicator 
-          message={`${message}${progressText}`}
-          progress={progressPercent}
-        />
-      </div>
+      <PreloadScreen 
+        loaded={loadingProgress.loaded}
+        total={loadingProgress.total}
+        message={loadingProgress.message}
+      />
     );
   }
 

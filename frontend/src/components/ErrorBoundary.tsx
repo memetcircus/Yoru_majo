@@ -63,9 +63,23 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       console.error('Failed to clear storage:', e);
     }
     
+    // Clear service worker cache if available
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        registrations.forEach((registration) => registration.unregister());
+      });
+    }
+    
+    // Clear all caches
+    if ('caches' in window) {
+      caches.keys().then((names) => {
+        names.forEach((name) => caches.delete(name));
+      });
+    }
+    
     // Force hard reload with cache bypass
-    // This ensures a completely fresh start
-    window.location.href = window.location.origin + '?t=' + Date.now();
+    // Use location.replace to avoid adding to history
+    window.location.replace(window.location.origin + '/?nocache=' + Date.now());
   };
 
   render(): ReactNode {
