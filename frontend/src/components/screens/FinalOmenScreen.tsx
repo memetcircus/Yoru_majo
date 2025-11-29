@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { apiService } from '../../services/api.service';
 import { ttsService } from '../../services/tts.service';
 import { useAudioJitter } from '../../hooks/useAudioJitter';
-import { BreathingFog } from '../BreathingFog';
 import './FinalOmenScreen.css';
 
 export interface FinalOmenScreenProps {
@@ -138,68 +137,6 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
     } catch (error) {
       console.error('[FinalOmenScreen] Scream error:', error);
       setIsLoading(false);
-    }
-  };
-
-  const playScreamAndSpeak = async (text: string) => {
-    try {
-      // Step 1: Synthesize TTS while playing scream
-      const ttsPromise = ttsService.synthesize(text, {
-        speedMultiplier: 1.0,
-      });
-      
-      // Step 2: Play random scream SFX
-      const screamFiles = [
-        '/assets/audio/sfx/sfx_witch_scream.mp3',
-        '/assets/audio/sfx/sfx_witch_scream_01.mp3'
-      ];
-      const randomScream = screamFiles[Math.floor(Math.random() * screamFiles.length)];
-      
-      const screamAudio = new Audio(randomScream);
-      screamAudio.volume = 0.8;
-      
-      // Start fade-out IMMEDIATELY when scream starts
-      setWitchFadingOut(true);
-      screamAudio.play();
-      
-      // Wait for scream to finish
-      await new Promise<void>((resolve) => {
-        screamAudio.onended = () => {
-          setHideWitch(true); // Fully hide witch after fade-out completes
-          resolve();
-        };
-      });
-      
-      // Step 3: Wait for TTS to be ready
-      const result = await ttsPromise;
-      
-      // Step 4: Play TTS (witch is hidden)
-      const ctx = new AudioContext();
-      const source = ctx.createBufferSource();
-      source.buffer = result.audioBuffer;
-      source.connect(ctx.destination);
-      
-      setAudioContext(ctx);
-      setAudioSource(source);
-      setIsSpeaking(true);
-      
-      setIsLoading(false);
-      source.start(0);
-      
-      // Wait for TTS to finish
-      await new Promise<void>((resolve) => {
-        source.onended = () => {
-          setIsSpeaking(false);
-          setAudioSource(null);
-          setAudioContext(null);
-          resolve();
-        };
-      });
-      
-    } catch (error) {
-      console.error('[FinalOmenScreen] Scream/TTS error:', error);
-      setIsLoading(false);
-      setIsSpeaking(false);
     }
   };
 

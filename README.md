@@ -340,6 +340,6 @@ For questions or issues:
 
 **Live Demo**: [yoru-majo.web.app](https://yoru-majo.web.app)
 
-**Built with Kiro for Kiroween 2024** 🎃
+**Built with Kiro for Kiroween 2025** 🎃
 
 See `DEVPOST.md` for detailed development journey and Kiro feature usage.

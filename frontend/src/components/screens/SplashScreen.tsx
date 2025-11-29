@@ -7,7 +7,7 @@
  * Requirements: 1.1, 1.2, 1.3, 1.4, 1.5
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { apiService } from '../../services/api.service';
 import { audioService } from '../../services/audio.service';
 import { useSessionStore } from '../../stores/sessionStore';
@@ -28,37 +28,6 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onModeSelect }) => {
   const setError = useUiStore((state) => state.setError);
   const setLoading = useUiStore((state) => state.setLoading);
   const setBgmPlaying = useAudioStore((state) => state.setBgmPlaying);
-
-  /**
-   * Play entrance audio on first user interaction (button click)
-   * Requirements: 1.5
-   */
-  const playEntranceAudio = async () => {
-    try {
-      // Initialize audio if not already done
-      if (!audioService.isInitialized()) {
-        await audioService.initialize();
-      }
-
-      // Play BGM from menu pool
-      // Using the main loop BGM for splash screen
-      audioService.playBgm('bg/bg_music_yoromajo_main_loop.mp3', true);
-      setBgmPlaying(true, 'bg_music_yoromajo_main_loop');
-
-      // Play random entrance voice clip
-      // Entrance clips are numbered 01-06
-      const entranceClipNumber = Math.floor(Math.random() * 6) + 1;
-      const entranceClipId = `0${entranceClipNumber}`.slice(-2);
-      const entranceClipPath = `voice/normal/ym_entrance_${entranceClipId}.mp3`;
-      
-      audioService.playVoice(entranceClipPath);
-
-      console.log('[SplashScreen] Entrance audio started');
-    } catch (error) {
-      console.error('[SplashScreen] Failed to play entrance audio:', error);
-      // Don't block UI if audio fails
-    }
-  };
 
   /**
    * Handle mode selection

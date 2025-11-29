@@ -27,6 +27,7 @@ export interface CardSelection {
 export interface RoundData {
   roundIndex: number;
   deckId: string; // A, B, C, D, E, or F
+  cardIds: string[]; // Card IDs for this round
   fearSelections: string[];
   closerSelections: string[];
   phase: RoundPhase;
@@ -67,7 +68,7 @@ export interface AnalysisResult {
   shadow_title: string;
   persona_snapshot_title: string;
   persona_snapshot_text: string;
-  witch_voice_summary: string;
+  witch_voice_summary?: string; // Optional: shortened version for TTS
   reading_paragraphs: string[];
   ritual_hint: string;
   personality_digest: string;

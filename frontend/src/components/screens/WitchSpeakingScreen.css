@@ -59,15 +59,15 @@
   }
 }
 
-/* Witch silhouette - much larger, with audio-synced jitter (TV static effect) */
+/* Witch silhouette - with audio-synced jitter (TV static effect) */
 .witch-speaking-screen__silhouette {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 130%; 
-  max-width: 1300px;
-  height: 130%;
-  max-height: 1400px;
+  width: 100%; 
+  max-width: 1200px;
+  height: 100%;
+  max-height: 1200px;
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

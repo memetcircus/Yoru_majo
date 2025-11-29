@@ -127,6 +127,7 @@ export const Card: React.FC<CardProps> = ({
           alt={`Card ${cardId}`}
           className="card__image"
           draggable={false}
+          loading="eager"
         />
         
         {/* Flash effect overlay for selection - use frozen phase */}

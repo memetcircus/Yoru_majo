@@ -55,6 +55,7 @@ export interface GetSessionResponse {
   rounds: Array<{
     roundIndex: number;
     deckId: string;
+    cardIds: string[];
     fearSelections: string[];
     closerSelections: string[];
     phase: RoundPhase;

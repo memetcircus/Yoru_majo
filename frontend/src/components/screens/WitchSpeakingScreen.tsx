@@ -63,6 +63,8 @@ export const WitchSpeakingScreen: React.FC<WitchSpeakingScreenProps> = ({
       
       return () => clearTimeout(timer);
     }
+    // No cleanup needed for isSpeaking=true case
+    return undefined;
   }, [isSpeaking, onAnimationComplete]);
 
   // Apply jitter values to silhouette via CSS variables

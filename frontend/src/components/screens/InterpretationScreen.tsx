@@ -101,6 +101,8 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
       }, 150); // 150ms delay for smooth transition
       return () => clearTimeout(timer);
     }
+    // No cleanup needed when still playing
+    return undefined;
   }, [isPlayingIntro, isPlayingSnapshot]);
 
   // Extract data from analysis result

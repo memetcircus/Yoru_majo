@@ -44,7 +44,7 @@ export const useAudioJitter = ({
 
   const analyserRef = useRef<AnalyserNode | null>(null);
   const animationFrameRef = useRef<number | null>(null);
-  const dataArrayRef = useRef<Uint8Array | null>(null);
+  const dataArrayRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
 
   useEffect(() => {
     if (!isActive || !audioSource || !audioContext) {
@@ -64,7 +64,7 @@ export const useAudioJitter = ({
 
       // Create data array for frequency data
       const bufferLength = analyser.frequencyBinCount;
-      const dataArray = new Uint8Array(bufferLength);
+      const dataArray = new Uint8Array(new ArrayBuffer(bufferLength));
 
       analyserRef.current = analyser;
       dataArrayRef.current = dataArray;
@@ -78,10 +78,13 @@ export const useAudioJitter = ({
         }
 
         // Get frequency data
-        analyserRef.current.getByteFrequencyData(dataArrayRef.current);
+        if (dataArrayRef.current) {
+          // @ts-ignore - TypeScript strict mode issue with Uint8Array buffer type
+          analyserRef.current.getByteFrequencyData(dataArrayRef.current);
+        }
 
         // Calculate average amplitude (0-255)
-        const average = dataArrayRef.current.reduce((sum, value) => sum + value, 0) / dataArrayRef.current.length;
+        const average = Array.from(dataArrayRef.current).reduce((sum, value) => sum + value, 0) / dataArrayRef.current.length;
 
         // Normalize to 0-1
         const normalizedAmplitude = average / 255;

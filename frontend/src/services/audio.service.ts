@@ -219,10 +219,11 @@ class AudioService {
     ];
 
     const randomIndex = Math.floor(Math.random() * bgmTracks.length);
-    this.selectedBgmTrack = bgmTracks[randomIndex];
+    const selectedTrack = bgmTracks[randomIndex]!; // Non-null assertion - array always has elements
+    this.selectedBgmTrack = selectedTrack;
     
-    console.log(`[AudioService] Selected BGM for session: ${this.selectedBgmTrack}`);
-    return this.selectedBgmTrack;
+    console.log(`[AudioService] Selected BGM for session: ${selectedTrack}`);
+    return selectedTrack;
   }
 
   /**
@@ -657,7 +658,6 @@ class AudioService {
       const sound = this.getOrCreateSound(this.whisperChannel, whisperId, {
         loop: false,
         volume: this.whisperVolume,
-        format: ['mp3'],
         onend: () => {
           this.whisperChannel.currentSound = null;
         },

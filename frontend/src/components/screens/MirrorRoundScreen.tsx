@@ -6,7 +6,6 @@ import { useSessionStore } from '../../stores/sessionStore';
 import { useUiStore } from '../../stores/uiStore';
 import { apiService } from '../../services/api.service';
 import { audioService } from '../../services/audio.service';
-import type { RoundPhase } from '../../types/session.types';
 import type { VoiceCategory } from '../../types/audio.types';
 import './MirrorRoundScreen.css';
 
@@ -162,21 +161,6 @@ export const MirrorRoundScreen: React.FC<MirrorRoundScreenProps> = ({
     if (!mode) return;
 
     const voiceCategory: VoiceCategory = 'round';
-    const clipPath = getRandomVoiceClip(voiceCategory, mode);
-    
-    if (clipPath) {
-      audioService.playVoice(clipPath);
-    }
-  };
-
-  /**
-   * Play phase-specific voice prompt
-   * Requirements: 2.7, 3.4
-   */
-  const playPhaseVoice = (phase: 'fear' | 'closer') => {
-    if (!mode) return;
-
-    const voiceCategory: VoiceCategory = phase === 'fear' ? 'fear' : 'closer';
     const clipPath = getRandomVoiceClip(voiceCategory, mode);
     
     if (clipPath) {

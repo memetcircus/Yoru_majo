@@ -27,7 +27,6 @@ export const BreathingFog: React.FC<BreathingFogProps> = ({
     const totalFrames = cycleDuration / frameDuration;
 
     let frame = 0;
-    let direction = 1; // 1 for increasing, -1 for decreasing
 
     const animate = () => {
       // Calculate progress through the cycle (0 to 1)

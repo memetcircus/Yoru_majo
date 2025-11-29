@@ -99,22 +99,6 @@ export const Scorecard: React.FC<ScorecardProps> = ({
     },
   };
 
-  const getScoreInterpretation = (score: number, factor: string): string => {
-    const spectrum = factorInfo[factor].spectrum.split(' ↔ ');
-    const leftTrait = spectrum[0].trim();
-    const rightTrait = spectrum[1].trim();
-    
-    if (score > 0.3) {
-      // Positive score = rejected these faces = lean toward opposite (right trait)
-      return `You avoid ${leftTrait.toLowerCase()} — lean toward ${rightTrait.toLowerCase()}`;
-    }
-    if (score < -0.3) {
-      // Negative score = chose these faces = lean toward this trait (left trait)
-      return `You embrace ${leftTrait.toLowerCase()} — avoid ${rightTrait.toLowerCase()}`;
-    }
-    return 'Balanced between both traits';
-  };
-
   // Get intensity modifier based on score magnitude
   const getIntensity = (score: number): string => {
     const abs = Math.abs(score);
@@ -126,9 +110,11 @@ export const Scorecard: React.FC<ScorecardProps> = ({
 
   // Get interpretation with intensity
   const getInterpretationWithIntensity = (score: number, factor: string): string => {
-    const spectrum = factorInfo[factor].spectrum.split(' ↔ ');
-    const leftTrait = spectrum[0].trim();
-    const rightTrait = spectrum[1].trim();
+    const info = factorInfo[factor];
+    if (!info) return 'Unknown factor';
+    const spectrum = info.spectrum.split(' ↔ ');
+    const leftTrait = spectrum[0]?.trim() || '';
+    const rightTrait = spectrum[1]?.trim() || '';
     const intensity = getIntensity(score);
     const intensityPrefix = intensity ? `${intensity} ` : '';
     
@@ -149,9 +135,11 @@ export const Scorecard: React.FC<ScorecardProps> = ({
     const darkScore = darkScores[factor] || 0;
     const overallScore = vectorScores[factor] || 0;
     
-    const spectrum = factorInfo[factor].spectrum.split(' ↔ ');
-    const leftTrait = spectrum[0].trim();
-    const rightTrait = spectrum[1].trim();
+    const info = factorInfo[factor];
+    if (!info) return 'Unknown factor';
+    const spectrum = info.spectrum.split(' ↔ ');
+    const leftTrait = spectrum[0]?.trim() || '';
+    const rightTrait = spectrum[1]?.trim() || '';
     
     const lightAbs = Math.abs(lightScore);
     const darkAbs = Math.abs(darkScore);
@@ -281,13 +269,13 @@ export const Scorecard: React.FC<ScorecardProps> = ({
               <div className="scorecard__label-container">
                 <div className="scorecard__label">
                   <div className="scorecard__label-main">
-                    {factorInfo[factor].name}
+                    {factorInfo[factor]?.name || factor}
                     {isDominant && <span className="scorecard__badge scorecard__badge--dominant">Dominant</span>}
                     {isRejected && <span className="scorecard__badge scorecard__badge--rejected">Rejected</span>}
                   </div>
-                  <div className="scorecard__label-spectrum">{factorInfo[factor].spectrum}</div>
+                  <div className="scorecard__label-spectrum">{factorInfo[factor]?.spectrum || ''}</div>
                 </div>
-                {hoveredFactor === factor && hoveredRegion && (
+                {hoveredFactor === factor && hoveredRegion && factorInfo[factor] && (
                   <div className="scorecard__tooltip">
                     <div className="scorecard__tooltip-description">{factorInfo[factor].description}</div>
                     <div className="scorecard__tooltip-score">

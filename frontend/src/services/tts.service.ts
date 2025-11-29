@@ -160,9 +160,10 @@ export class TtsService {
    * @param rate - Speed multiplier (e.g., 1.35 for 35% faster)
    * @returns Promise resolving to speed-adjusted audio buffer
    */
-  private async adjustSpeed(buffer: AudioBuffer, rate: number): Promise<AudioBuffer> {
-    // Calculate new duration and sample count
-    const newDuration = buffer.duration / rate;
+  // Unused - kept for future use if needed
+  // @ts-ignore - Intentionally unused, kept for future use
+  private async _adjustSpeed(buffer: AudioBuffer, rate: number): Promise<AudioBuffer> {
+    // Calculate new sample count
     const newLength = Math.floor(buffer.length / rate);
 
     // Create offline context for processing

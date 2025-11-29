@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     console.error('ErrorBoundary caught an error:', error, errorInfo);
 
     // Track error in analytics
-    analyticsService.trackError(error, errorInfo.componentStack, {
+    analyticsService.trackError(error, errorInfo.componentStack || undefined, {
       boundary: 'ErrorBoundary',
     });
 

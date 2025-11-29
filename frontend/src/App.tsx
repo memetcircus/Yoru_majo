@@ -46,7 +46,6 @@ const App: React.FC = () => {
   const sessionId = useSessionStore((state) => state.sessionId);
   const mode = useSessionStore((state) => state.mode);
   const currentRoundIndex = useSessionStore((state) => state.currentRoundIndex);
-  const rounds = useSessionStore((state) => state.rounds);
   const vectorScores = useSessionStore((state) => state.vectorScores);
   const analysis = useSessionStore((state) => state.analysis);
   const setSession = useSessionStore((state) => state.setSession);

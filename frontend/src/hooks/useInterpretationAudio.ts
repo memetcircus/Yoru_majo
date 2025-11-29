@@ -14,7 +14,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { audioService } from '../services/audio.service';
 import { ttsService } from '../services/tts.service';
 import { useUiStore } from '../stores/uiStore';
-import { STATIC_VOICE_PLAYBACK_RATE, DYNAMIC_VOICE_PLAYBACK_RATE } from '../types/audio.types';
+import { STATIC_VOICE_PLAYBACK_RATE } from '../types/audio.types';
 import type { GameMode } from '../types/session.types';
 import React from 'react';
 
