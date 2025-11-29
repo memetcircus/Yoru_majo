@@ -151,7 +151,14 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
       const ctx = new AudioContext();
       const source = ctx.createBufferSource();
       source.buffer = result.audioBuffer;
-      source.connect(ctx.destination);
+      
+      // Create gain node for volume control (TTS is too loud at 100%)
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = 0.6; // 60% volume - balanced with BGM
+      
+      // Connect: source -> gain -> destination
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
       
       setAudioContext(ctx);
       setAudioSource(source);

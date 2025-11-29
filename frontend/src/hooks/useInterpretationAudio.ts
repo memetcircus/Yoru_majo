@@ -166,8 +166,13 @@ export const useInterpretationAudio = ({
       // Apply ducking to BGM
       audioService.setVoiceDucking(true);
 
-      // Connect to destination
-      source.connect(ctx.destination);
+      // Create gain node for volume control (TTS is too loud at 100%)
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = 0.6; // 60% volume - balanced with BGM
+
+      // Connect: source -> gain -> destination
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
       
       // Store audio source and context for jitter effect
       setAudioSource(source);

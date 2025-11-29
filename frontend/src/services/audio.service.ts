@@ -59,7 +59,7 @@ class AudioService {
   // Volume settings
   private readonly bgmBaseVolume: number = 0.15; // Much lower - deep background ambience
   private readonly backgroundMusicVolume: number = 0.15; // Lower volume for ambient BG music
-  private readonly voiceVolume: number = 0.9;
+  private readonly voiceVolume: number = 0.5; // Reduced from 0.9 - balanced with BGM
   private readonly sfxVolume: number = 0.7;
   private readonly whisperVolume: number = 0.5;
   private readonly duckingFactor: number = 0.4; // Even more ducking when voice plays
