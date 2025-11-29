@@ -55,19 +55,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   handleReload = (): void => {
-    // Prevent any further React updates
-    this.setState({ hasError: true });
-    
-    // Clear all session data synchronously
+    // Clear all storage first
     try {
-      localStorage.removeItem('yoru_majo_session');
+      localStorage.clear();
       sessionStorage.clear();
     } catch (e) {
       console.error('Failed to clear storage:', e);
     }
     
-    // Force immediate hard reload (bypass cache)
-    window.location.replace(window.location.origin);
+    // Force hard reload with cache bypass
+    // This ensures a completely fresh start
+    window.location.href = window.location.origin + '?t=' + Date.now();
   };
 
   render(): ReactNode {
