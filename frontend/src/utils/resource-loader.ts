@@ -111,12 +111,12 @@ class ResourceLoader {
       name: 'background: mirror closeup',
     });
 
-    // 4. Card images for first round (deck A: A1-A8)
-    const deckACards = this.manifest.resources.cards.ids.filter((id: string) => id.startsWith('A'));
+    // 4. Card images for ALL decks (A-F: all 48 cards for deep mode)
+    const allCards = this.manifest.resources.cards.ids; // Load all cards, not just deck A
     const cardBasePath = this.manifest.resources.cards.basePath;
     const cardPattern = this.manifest.resources.cards.filePattern;
 
-    deckACards.forEach((cardId: string) => {
+    allCards.forEach((cardId: string) => {
       const fileName = cardPattern.replace('{id}', cardId);
       assetsToLoad.push({
         url: `/${cardBasePath}/${fileName}`,
