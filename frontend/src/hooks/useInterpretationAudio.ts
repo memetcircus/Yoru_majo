@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useState, useCallback } from 'react';
+import { Howl } from 'howler';
 import { audioService } from '../services/audio.service';
 import { ttsService } from '../services/tts.service';
 import { useUiStore } from '../stores/uiStore';
@@ -30,8 +31,7 @@ export interface UseInterpretationAudioResult {
   playIntroVoice: () => void;
   playSnapshotVoice: () => Promise<void>;
   stopAllVoice: () => void;
-  audioSource: AudioBufferSourceNode | null;
-  audioContext: AudioContext | null;
+  howlSound: Howl | null;
 }
 
 /**
@@ -53,9 +53,8 @@ export const useInterpretationAudio = ({
   // Use ref to prevent duplicate calls in React Strict Mode
   const isPlayingRef = React.useRef(false);
   
-  // Store audio source and context for jitter effect
-  const [audioSource, setAudioSource] = React.useState<AudioBufferSourceNode | null>(null);
-  const [audioContext, setAudioContext] = React.useState<AudioContext | null>(null);
+  // Store Howler sound instance for jitter effect
+  const [howlSound, setHowlSound] = React.useState<Howl | null>(null);
 
   /**
    * Get random interpret intro voice clip based on mode
@@ -155,45 +154,64 @@ export const useInterpretationAudio = ({
 
       console.log(`[useInterpretationAudio] Synthesis complete, duration: ${audioBuffer.duration.toFixed(2)}s`);
 
-      // Play the synthesized audio using Web Audio API
-      const ctx = ttsService.getAudioContext();
-      const source = ctx.createBufferSource();
-      source.buffer = audioBuffer;
-      
-      // Play at normal speed (1.0) to hear the natural voice quality
-      source.playbackRate.value = 1.0;
+      // Convert AudioBuffer to WAV Blob for Howler.js (Safari compatibility)
+      console.log('[useInterpretationAudio] Converting AudioBuffer to WAV Blob for Howler...');
+      const wavBlob = ttsService.audioBufferToWavBlob(audioBuffer);
+      const audioUrl = URL.createObjectURL(wavBlob);
+      console.log('[useInterpretationAudio] WAV Blob created, size:', wavBlob.size, 'bytes');
 
-      // Apply ducking to BGM
-      audioService.setVoiceDucking(true);
-
-      // Create gain node for volume control (TTS is too loud at 100%)
-      const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.6; // 60% volume - balanced with BGM
-
-      // Connect: source -> gain -> destination
-      source.connect(gainNode);
-      gainNode.connect(ctx.destination);
-      
-      // Store audio source and context for jitter effect
-      setAudioSource(source);
-      setAudioContext(ctx);
-
-      // Set up completion handler
-      source.onended = () => {
-        setIsPlayingSnapshot(false);
-        audioService.setVoiceDucking(false);
-        isPlayingRef.current = false; // Reset ref
-        setAudioSource(null); // Clear audio source
-        
-        // Unlock free chat after snapshot finishes
-        // Requirements: 4.7
-        unlockFreeChat();
-        
-        console.log('[useInterpretationAudio] Persona snapshot voice finished, free chat unlocked');
-      };
+      // Play using Howler.js (much more reliable on Safari)
+      const howl = new Howl({
+        src: [audioUrl],
+        format: ['wav'],
+        volume: 0.6, // 60% volume - balanced with BGM
+        html5: false, // Use Web Audio for better analyzer support
+        onload: () => {
+          console.log('[useInterpretationAudio] Howler audio loaded successfully');
+        },
+        onplay: () => {
+          console.log('[useInterpretationAudio] Howler playback started');
+          // Apply ducking to BGM
+          audioService.setVoiceDucking(true);
+          // Store Howler instance for jitter effect
+          setHowlSound(howl);
+        },
+        onend: () => {
+          console.log('[useInterpretationAudio] Howler playback ended');
+          setIsPlayingSnapshot(false);
+          audioService.setVoiceDucking(false);
+          isPlayingRef.current = false;
+          setHowlSound(null);
+          
+          // Clean up object URL
+          URL.revokeObjectURL(audioUrl);
+          
+          // Unlock free chat after snapshot finishes
+          unlockFreeChat();
+          console.log('[useInterpretationAudio] Persona snapshot voice finished, free chat unlocked');
+        },
+        onloaderror: (_id, error) => {
+          console.error('[useInterpretationAudio] Howler load error:', error);
+          setIsPlayingSnapshot(false);
+          audioService.setVoiceDucking(false);
+          isPlayingRef.current = false;
+          setHowlSound(null);
+          URL.revokeObjectURL(audioUrl);
+          unlockFreeChat();
+        },
+        onplayerror: (_id, error) => {
+          console.error('[useInterpretationAudio] Howler play error:', error);
+          // Try to unlock audio on iOS/Safari
+          howl.once('unlock', () => {
+            console.log('[useInterpretationAudio] Audio unlocked, retrying play...');
+            howl.play();
+          });
+        },
+      });
 
       // Start playback
-      source.start(0);
+      howl.play();
+      console.log('[useInterpretationAudio] Howler play() called');
 
       console.log('[useInterpretationAudio] Playing persona snapshot voice');
     } catch (error) {
@@ -249,7 +267,6 @@ export const useInterpretationAudio = ({
     playIntroVoice,
     playSnapshotVoice,
     stopAllVoice,
-    audioSource,
-    audioContext,
+    howlSound,
   };
 };

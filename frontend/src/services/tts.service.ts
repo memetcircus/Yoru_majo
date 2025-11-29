@@ -201,6 +201,71 @@ export class TtsService {
   getAudioContext(): AudioContext {
     return this.audioContext;
   }
+
+  /**
+   * Convert AudioBuffer to WAV Blob for Howler.js playback
+   * This is needed for Safari compatibility where Web Audio API is unreliable
+   * 
+   * @param buffer - AudioBuffer to convert
+   * @returns Blob containing WAV audio data
+   */
+  audioBufferToWavBlob(buffer: AudioBuffer): Blob {
+    const numberOfChannels = buffer.numberOfChannels;
+    const length = buffer.length * numberOfChannels * 2;
+    const arrayBuffer = new ArrayBuffer(44 + length);
+    const view = new DataView(arrayBuffer);
+    const channels: Float32Array[] = [];
+    let offset = 0;
+    let pos = 0;
+
+    // Write WAV header
+    const setUint16 = (data: number) => {
+      view.setUint16(pos, data, true);
+      pos += 2;
+    };
+    const setUint32 = (data: number) => {
+      view.setUint32(pos, data, true);
+      pos += 4;
+    };
+
+    // "RIFF" chunk descriptor
+    setUint32(0x46464952); // "RIFF"
+    setUint32(36 + length); // file length - 8
+    setUint32(0x45564157); // "WAVE"
+
+    // "fmt " sub-chunk
+    setUint32(0x20746d66); // "fmt "
+    setUint32(16); // subchunk1size (16 for PCM)
+    setUint16(1); // audio format (1 for PCM)
+    setUint16(numberOfChannels);
+    setUint32(buffer.sampleRate);
+    setUint32(buffer.sampleRate * 2 * numberOfChannels); // byte rate
+    setUint16(numberOfChannels * 2); // block align
+    setUint16(16); // bits per sample
+
+    // "data" sub-chunk
+    setUint32(0x61746164); // "data"
+    setUint32(length);
+
+    // Write interleaved audio data
+    for (let i = 0; i < numberOfChannels; i++) {
+      channels.push(buffer.getChannelData(i));
+    }
+
+    while (pos < arrayBuffer.byteLength) {
+      for (let i = 0; i < numberOfChannels; i++) {
+        const channelData = channels[i];
+        if (!channelData) continue;
+        let sample = Math.max(-1, Math.min(1, channelData[offset] || 0));
+        sample = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+        view.setInt16(pos, sample, true);
+        pos += 2;
+      }
+      offset++;
+    }
+
+    return new Blob([arrayBuffer], { type: 'audio/wav' });
+  }
 }
 
 // Export singleton instance

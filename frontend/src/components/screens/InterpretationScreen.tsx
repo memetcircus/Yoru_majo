@@ -81,8 +81,7 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
   const { 
     isPlayingIntro, 
     isPlayingSnapshot,
-    audioSource,
-    audioContext,
+    howlSound,
   } = useInterpretationAudio({
     mode,
     witchVoiceSummary,
@@ -128,8 +127,7 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
       {(isPlayingIntro || isPlayingSnapshot) && (
         <WitchSpeakingScreen 
           isSpeaking={true}
-          audioSource={audioSource}
-          audioContext={audioContext}
+          howlSound={howlSound}
         />
       )}
 
