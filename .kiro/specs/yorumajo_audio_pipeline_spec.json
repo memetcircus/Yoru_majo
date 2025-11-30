@@ -18,8 +18,8 @@
     "voice": {
       "provider": "elevenlabs",
       "envVar": "ELEVENLABS_API_KEY",
-      "voiceId": "gDGuF903tCRiC8o1Cwpi",
-      "model": "eleven_multilingual_v3",
+      "voiceId": "yqS3AJMOCQ0Oeli8W0Gd",
+      "model": "eleven_v3",
       "format": "audio/mpeg",
       "defaultParams": {
         "stability": 0.4,

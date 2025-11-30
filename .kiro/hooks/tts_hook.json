@@ -70,7 +70,7 @@
   },
 
   "implementationNotes": [
-    "If dynamicText is provided, use ElevenLabs TTS with voiceId gDGuF903tCRiC8o1Cwpi and model eleven_multilingual_v3.",
+    "If dynamicText is provided, use ElevenLabs TTS with voiceId yqS3AJMOCQ0Oeli8W0Gd and model eleven_v3.",
     "If dynamicText is null, route to the static file paths declared in yoromajo_audio_pipeline.spec.json under audio.witchVoice.normal/deep.categories.",
     "Normal mode clips live under assets/audio/voice/normal, deep mode under assets/audio/voice/deep.",
     "Use ELEVENLABS_API_KEY from environment variables; never hard-code it.",

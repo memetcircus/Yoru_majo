@@ -1267,8 +1267,8 @@ function handleCardClick(cardId: string, state: CardSelectionState): CardSelecti
 ```typescript
 class TtsService {
   private apiKey: string;
-  private voiceId: string = "gDGuF903tCRiC8o1Cwpi";
-  private model: string = "eleven_multilingual_v3";
+  private voiceId: string = "yqS3AJMOCQ0Oeli8W0Gd";
+  private model: string = "eleven_v3";
 
   async synthesize(text: string, speedMultiplier: number = 1.0): Promise<AudioBuffer> {
     const response = await fetch(
