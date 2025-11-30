@@ -103,8 +103,10 @@ Yoru Majo has **three distinct voices** that must never be mixed:
 - Audio-only persona, delivered via ElevenLabs:
   - Pre-recorded static clips for common lines.
   - Dynamic TTS for persona snapshot, omens, and free-form answers.
-- Tone: **slow, unsettling, whispering, with a subtle Japanese accent**, but:
-  - The persona snapshot reading should use **slightly faster playback (≈1.3–1.4×)** so it doesn’t feel sluggish.
+- Tone: **slow, unsettling, whispering, with a subtle Japanese accent**
+- Playback speed (configured in `frontend/src/types/audio.types.ts`):
+  - Static voice clips (MP3): 1.05× speed (round intros, etc.)
+  - Dynamic TTS (ElevenLabs): 1.0× speed (persona snapshot, omen) - normal speed for natural quality
 - The witch **never returns raw LLM JSON/text directly to the UI**; the backend always formats text before sending.
 - The witch is **never a real authority** on health, self-harm, suicide, or violence:
   - In such topics she is silenced and replaced with a neutral crisis response.
@@ -144,7 +146,7 @@ Kiro must keep these roles **distinct in code, prompts, and copy**.
     - a **persona snapshot**(short text, 2–4 sentences),
     - a longer **scribe reading** (2–3 paragraphs, optional to show in full).
   - UI shows **scorecard + snapshot** together on a single screen.
-  - The witch then **reads the persona snapshot aloud** once, at ~1.3–1.4× speed.
+  - The witch then **reads the persona snapshot aloud** once, at normal speed (1.0×).
   - **Only after this screen finishes does the user move to free witch chat / final omen question.**
 
 - **Deep mode:**

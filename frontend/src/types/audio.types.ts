@@ -21,14 +21,14 @@
  * 
  * This affects: intro voices, round voices, interpret intro/outro, etc.
  */
-export const STATIC_VOICE_PLAYBACK_RATE = 1.1;
+export const STATIC_VOICE_PLAYBACK_RATE = 1.05;
 
 /**
  * Playback rate for dynamic TTS-generated voice (ElevenLabs)
  * Currently set to 1.0 (normal speed) for natural quality.
  * The persona snapshot uses this rate.
  */
-export const DYNAMIC_VOICE_PLAYBACK_RATE = 1.1;
+export const DYNAMIC_VOICE_PLAYBACK_RATE = 1.0;
 
 // ============================================================================
 // Audio Channel Types
