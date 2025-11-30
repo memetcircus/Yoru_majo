@@ -130,6 +130,21 @@
   backdrop-filter: blur(8px);
   max-width: 600px;
   margin: 0 auto;
+  
+  /* Remove tap highlight on mobile */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+}
+
+.mode-button:focus {
+  outline: none;
+}
+
+.mode-button:focus-visible {
+  outline: none;
 }
 
 .mode-button::before {
@@ -210,13 +225,19 @@
   .mode-button {
     /* Larger tap target for touch */
     min-height: 80px;
-    -webkit-tap-highlight-color: rgba(150, 150, 200, 0.3);
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
   }
   
   .mode-button:active {
     /* Immediate visual feedback on tap */
     transform: scale(0.98);
     transition: transform 0.1s ease-out;
+    outline: none;
+  }
+  
+  .mode-button:focus {
+    outline: none;
   }
 }
 

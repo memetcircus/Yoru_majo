@@ -264,7 +264,7 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
               className="final-omen-screen__send"
               disabled={!question.trim() || isLoading}
             >
-              {isLoading ? '...' : 'Send'}
+              Send
             </button>
           </form>
           

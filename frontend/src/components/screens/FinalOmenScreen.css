@@ -286,7 +286,7 @@
 
 /* Loading hint */
 .final-omen-screen__loading-hint {
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
   text-align: center;
   font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
   font-size: 1.4rem;
@@ -537,6 +537,11 @@
   .final-omen-screen__send {
     font-size: 1rem;
     padding: 0.875rem 2rem;
+  }
+  
+  .final-omen-screen__loading-hint {
+    margin-top: 2rem;
+    font-size: 1.2rem;
   }
   
   .final-omen-screen__response {

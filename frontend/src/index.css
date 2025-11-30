@@ -29,14 +29,24 @@ body {
   * {
     /* Remove default tap highlight */
     -webkit-tap-highlight-color: transparent;
+    outline: none;
   }
   
   button, a, [role="button"] {
-    /* Add custom tap highlight for interactive elements */
-    -webkit-tap-highlight-color: rgba(150, 150, 200, 0.2);
+    /* Remove tap highlight completely - we have our own hover/glow effects */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
     /* Ensure minimum tap target size (44x44px recommended by Apple) */
     min-height: 44px;
     min-width: 44px;
+  }
+  
+  button:focus, a:focus, [role="button"]:focus {
+    outline: none;
+  }
+  
+  button:active, a:active, [role="button"]:active {
+    outline: none;
   }
   
   /* Prevent double-tap zoom on buttons */
