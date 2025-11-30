@@ -165,7 +165,7 @@ export const useInterpretationAudio = ({
         src: [audioUrl],
         format: ['wav'],
         volume: 0.6, // 60% volume - balanced with BGM
-        html5: false, // Use Web Audio for better analyzer support
+        html5: true, // Use HTML5 Audio for MediaElementSource (needed for jitter)
         onload: () => {
           console.log('[useInterpretationAudio] Howler audio loaded successfully');
         },

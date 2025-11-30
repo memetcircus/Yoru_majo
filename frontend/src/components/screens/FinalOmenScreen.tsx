@@ -25,12 +25,10 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [hideWitch, setHideWitch] = useState(false); // Hide witch after scream for inappropriate queries
   const [witchFadingOut, setWitchFadingOut] = useState(false); // Fade out witch during scream
-  const [audioSource, setAudioSource] = useState<AudioBufferSourceNode | null>(null);
-  const [audioContext, setAudioContext] = useState<AudioContext | null>(null);
+  const [howlSound, setHowlSound] = useState<any | null>(null);
   
   const jitterValues = useAudioJitter({
-    audioSource,
-    audioContext,
+    howlSound,
     isActive: isSpeaking,
     intensity: 0.6,
   });
@@ -147,46 +145,67 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
         speedMultiplier: 1.0,
       });
       
-      // Create audio context and source (prepare everything)
-      const ctx = new AudioContext();
-      const source = ctx.createBufferSource();
-      source.buffer = result.audioBuffer;
+      // Convert AudioBuffer to WAV Blob for Howler.js (Safari compatibility)
+      const wavBlob = ttsService.audioBufferToWavBlob(result.audioBuffer);
+      const audioUrl = URL.createObjectURL(wavBlob);
       
-      // Create gain node for volume control (TTS is too loud at 100%)
-      const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.6; // 60% volume - balanced with BGM
+      // Play using Howler.js (Safari compatible)
+      const { Howl } = await import('howler');
       
-      // Connect: source -> gain -> destination
-      source.connect(gainNode);
-      gainNode.connect(ctx.destination);
-      
-      setAudioContext(ctx);
-      setAudioSource(source);
-      setIsSpeaking(true);
-      
-      // TTS ready and prepared - NOW hide loading and start speaking immediately
-      setIsLoading(false);
-      source.start(0);
-      
-      // Wait for audio to finish
-      await new Promise<void>((resolve) => {
-        source.onended = () => {
+      const howl = new Howl({
+        src: [audioUrl],
+        format: ['wav'],
+        volume: 0.6,
+        html5: true, // Use HTML5 Audio for MediaElementSource (needed for jitter)
+        onload: () => {
+          console.log('[FinalOmenScreen] Howler audio loaded');
+        },
+        onplay: () => {
+          console.log('[FinalOmenScreen] Howler playback started');
+          setIsSpeaking(true);
+          setHowlSound(howl); // Store for jitter effect
+          setIsLoading(false); // Hide loading when playback starts
+        },
+        onend: async () => {
+          console.log('[FinalOmenScreen] Howler playback ended');
           setIsSpeaking(false);
-          setAudioSource(null);
-          setAudioContext(null);
-          resolve();
-        };
+          setHowlSound(null);
+          URL.revokeObjectURL(audioUrl);
+          
+          // TTS finished - wait 2 seconds before showing response
+          await new Promise(resolve => setTimeout(resolve, 2000));
+          
+          // Start witch fade out
+          setWitchFadingOut(true);
+          
+          // Wait 1.5 seconds for fade out to complete, then hide witch completely
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          setHideWitch(true);
+        },
+        onloaderror: (_id, error) => {
+          console.error('[FinalOmenScreen] Howler load error:', error);
+          setIsLoading(false);
+          setIsSpeaking(false);
+          setHowlSound(null);
+          URL.revokeObjectURL(audioUrl);
+        },
+        onplayerror: (_id, error) => {
+          console.error('[FinalOmenScreen] Howler play error:', error);
+          // Try to unlock audio on iOS/Safari
+          howl.once('unlock', () => {
+            console.log('[FinalOmenScreen] Audio unlocked, retrying play...');
+            howl.play();
+          });
+        },
       });
       
-      // TTS finished - wait 2 seconds before showing response
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Start playback
+      howl.play();
       
-      // Start witch fade out
-      setWitchFadingOut(true);
-      
-      // Wait 1.5 seconds for fade out to complete, then hide witch completely
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setHideWitch(true);
+      // Wait for playback to complete (handled by onend callback)
+      await new Promise<void>((resolve) => {
+        howl.once('end', () => resolve());
+      });
       
     } catch (error) {
       console.error('[FinalOmenScreen] TTS error - falling back to silent mode:', error);

@@ -19,7 +19,7 @@ import './InterpretationScreen.css';
  * 
  * Default: 1 (reads only the first sentence for quick UX testing)
  */
-const WITCH_SENTENCES_TO_READ = 5;
+const WITCH_SENTENCES_TO_READ = 2;
 
 export interface InterpretationScreenProps {
   vectorScores: Record<string, number>;
