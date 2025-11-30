@@ -28,7 +28,7 @@
       "pathParams": {
         "voice_id": {
           "type": "string",
-          "description": "ElevenLabs voice ID (e.g. ixQOoVafsRhqxWCg2Wc8 for Yoru Majo)."
+          "description": "ElevenLabs voice ID (e.g. gDGuF903tCRiC8o1Cwpi for Yoru Majo)."
         }
       },
       "query": {},
@@ -65,7 +65,7 @@
 
   "implementationNotes": [
     "The tts_hook should call this MCP tool when dynamicText is provided instead of using a static mp3.",
-    "voice_id must be ixQOoVafsRhqxWCg2Wc8 for the Yoru Majo persona, unless overridden for testing.",
+    "voice_id must be gDGuF903tCRiC8o1Cwpi for the Yoru Majo persona, unless overridden for testing.",
     "The MCP server should stream or buffer the MP3 bytes and return an accessible URL or binary to the backend.",
     "Do not log or expose ELEVENLABS_API_KEY; it is passed only via headers."
   ]

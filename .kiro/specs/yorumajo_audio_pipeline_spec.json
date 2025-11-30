@@ -18,7 +18,7 @@
     "voice": {
       "provider": "elevenlabs",
       "envVar": "ELEVENLABS_API_KEY",
-      "voiceId": "ixQOoVafsRhqxWCg2Wc8",
+      "voiceId": "gDGuF903tCRiC8o1Cwpi",
       "model": "eleven_multilingual_v3",
       "format": "audio/mpeg",
       "defaultParams": {
