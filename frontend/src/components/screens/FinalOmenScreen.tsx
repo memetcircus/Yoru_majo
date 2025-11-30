@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { apiService } from '../../services/api.service';
 import { ttsService } from '../../services/tts.service';
+import { useFakeJitter } from '../../hooks/useFakeJitter';
 import './FinalOmenScreen.css';
 
 export interface FinalOmenScreenProps {
@@ -25,8 +26,12 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
   const [hideWitch, setHideWitch] = useState(false); // Hide witch after scream for inappropriate queries
   const [witchFadingOut, setWitchFadingOut] = useState(false); // Fade out witch during scream
   
-  // Jitter disabled - causes audio disconnect issues with Howler + MediaElementSource on Safari
-  const jitterValues = { x: 0, y: 0, opacity: 0.75 };
+  // Fake jitter effect (Safari compatible - no audio analyzer)
+  const jitterValues = useFakeJitter({
+    isActive: isSpeaking,
+    intensity: 0.3, // Subtle effect
+    updateInterval: 60, // ~16fps, less jittery
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

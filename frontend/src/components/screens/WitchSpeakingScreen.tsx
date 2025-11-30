@@ -11,18 +11,12 @@
  */
 
 import React, { useEffect, useState, useRef } from 'react';
-import { useAudioJitter } from '../../hooks/useAudioJitter';
+import { useFakeJitter } from '../../hooks/useFakeJitter';
 import './WitchSpeakingScreen.css';
 
 export interface WitchSpeakingScreenProps {
   /** Whether witch is currently speaking */
   isSpeaking: boolean;
-  /** Howler sound instance for jitter sync (preferred) */
-  howlSound?: any | null;
-  /** Audio source for jitter sync (legacy) */
-  audioSource?: AudioBufferSourceNode | null;
-  /** Audio context for jitter sync (legacy) */
-  audioContext?: AudioContext | null;
   /** Callback when animation completes */
   onAnimationComplete?: () => void;
 }
@@ -35,21 +29,16 @@ export interface WitchSpeakingScreenProps {
  */
 export const WitchSpeakingScreen: React.FC<WitchSpeakingScreenProps> = ({
   isSpeaking,
-  howlSound,
-  audioSource,
-  audioContext,
   onAnimationComplete,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const silhouetteRef = useRef<HTMLDivElement>(null);
 
-  // Get audio-synced jitter values
-  const jitterValues = useAudioJitter({
-    howlSound: howlSound || null,
-    audioSource: audioSource || null,
-    audioContext: audioContext || null,
+  // Get fake jitter values (Safari compatible - no audio analyzer)
+  const jitterValues = useFakeJitter({
     isActive: isSpeaking,
-    intensity: 0.7,
+    intensity: 0.3, // Subtle effect
+    updateInterval: 60, // ~16fps, less jittery
   });
 
   useEffect(() => {
