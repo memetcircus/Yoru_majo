@@ -77,12 +77,6 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
     WITCH_SENTENCES_TO_READ
   );
 
-  // Detect if this is a session restore (refresh) - don't autoplay voice
-  const [isSessionRestore] = React.useState(() => {
-    // If we already have analysis data on mount, this is a restore
-    return !!analysis.persona_snapshot_text;
-  });
-
   // Use interpretation audio hook to manage voice playback
   const { 
     isPlayingIntro, 
@@ -90,41 +84,10 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
   } = useInterpretationAudio({
     mode,
     witchVoiceSummary,
-    autoPlay: !isSessionRestore, // Don't autoplay on refresh/restore
+    autoPlay: true,
   });
 
   const isReading = isPlayingIntro || isPlayingSnapshot;
-
-  // Play random scorecard whisper when scorecard becomes visible
-  React.useEffect(() => {
-    if (!isPlayingIntro && !isPlayingSnapshot) {
-      // Random delay between 1-3 seconds
-      const delay = 1000 + Math.random() * 2000; // 1000-3000ms
-      
-      console.log('[InterpretationScreen] Scorecard visible, scheduling whisper in', Math.round(delay), 'ms');
-      
-      const timer = setTimeout(() => {
-        // Pick random whisper (01-07)
-        const whisperIndex = Math.floor(Math.random() * 7) + 1;
-        const whisperFile = `/assets/audio/sfx/scorecard_whisper_0${whisperIndex}.mp3`;
-        
-        console.log('[InterpretationScreen] Playing scorecard whisper:', whisperFile);
-        
-        const audio = new Audio(whisperFile);
-        audio.volume = 0.5; // Medium-low volume for audibility
-        audio.play()
-          .then(() => {
-            console.log('[InterpretationScreen] Whisper started successfully');
-          })
-          .catch(err => {
-            console.error('[InterpretationScreen] Whisper playback error:', err);
-          });
-      }, delay);
-      
-      return () => clearTimeout(timer);
-    }
-    return undefined;
-  }, [isPlayingIntro, isPlayingSnapshot]);
 
   // Unlock free chat when witch finishes speaking
   React.useEffect(() => {

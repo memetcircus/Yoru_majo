@@ -93,18 +93,7 @@
         "transition_rain_swipe":"assets/audio/sfx/sfx_transition_rain_swipe.mp3",
         "loading_screen_01":    "assets/audio/sfx/loading_screen_01.mp3",
         "loading_screen_02":    "assets/audio/sfx/loading_screen_02.mp3",
-        "loading_screen_03":    "assets/audio/sfx/loading_screen_03.mp3",
-        "scorecard_whisper_01": "assets/audio/sfx/scorecard_whisper_01.mp3",
-        "scorecard_whisper_02": "assets/audio/sfx/scorecard_whisper_02.mp3",
-        "scorecard_whisper_03": "assets/audio/sfx/scorecard_whisper_03.mp3",
-        "scorecard_whisper_04": "assets/audio/sfx/scorecard_whisper_04.mp3",
-        "scorecard_whisper_05": "assets/audio/sfx/scorecard_whisper_05.mp3",
-        "scorecard_whisper_06": "assets/audio/sfx/scorecard_whisper_06.mp3",
-        "scorecard_whisper_07": "assets/audio/sfx/scorecard_whisper_07.mp3",
-        "omen_screen_whisper_01": "assets/audio/sfx/omen_screen_whisper_01.mp3",
-        "omen_screen_whisper_02": "assets/audio/sfx/omen_screen_whisper_02.mp3",
-        "omen_screen_whisper_03": "assets/audio/sfx/omen_screen_whisper_03.mp3",
-        "omen_screen_whisper_04": "assets/audio/sfx/omen_screen_whisper_04.mp3"
+        "loading_screen_03":    "assets/audio/sfx/loading_screen_03.mp3"
       },
 
       "witchVoice": {

@@ -26,7 +26,7 @@ export class TtsService {
   
   // Default voice settings for Yoru Majo witch persona
   private readonly DEFAULT_VOICE_ID = 'gDGuF903tCRiC8o1Cwpi';
-  private readonly DEFAULT_MODEL = 'eleven_multilingual_v2';
+  private readonly DEFAULT_MODEL = 'eleven_v3';
   private readonly DEFAULT_STABILITY = 0.5;
   private readonly DEFAULT_SIMILARITY_BOOST = 0.8;
 
