@@ -157,6 +157,8 @@
   background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.05) 100%);
   opacity: 0;
   transition: opacity 0.3s ease;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mode-button:hover::before {
@@ -193,6 +195,10 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .mode-button-description {
@@ -200,6 +206,10 @@
   color: #b0b0b0;
   letter-spacing: 0.2em;
   font-weight: 400;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Mode-specific styling */
