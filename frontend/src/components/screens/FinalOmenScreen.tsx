@@ -26,6 +26,9 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
   const [hideWitch, setHideWitch] = useState(false); // Hide witch after scream for inappropriate queries
   const [witchFadingOut, setWitchFadingOut] = useState(false); // Fade out witch during scream
   
+  // Background whisper audio reference
+  const whisperAudioRef = React.useRef<HTMLAudioElement | null>(null);
+  
   // Fake jitter effect (Safari compatible - no audio analyzer)
   const jitterValues = useFakeJitter({
     isActive: isSpeaking,
@@ -33,10 +36,48 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
     updateInterval: 60, // ~16fps, less jittery
   });
 
+  // Play random omen screen whisper on mount
+  React.useEffect(() => {
+    // Pick random whisper (01-04)
+    const whisperIndex = Math.floor(Math.random() * 4) + 1;
+    const whisperFile = `/assets/audio/sfx/omen_screen_whisper_0${whisperIndex}.mp3`;
+    
+    console.log('[FinalOmenScreen] Playing omen screen whisper:', whisperFile);
+    
+    const audio = new Audio(whisperFile);
+    audio.volume = 0.6; // Normal volume
+    whisperAudioRef.current = audio;
+    
+    audio.play()
+      .then(() => {
+        console.log('[FinalOmenScreen] Omen whisper started successfully');
+      })
+      .catch(err => {
+        console.error('[FinalOmenScreen] Omen whisper playback error:', err);
+      });
+    
+    // Cleanup: stop whisper when component unmounts
+    return () => {
+      if (whisperAudioRef.current) {
+        whisperAudioRef.current.pause();
+        whisperAudioRef.current.currentTime = 0;
+        whisperAudioRef.current = null;
+      }
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!question.trim() || isLoading) return;
+
+    // Stop background whisper if still playing
+    if (whisperAudioRef.current) {
+      console.log('[FinalOmenScreen] Stopping background whisper');
+      whisperAudioRef.current.pause();
+      whisperAudioRef.current.currentTime = 0;
+      whisperAudioRef.current = null;
+    }
 
     setIsLoading(true); // Start loading (API + TTS)
     setResponseText(null);
