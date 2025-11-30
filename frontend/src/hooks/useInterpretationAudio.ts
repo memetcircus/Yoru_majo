@@ -31,7 +31,6 @@ export interface UseInterpretationAudioResult {
   playIntroVoice: () => void;
   playSnapshotVoice: () => Promise<void>;
   stopAllVoice: () => void;
-  howlSound: Howl | null;
 }
 
 /**
@@ -52,9 +51,6 @@ export const useInterpretationAudio = ({
   
   // Use ref to prevent duplicate calls in React Strict Mode
   const isPlayingRef = React.useRef(false);
-  
-  // Store Howler sound instance for jitter effect
-  const [howlSound, setHowlSound] = React.useState<Howl | null>(null);
 
   /**
    * Get random interpret intro voice clip based on mode
@@ -173,15 +169,12 @@ export const useInterpretationAudio = ({
           console.log('[useInterpretationAudio] Howler playback started');
           // Apply ducking to BGM
           audioService.setVoiceDucking(true);
-          // Store Howler instance for jitter effect
-          setHowlSound(howl);
         },
         onend: () => {
           console.log('[useInterpretationAudio] Howler playback ended');
           setIsPlayingSnapshot(false);
           audioService.setVoiceDucking(false);
           isPlayingRef.current = false;
-          setHowlSound(null);
           
           // Clean up object URL
           URL.revokeObjectURL(audioUrl);
@@ -195,7 +188,6 @@ export const useInterpretationAudio = ({
           setIsPlayingSnapshot(false);
           audioService.setVoiceDucking(false);
           isPlayingRef.current = false;
-          setHowlSound(null);
           URL.revokeObjectURL(audioUrl);
           unlockFreeChat();
         },
@@ -267,6 +259,5 @@ export const useInterpretationAudio = ({
     playIntroVoice,
     playSnapshotVoice,
     stopAllVoice,
-    howlSound,
   };
 };

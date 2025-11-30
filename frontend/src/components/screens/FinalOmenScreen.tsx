@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { apiService } from '../../services/api.service';
 import { ttsService } from '../../services/tts.service';
-import { useAudioJitter } from '../../hooks/useAudioJitter';
 import './FinalOmenScreen.css';
 
 export interface FinalOmenScreenProps {
@@ -25,13 +24,9 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [hideWitch, setHideWitch] = useState(false); // Hide witch after scream for inappropriate queries
   const [witchFadingOut, setWitchFadingOut] = useState(false); // Fade out witch during scream
-  const [howlSound, setHowlSound] = useState<any | null>(null);
   
-  const jitterValues = useAudioJitter({
-    howlSound,
-    isActive: isSpeaking,
-    intensity: 0.6,
-  });
+  // Jitter disabled - causes audio disconnect issues with Howler + MediaElementSource on Safari
+  const jitterValues = { x: 0, y: 0, opacity: 0.75 };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,13 +158,11 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
         onplay: () => {
           console.log('[FinalOmenScreen] Howler playback started');
           setIsSpeaking(true);
-          setHowlSound(howl); // Store for jitter effect
           setIsLoading(false); // Hide loading when playback starts
         },
         onend: async () => {
           console.log('[FinalOmenScreen] Howler playback ended');
           setIsSpeaking(false);
-          setHowlSound(null);
           URL.revokeObjectURL(audioUrl);
           
           // TTS finished - wait 2 seconds before showing response
@@ -186,7 +179,6 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
           console.error('[FinalOmenScreen] Howler load error:', error);
           setIsLoading(false);
           setIsSpeaking(false);
-          setHowlSound(null);
           URL.revokeObjectURL(audioUrl);
         },
         onplayerror: (_id, error) => {
