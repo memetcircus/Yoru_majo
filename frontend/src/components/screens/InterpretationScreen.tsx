@@ -77,6 +77,12 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
     WITCH_SENTENCES_TO_READ
   );
 
+  // Detect if this is a session restore (refresh) - don't autoplay voice
+  const [isSessionRestore] = React.useState(() => {
+    // If we already have analysis data on mount, this is a restore
+    return !!analysis.persona_snapshot_text;
+  });
+
   // Use interpretation audio hook to manage voice playback
   const { 
     isPlayingIntro, 
@@ -84,7 +90,7 @@ export const InterpretationScreen: React.FC<InterpretationScreenProps> = ({
   } = useInterpretationAudio({
     mode,
     witchVoiceSummary,
-    autoPlay: true,
+    autoPlay: !isSessionRestore, // Don't autoplay on refresh/restore
   });
 
   const isReading = isPlayingIntro || isPlayingSnapshot;
