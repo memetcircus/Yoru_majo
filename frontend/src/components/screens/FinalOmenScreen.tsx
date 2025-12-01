@@ -33,6 +33,27 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
     updateInterval: 60, // ~16fps, less jittery
   });
 
+  // Play ambient whisper when witch appears
+  React.useEffect(() => {
+    const playAmbientWhisper = async () => {
+      try {
+        // Random whisper (01-08)
+        const whisperIndex = Math.floor(Math.random() * 8) + 1;
+        const whisperPath = `/assets/audio/sfx/omen_screen_whisper_${whisperIndex.toString().padStart(2, '0')}.mp3`;
+        
+        const whisperAudio = new Audio(whisperPath);
+        whisperAudio.volume = 0.4; // Low volume, deep ambient sound
+        await whisperAudio.play();
+        
+        console.log(`[FinalOmenScreen] Playing ambient whisper: ${whisperPath}`);
+      } catch (error) {
+        console.error('[FinalOmenScreen] Failed to play ambient whisper:', error);
+      }
+    };
+
+    playAmbientWhisper();
+  }, []); // Run once on mount
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     

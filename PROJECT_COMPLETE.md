@@ -2,7 +2,7 @@
 
 **Status**: ✅ Full-Stack Application Deployed  
 **Live Demo**: [yoru-majo.web.app](https://yoru-majo.web.app)  
-**Built with**: Kiro AI for Kiroween 2024 🎃
+**Built with**: Kiro AI for Kiroween 2025 🎃
 
 ---
 
@@ -64,6 +64,7 @@ A horror-themed psychological ritual game combining:
 - ✅ Session persistence with TTL
 - ✅ QRNG caching with pseudo-random fallback
 - ✅ Audio ducking and jitter effects
+- ✅ Ambient whisper SFX (8 variants for final omen screen)
 - ✅ Accessibility features
 
 ---

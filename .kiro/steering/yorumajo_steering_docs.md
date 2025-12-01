@@ -485,6 +485,17 @@ When the user reaches the **Final Mirror Ritual**:
 - All paths return to splash
 - Session/UI state reset
 
+### 10.9 Final Omen Screen Audio
+
+**Ambient Whisper SFX:**
+- When FinalOmenScreen loads (witch appears), play random ambient whisper
+- Files: `omen_screen_whisper_01.mp3` through `omen_screen_whisper_08.mp3` (8 variants)
+- Location: `/assets/audio/sfx/`
+- Volume: 0.4 (low, ambient)
+- Tone: Deep, unsettling, from-the-depths feeling
+- Plays once on screen mount
+- Implementation: `useEffect` hook in `FinalOmenScreen.tsx`
+
 ---
 
 ## 11. Tech & Deployment Preferences

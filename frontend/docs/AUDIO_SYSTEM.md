@@ -386,6 +386,7 @@ playSfx(sfxId: string): void {
 - `sfx_card_spark_trail_reverse` - Closer selection spark
 - `sfx_transition_rain_swipe` - Transition effect
 - `sfx_ui_mirror_tap` - UI interaction
+- `omen_screen_whisper_01` through `omen_screen_whisper_08` - Final omen screen ambient whispers (8 variants)
 
 ---
 
@@ -449,6 +450,45 @@ const playRandomWhisper = () => {
   audioService.playWhisper(randomWhisper);
 };
 ```
+
+---
+
+### Final Omen Screen Ambient Whispers
+
+**Special Implementation**: The Final Omen Screen plays a random ambient whisper when the witch appears.
+
+**Files**: 8 variants (`omen_screen_whisper_01.mp3` through `omen_screen_whisper_08.mp3`)
+
+**Implementation**:
+```typescript
+// In FinalOmenScreen.tsx
+React.useEffect(() => {
+  const playAmbientWhisper = async () => {
+    try {
+      // Random whisper (01-08)
+      const whisperIndex = Math.floor(Math.random() * 8) + 1;
+      const whisperPath = `/assets/audio/sfx/omen_screen_whisper_${whisperIndex.toString().padStart(2, '0')}.mp3`;
+      
+      const whisperAudio = new Audio(whisperPath);
+      whisperAudio.volume = 0.4; // Low volume, ambient
+      await whisperAudio.play();
+      
+      console.log(`[FinalOmenScreen] Playing ambient whisper: ${whisperPath}`);
+    } catch (error) {
+      console.error('[FinalOmenScreen] Failed to play ambient whisper:', error);
+    }
+  };
+
+  playAmbientWhisper();
+}, []); // Run once on mount
+```
+
+**Characteristics**:
+- **Volume**: 0.4 (low, ambient)
+- **Tone**: Deep, unsettling, from-the-depths feeling
+- **Trigger**: Screen mount (witch appears)
+- **Frequency**: Once per screen load
+- **Purpose**: Atmospheric enhancement for final ritual phase
 
 ---
 
