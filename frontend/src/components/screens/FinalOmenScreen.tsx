@@ -29,8 +29,9 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
   // Fake jitter effect (Safari compatible - no audio analyzer)
   const jitterValues = useFakeJitter({
     isActive: isSpeaking,
-    intensity: 0.3, // Subtle effect
+    intensity: 0.6, // More visible effect
     updateInterval: 60, // ~16fps, less jittery
+    delayMs: 500, // Start jitter 4 seconds after speaking begins
   });
 
   // Play ambient whisper when witch appears

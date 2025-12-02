@@ -68,41 +68,51 @@ From official rules:
 - Ritual hint visible (4s)
 - Transition to final omen screen (5s)
 
-### 2:00-2:25 - Final Omen (Frankenstein Moment) (25 seconds) 🔄 IN PROGRESS
+### 2:00-2:25 - Final Omen (Frankenstein Moment) (25 seconds) ✅ DONE
 **Voiceover:**
-> "Then you ask the mirror one question. Quantum randomness picks the tone. Your shadow profile provides the substance. Gemini weaves them into your fate. This is Frankenstein: stitching the incompatible into something alive."
+> "Then you ask the mirror one question. Something you're afraid to know. 'Will I lose the one thing I can't let go?' The mirror judges if your question is worthy. If it is, quantum randomness picks the tone, your choices provide the substance, and AI weaves them into your fate. This is Frankenstein: stitching the incompatible into something alive."
 
 **Screen:**
-- User typing question: "Will I find what I'm looking for?" (4s)
+- User typing question: "Will I lose the one thing I can't let go?" (4s)
 - Loading animation (3s)
-- Omen text appearing on mirror (8s)
+- Omen text appearing on mirror (foggy handwriting) (8s)
 - **Witch reading omen (REAL GAME AUDIO, 5s)**
-- Quick overlay: "QRNG + Shadow + Gemini" (5s)
+- Quick overlay: "QRNG + Your Choices + AI = Your Fate" (5s)
 
-### 2:25-2:50 - Kiro + Tech Stack (25 seconds) 🔄 TODO
+### 2:25-2:48 - Kiro Development (23 seconds) ✅ DONE
 **Voiceover:**
-> "Built with Kiro using spec-driven development. Four specs, six hooks, dozens of prompt refinements. Nineteen-forties psychology, twenty-twenty-five AI, quantum physics, and a witch who remembers everything."
+> "So how did we build this? With Kiro. Spec-driven development—four specs defining the ritual. Six hooks stitching the pieces together. A steering doc teaching Kiro three personas—witch, scribe, and system. Kiro wrote the entire backend, built the haunting UI, made it responsive, refined every prompt. We built a classification system—teaching the witch when to speak. Deployed everything with Kiro CLI—backend and frontend, live in production. Nineteen-forties psychology, twenty-twenty-five AI, quantum physics—all woven together by Kiro."
 
 **Screen:**
-- Kiro development (15s):
-  - `.kiro/specs/` folder (4 files)
-  - Steering doc open
-  - Code editor showing prompts
-  - Terminal deployment
-- Tech stack overlays (10s):
+- Quick cuts (2-3s each):
+  - `.kiro/specs/` folder (4 files visible)
+  - Steering doc open in editor
+  - Code editor showing LLM prompts
+  - Terminal showing Kiro CLI deployment
+  - Backend code (FastAPI)
+  - Frontend UI components
+- Tech stack overlays appearing (2s each):
   - "1947 Szondi"
-  - "Gemini 2.5"
-  - "ANU QRNG"
-  - "ElevenLabs v3"
+  - "2025 AI"
+  - "Quantum Physics"
+  - "Woven by Kiro"
 
-### 2:50-3:00 - Closing (10 seconds) 🔄 TODO
+### 2:48-3:00 - Closing (12 seconds) ✅ DONE
 **Voiceover:**
-> "Yoru Majo. Kiroween twenty-twenty-five. Frankenstein and Costume Contest."
+> "Yoru Majo—the impossible, stitched into life."
 
 **Screen:**
-- Mirror with witch
-- Fade to black
-- Text: "Yoru Majo - Kiroween 2025"
+- Mirror with witch (breathing, static) (8s)
+- Text overlays appearing one by one:
+  - "1947 Psychology" (fade in/out)
+  - "2025 AI" (fade in/out)
+  - "Quantum Physics" (fade in/out)
+  - "Woven by Kiro" (stays visible)
+- Fade to black (2s)
+- Final text (2s):
+  - "Yoru Majo"
+  - "Kiroween 2025"
+  - "Frankenstein | Costume Contest"
 
 ---
 

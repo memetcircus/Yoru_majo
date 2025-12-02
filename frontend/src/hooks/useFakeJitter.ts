@@ -23,6 +23,8 @@ export interface UseFakeJitterOptions {
   intensity?: number;
   /** Update frequency in ms (lower = more jittery) */
   updateInterval?: number;
+  /** Delay before jitter starts (in ms) */
+  delayMs?: number;
 }
 
 /**
@@ -35,6 +37,7 @@ export const useFakeJitter = ({
   isActive,
   intensity = 0.6,
   updateInterval = 50, // 50ms = 20fps, smooth but jittery
+  delayMs = 0, // No delay by default
 }: UseFakeJitterOptions): FakeJitterValues => {
   const [jitterValues, setJitterValues] = useState<FakeJitterValues>({
     x: 0,
@@ -43,23 +46,29 @@ export const useFakeJitter = ({
   });
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const delayTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     if (!isActive) {
       // Reset jitter when inactive
       setJitterValues({ x: 0, y: 0, opacity: 0.75 });
       
-      // Clear interval
+      // Clear interval and delay timeout
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
+      }
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+        delayTimeoutRef.current = null;
       }
       
       return;
     }
 
-    // Start jitter animation loop
-    intervalRef.current = setInterval(() => {
+    // Start jitter after delay
+    const startJitter = () => {
+      intervalRef.current = setInterval(() => {
       // Generate random amplitude (simulating audio peaks)
       // Use sine wave + random for more natural variation
       const time = Date.now() / 1000;
@@ -87,6 +96,14 @@ export const useFakeJitter = ({
         opacity,
       });
     }, updateInterval);
+    };
+
+    // Apply delay if specified
+    if (delayMs > 0) {
+      delayTimeoutRef.current = setTimeout(startJitter, delayMs);
+    } else {
+      startJitter();
+    }
 
     // Cleanup
     return () => {
@@ -94,8 +111,12 @@ export const useFakeJitter = ({
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+        delayTimeoutRef.current = null;
+      }
     };
-  }, [isActive, intensity, updateInterval]);
+  }, [isActive, intensity, updateInterval, delayMs]);
 
   return jitterValues;
 };

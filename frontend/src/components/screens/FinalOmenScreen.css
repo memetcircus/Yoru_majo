@@ -17,6 +17,13 @@
   src: url('/assets/fonts/RockSalt-Regular.ttf') format('truetype');
 }
 
+/* Define CSS custom property for breathing scale (for animation) */
+@property --breathing-scale {
+  syntax: '<number>';
+  initial-value: 1;
+  inherits: false;
+}
+
 .final-omen-screen {
   position: fixed;
   top: 0;
@@ -76,23 +83,24 @@
   background-repeat: no-repeat;
   z-index: 2;
   
-  /* CSS variables for jitter (set by JavaScript) */
+  /* CSS variables for jitter (set by JavaScript) and breathing (set by CSS animation) */
   --jitter-x: 0px;
   --jitter-y: 0px;
   --jitter-opacity: 0.75;
+  --breathing-scale: 1;
   
-  /* Apply jitter + breathing transform */
+  /* Apply jitter + breathing transform (jitter from JS, breathing from CSS animation) */
   transform: translate(
     calc(-50% + var(--jitter-x)),
     calc(-50% + var(--jitter-y))
-  );
+  ) scale(var(--breathing-scale));
   
   opacity: var(--jitter-opacity);
   
+  /* Breathing animation runs continuously */
   animation: 
     witchFadeIn 1.5s ease-out forwards,
-    witchBreathing 4s ease-in-out 1.5s infinite,
-    witchHeadTilt 7s ease-in-out 2s infinite;
+    witchBreathing 4s ease-in-out 1.5s infinite;
 }
 
 @keyframes witchFadeIn {
@@ -118,49 +126,15 @@
   }
 }
 
-/* Breathing animation - subtle scale pulse (works with jitter) */
+/* Breathing animation - subtle scale pulse (works with jitter via CSS variables) */
 @keyframes witchBreathing {
   0%, 100% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) scale(1) rotate(0deg);
+    --breathing-scale: 1;
     filter: blur(0.3px);
   }
   50% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) scale(1.01) rotate(0deg);
+    --breathing-scale: 1.02;
     filter: blur(0px);
-  }
-}
-
-/* Head tilt animation - very subtle head movement */
-@keyframes witchHeadTilt {
-  0%, 100% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) rotate(0deg);
-  }
-  25% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) rotate(-0.3deg);
-  }
-  50% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) rotate(0.4deg);
-  }
-  75% {
-    transform: translate(
-      calc(-50% + var(--jitter-x)),
-      calc(-50% + var(--jitter-y))
-    ) rotate(-0.2deg);
   }
 }
 

@@ -35,10 +35,12 @@ export const WitchSpeakingScreen: React.FC<WitchSpeakingScreenProps> = ({
   const silhouetteRef = useRef<HTMLDivElement>(null);
 
   // Get fake jitter values (Safari compatible - no audio analyzer)
+  // Jitter starts 4 seconds after witch becomes visible (loading completes)
   const jitterValues = useFakeJitter({
-    isActive: isSpeaking,
-    intensity: 0.3, // Subtle effect
+    isActive: isVisible, // Tied to visibility, not speaking
+    intensity: 0.6, // Subtle effect
     updateInterval: 60, // ~16fps, less jittery
+    delayMs: 7000, // Start jitter 4 seconds after loading completes
   });
 
   useEffect(() => {
