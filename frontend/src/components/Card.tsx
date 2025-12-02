@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { RoundPhase } from '../types/session.types';
+import { audioService } from '../services/audio.service';
 import './Card.css';
 
 export interface CardProps {
@@ -69,8 +70,16 @@ export const Card: React.FC<CardProps> = ({
     }
   }, []);
 
-  const handleClick = useCallback(() => {
+  const handleClick = useCallback(async () => {
     if (!isLocked && !isSelected) {
+      // Play mirror tap SFX (fire and forget)
+      try {
+        // Path is relative to /assets/audio/ (handled by audioService.getAudioPath)
+        audioService.playSfx('sfx/sfx_card_flash_01.mp3');
+      } catch (err) {
+        console.warn('[Card] Failed to play mirror tap SFX:', err);
+      }
+      
       // Freeze the current phase for this card's flash effect
       setSelectionPhase(phase);
       onClick();

@@ -76,7 +76,7 @@
       },
 
       "sfx": {
-        "ui_mirror_tap":        "assets/audio/sfx/sfx_ui_mirror_tap.mp3",
+        "ui_mirror_tap":        "assets/audio/sfx/sfx_ui_mirror.mp3",
         "card_flash":           "assets/audio/sfx/sfx_card_flash.mp3",
         "card_flash_center":    "assets/audio/sfx/sfx_card_flash_center.mp3",
         "card_flash_ring":      "assets/audio/sfx/sfx_card_flash_ring.mp3",
