@@ -7,8 +7,8 @@
 - **Bonus:** Costume Contest - Haunting, polished UI design
 
 **Links:**
-- [GitHub Repository](https://github.com/yourusername/yoru-majo) *(Demo URL shared privately with judges)*
-- [Video Demo](https://youtu.be/your-video-id)
+- [GitHub Repository](https://github.com/memetcircus/Yoru_majo) *(Demo URL shared privately with judges)*
+- [Video Demo](https://youtu.be/ITtiOgtYWaU)
 
 ---
 
@@ -811,8 +811,8 @@ Kiro: [Reduces from ±6px to ±1px]
 
 ## 🔗 Project Links
 
-- **GitHub Repository:** [github.com/yourusername/yoru-majo](https://github.com/yourusername/yoru-majo)
-- **Video Demo:** [youtu.be/your-video-id](https://youtu.be/your-video-id)
+- **GitHub Repository:** [github.com/memetcircus/Yoru_majo](https://github.com/memetcircus/Yoru_majo)
+- **Video Demo:** [youtu.be/ITtiOgtYWaU](https://youtu.be/ITtiOgtYWaU)
 - **Live Demo:** *(Shared privately with judges)*
 
 **Repository Contents:**
