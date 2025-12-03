@@ -1,6 +1,6 @@
 # How was Kiro used in your project?
 
-Kiro was the **architectural backbone** of Yoru Majo, generating **100% of the application code** through a spec-driven development approach. The remaining human effort went into asset creation, spec writing, and iterative prompt refinement.
+Kiro was the **architectural backbone** of Yoru Majo, generating **100% of the application code** through both spec-driven development and vibe coding. All code—backend, frontend, deployment scripts—was written by Kiro. Human effort focused on asset creation, spec writing, and iterative prompt refinement with Kiro.
 
 ## Code Generation Breakdown
 
@@ -70,7 +70,7 @@ Each iteration involved:
 
 ## Human Contribution (Non-Code)
 
-The 20% human effort went into:
+While Kiro wrote 100% of the code, human effort focused on:
 
 1. **Asset Creation** (human-led):
    - 48 AI-regenerated Szondi-inspired cards
@@ -83,10 +83,10 @@ The 20% human effort went into:
    - 3-4 iterations per spec to find the right level of detail
    - Kiro helped validate spec structure and completeness
 
-3. **Prompt Fine-Tuning** (collaborative):
-   - Dozens of iterations on LLM prompts
+3. **Prompt Fine-Tuning** (collaborative with Kiro):
+   - Dozens of iterations on LLM prompts through vibe coding
    - Testing different temperatures, word limits, style constraints
-   - Kiro implemented changes, we evaluated outputs
+   - Kiro generated all code changes, we evaluated outputs and refined requirements
 
 4. **Manual Testing & Debugging** (human-led):
    - Cross-browser testing (Chrome, Safari, Firefox)
@@ -94,10 +94,11 @@ The 20% human effort went into:
    - Audio playback debugging (Howler.js migration)
    - QRNG cache validation
 
-5. **Deployment Configuration** (Kiro-generated, human-reviewed):
+5. **Deployment Configuration** (Kiro-generated via vibe coding, human-reviewed):
    - Environment variables setup
    - API key management
    - Cloud Run and Firebase configuration
+   - All deployment scripts written by Kiro
 
 ## Key Insight
 
