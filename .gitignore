@@ -1,0 +1,30 @@
+# Environment files with secrets
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+dist/
+build/
+*.pyc
+__pycache__/
+
+# Dependencies
+node_modules/
+
+# DO NOT IGNORE .kiro/ - Required for Kiroween 2025 submission
+# .kiro/

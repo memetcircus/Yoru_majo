@@ -53,7 +53,7 @@
                          │                             │          │
                          ▼                             ▼          ▼
               ┌──────────────────┐         ┌──────────────────────────┐
-              │  ANU QRNG API    │         │  Google Gemini API       │
+              │  ANU QRNG API    │         │      Gemini API          │
               │  - Quantum RNG   │         │  - Analysis LLM          │
               │  - Batch Fetch   │         │  - Omen Generation       │
               └──────────────────┘         └──────────────────────────┘

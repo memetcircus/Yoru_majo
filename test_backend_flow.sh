@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Test backend flow for Yoru Majo
-BACKEND_URL="https://yoru-majo-backend-1775315846.europe-west1.run.app"
+# Set your backend URL here for testing
+BACKEND_URL="http://localhost:8080"
 
 echo "=== Testing Backend Flow ==="
 echo ""

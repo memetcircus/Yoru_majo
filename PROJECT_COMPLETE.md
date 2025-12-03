@@ -1,7 +1,7 @@
 # Yoru Majo - Project Complete! 🎉
 
 **Status**: ✅ Full-Stack Application Deployed  
-**Live Demo**: [yoru-majo.web.app](https://yoru-majo.web.app)  
+**Live Demo**: Available to judges upon request  
 **Built with**: Kiro AI for Kiroween 2025 🎃
 
 ---
@@ -300,9 +300,9 @@ npm test
 
 ## Links
 
-- **Live Demo**: [yoru-majo.web.app](https://yoru-majo.web.app)
-- **GitHub**: [Your repo URL]
-- **Devpost**: [Your devpost URL]
+- **Live Demo**: Available to judges upon request
+- **GitHub**: [Repository URL]
+- **Devpost**: [Submission URL]
 - **Kiroween 2024**: [https://kiroween.devpost.com](https://kiroween.devpost.com)
 
 ---

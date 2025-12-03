@@ -48,8 +48,7 @@ ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://localhost:3003",  # Current dev port
     "http://localhost:5173",  # Vite default port
-    "https://yoru-majo-mainproject.web.app",
-    "https://yoru-majo-mainproject.firebaseapp.com",
+    # Production frontend URLs configured separately for security
 ]
 
 app.add_middleware(
