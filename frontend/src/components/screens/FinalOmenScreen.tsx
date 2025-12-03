@@ -116,8 +116,15 @@ export const FinalOmenScreen: React.FC<FinalOmenScreenProps> = ({
           setTimeout(() => setShowReturnButton(true), 3000);
         }
       } else {
-        // Harmful: Show text immediately, wait 5s, then show return button
+        // Harmful: Witch disappears immediately, show crisis text
         setIsLoading(false);
+        
+        // Fade out witch immediately
+        setWitchFadingOut(true);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        setHideWitch(true);
+        
+        // Show return button after 5s
         setTimeout(() => setShowReturnButton(true), 5000);
       }
       

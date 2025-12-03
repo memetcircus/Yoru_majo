@@ -385,6 +385,14 @@
   background: rgba(20, 20, 40, 0.95);
 }
 
+.final-omen-screen__response--harmful_query .final-omen-screen__response-text {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
 /* Retry button */
 .final-omen-screen__retry-button {
   margin-top: 1.5rem;
