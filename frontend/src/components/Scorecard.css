@@ -407,6 +407,16 @@
   color: rgba(255, 140, 80, 1);
 }
 
+/* Surface title in tooltip - blue/light mode color */
+.scorecard__tooltip-score strong.scorecard__tooltip-title--surface {
+  color: rgba(100, 160, 255, 1);
+}
+
+/* Overall title in tooltip - purple/balanced color */
+.scorecard__tooltip-score strong.scorecard__tooltip-title--overall {
+  color: rgba(120, 120, 180, 1);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .scorecard__tooltip {
