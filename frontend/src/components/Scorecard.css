@@ -402,6 +402,11 @@
   font-weight: 600;
 }
 
+/* Shadow title in tooltip - orange/deep mode color */
+.scorecard__tooltip-score strong.scorecard__tooltip-title--shadow {
+  color: rgba(255, 140, 80, 1);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .scorecard__tooltip {

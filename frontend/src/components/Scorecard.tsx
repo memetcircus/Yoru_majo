@@ -280,7 +280,9 @@ export const Scorecard: React.FC<ScorecardProps> = ({
                     <div className="scorecard__tooltip-description">{factorInfo[factor].description}</div>
                     <div className="scorecard__tooltip-score">
                       {mode === 'deep' && getTooltipContent(factor, hoveredRegion).title && (
-                        <strong>{getTooltipContent(factor, hoveredRegion).title}: </strong>
+                        <strong className={hoveredRegion === 'dark' ? 'scorecard__tooltip-title--shadow' : ''}>
+                          {getTooltipContent(factor, hoveredRegion).title}:{' '}
+                        </strong>
                       )}
                       {getTooltipContent(factor, hoveredRegion).score.toFixed(1)} —{' '}
                       {getTooltipContent(factor, hoveredRegion).interpretation}
