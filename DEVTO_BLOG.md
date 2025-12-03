@@ -11,6 +11,8 @@ canonical_url: null
 
 > **TL;DR:** We built Yoru Majo, a psychological horror ritual that combines 1940s Szondi Test, Google Gemini AI, quantum randomness, and voice synthesis into a haunted mirror experience. This is the story of how we stitched together incompatible technologies—and how Kiro IDE became our co-architect.
 
+{% youtube ITtiOgtYWaU %}
+
 ---
 
 ## The Frankenstein Question
@@ -495,7 +497,9 @@ async def generate_omen(user_question: str, shadow_profile: dict):
 
 ## Try It Yourself
 
-**GitHub:** [github.com/memetcircus/Yoru_majo](https://github.com/memetcircus/Yoru_majo)
+**🎥 Video Demo:** [Watch on YouTube](https://youtu.be/ITtiOgtYWaU)
+
+**💻 GitHub:** [github.com/memetcircus/Yoru_majo](https://github.com/memetcircus/Yoru_majo)
 
 **What's Inside:**
 - 4 comprehensive specs (`.kiro/specs/`)
@@ -526,7 +530,9 @@ What will you stitch together?
 
 **Tags:** #kiro #ai #webdev #hackathon #frankenstein #psychology #quantum #horror
 
-**GitHub:** [github.com/memetcircus/Yoru_majo](https://github.com/memetcircus/Yoru_majo)
+**🎥 Video Demo:** [youtu.be/ITtiOgtYWaU](https://youtu.be/ITtiOgtYWaU)
+
+**💻 GitHub:** [github.com/memetcircus/Yoru_majo](https://github.com/memetcircus/Yoru_majo)
 
 **Built with Kiro IDE for Kiroween 2025** 🎃
 
