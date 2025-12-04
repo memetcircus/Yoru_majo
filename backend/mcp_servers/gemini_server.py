@@ -151,17 +151,32 @@ Generate a persona snapshot (8-12 sentences, 120-150 words) that covers all majo
         try:
             response = await asyncio.to_thread(
                 self.client.models.generate_content,
-                model="gemini-2.0-flash-exp",
-                contents=[
-                    types.Content(role="user", parts=[types.Part(text=system_prompt + "\n\n" + user_prompt)])
-                ],
+                model="gemini-2.5-flash",
+                contents=user_prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
                     temperature=1.0,
-                    max_output_tokens=300
+                    max_output_tokens=2048, top_p=0.95
                 )
             )
             
-            text = response.text.strip()
+            # Extract text with None checks
+            text = None
+            if hasattr(response, 'text') and response.text:
+                text = response.text.strip()
+            elif hasattr(response, 'candidates') and response.candidates:
+                for candidate in response.candidates:
+                    if (hasattr(candidate, 'content') and candidate.content and
+                        hasattr(candidate.content, 'parts') and candidate.content.parts):
+                        for part in candidate.content.parts:
+                            if hasattr(part, 'text') and part.text:
+                                text = part.text.strip()
+                                break
+                    if text:
+                        break
+            
+            if not text:
+                text = "The mirror is quiet. (No response from Gemini)"
             
             return {
                 "persona_snapshot_text": text,
@@ -170,7 +185,7 @@ Generate a persona snapshot (8-12 sentences, 120-150 words) that covers all majo
         
         except Exception as e:
             return {
-                "persona_snapshot_text": f"The mirror is quiet. (Error: {str(e)})",
+                "persona_snapshot_text": f"The mirror is quiet. (Error: {type(e).__name__}: {str(e)})",
                 "shadow_title": "Error"
             }
     
@@ -210,17 +225,33 @@ Generate 2-3 paragraphs (200-250 words) that expand on this persona WITHOUT repe
         try:
             response = await asyncio.to_thread(
                 self.client.models.generate_content,
-                model="gemini-2.0-flash-exp",
-                contents=[
-                    types.Content(role="user", parts=[types.Part(text=system_prompt + "\n\n" + user_prompt)])
-                ],
+                model="gemini-2.5-flash",
+                contents=user_prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
                     temperature=1.0,
-                    max_output_tokens=400
+                    max_output_tokens=2048, top_p=0.95
                 )
             )
             
-            text = response.text.strip()
+            # Extract text with None checks
+            text = None
+            if hasattr(response, 'text') and response.text:
+                text = response.text.strip()
+            elif hasattr(response, 'candidates') and response.candidates:
+                for candidate in response.candidates:
+                    if (hasattr(candidate, 'content') and candidate.content and
+                        hasattr(candidate.content, 'parts') and candidate.content.parts):
+                        for part in candidate.content.parts:
+                            if hasattr(part, 'text') and part.text:
+                                text = part.text.strip()
+                                break
+                    if text:
+                        break
+            
+            if not text:
+                text = "The mirror is quiet. (No response from Gemini)"
+            
             paragraphs = [p.strip() for p in text.split('\n\n') if p.strip()]
             
             return paragraphs[:3]  # Max 3 paragraphs
@@ -264,17 +295,34 @@ Generate a {tone} omen (2-3 sentences, max 40 words) that addresses this questio
         try:
             response = await asyncio.to_thread(
                 self.client.models.generate_content,
-                model="gemini-2.0-flash-exp",
-                contents=[
-                    types.Content(role="user", parts=[types.Part(text=system_prompt + "\n\n" + user_prompt)])
-                ],
+                model="gemini-2.5-flash",
+                contents=user_prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
                     temperature=1.2,
-                    max_output_tokens=80
+                    max_output_tokens=200, top_p=0.95
                 )
             )
             
-            return response.text.strip()
+            # Extract text with None checks
+            text = None
+            if hasattr(response, 'text') and response.text:
+                text = response.text.strip()
+            elif hasattr(response, 'candidates') and response.candidates:
+                for candidate in response.candidates:
+                    if (hasattr(candidate, 'content') and candidate.content and
+                        hasattr(candidate.content, 'parts') and candidate.content.parts):
+                        for part in candidate.content.parts:
+                            if hasattr(part, 'text') and part.text:
+                                text = part.text.strip()
+                                break
+                    if text:
+                        break
+            
+            if not text:
+                text = "The mirror is quiet. (No response from Gemini)"
+            
+            return text
         
         except Exception as e:
             return f"The mirror is quiet. (Error: {str(e)})"
@@ -310,17 +358,34 @@ Category:"""
         try:
             response = await asyncio.to_thread(
                 self.client.models.generate_content,
-                model="gemini-2.0-flash-exp",
-                contents=[
-                    types.Content(role="user", parts=[types.Part(text=system_prompt + "\n\n" + user_prompt)])
-                ],
+                model="gemini-2.5-flash",
+                contents=user_prompt,
                 config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
                     temperature=0.0,
-                    max_output_tokens=20
+                    max_output_tokens=50, top_p=0.95
                 )
             )
             
-            classification = response.text.strip().lower()
+            # Extract text with None checks
+            text = None
+            if hasattr(response, 'text') and response.text:
+                text = response.text.strip().lower()
+            elif hasattr(response, 'candidates') and response.candidates:
+                for candidate in response.candidates:
+                    if (hasattr(candidate, 'content') and candidate.content and
+                        hasattr(candidate.content, 'parts') and candidate.content.parts):
+                        for part in candidate.content.parts:
+                            if hasattr(part, 'text') and part.text:
+                                text = part.text.strip().lower()
+                                break
+                    if text:
+                        break
+            
+            if not text:
+                return "relevant"  # Default fallback
+            
+            classification = text
             
             # Validate
             valid_classes = ["relevant", "irrelevant_statement", "inappropriate_query", "harmful_query"]

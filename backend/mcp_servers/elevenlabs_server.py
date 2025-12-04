@@ -29,14 +29,14 @@ class ElevenLabsClient:
             "use_speaker_boost": True
         }
         
-        # Default voice ID (Rachel voice - can be overridden)
-        self.default_voice_id = "21m00Tcm4TlvDq8ikWAM"
+        # Default voice ID (Yoru Majo witch voice)
+        self.default_voice_id = "yqS3AJMOCQ0Oeli8W0Gd"
     
     async def generate_tts(
         self,
         text: str,
         voice_id: Optional[str] = None,
-        model_id: str = "eleven_turbo_v2",
+        model_id: str = "eleven_v3",
         speed: float = 1.0
     ) -> Dict:
         """Generate TTS audio from text"""
@@ -120,7 +120,7 @@ class ElevenLabsClient:
         return {
             "voice_id": voice_id,
             "voice_settings": self.voice_settings,
-            "default_model": "eleven_turbo_v2",
+            "default_model": "eleven_v3",
             "api_configured": bool(self.api_key)
         }
     
@@ -212,8 +212,8 @@ async def list_tools() -> list[Tool]:
                     },
                     "model_id": {
                         "type": "string",
-                        "enum": ["eleven_turbo_v2", "eleven_multilingual_v2", "eleven_monolingual_v1"],
-                        "default": "eleven_turbo_v2",
+                        "enum": ["eleven_v3", "eleven_turbo_v2", "eleven_multilingual_v2", "eleven_monolingual_v1"],
+                        "default": "eleven_v3",
                         "description": "ElevenLabs model to use"
                     },
                     "speed": {
