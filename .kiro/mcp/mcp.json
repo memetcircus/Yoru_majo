@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "yoru-majo-qrng": {
+      "command": "python",
+      "args": ["-m", "backend.mcp_servers.qrng_server"],
+      "env": {
+        "PYTHONPATH": "."
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_quantum_random",
+        "get_quantum_batch",
+        "get_cache_status"
+      ]
+    }
+  }
+}
