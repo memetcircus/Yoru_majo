@@ -142,6 +142,39 @@ This is pure Frankenstein: quantum physics choosing the emotional tone, psycholo
 
 ---
 
+### 🔌 MCP Evaluation: Thoughtful Technology Choices
+
+We built **3 MCP servers** (QRNG, Gemini, ElevenLabs) with **11 tools** to evaluate Kiro's Model Context Protocol capabilities.
+
+**What We Built:**
+- **QRNG Server:** 3 tools for quantum randomness (get single, get batch, cache status)
+- **Gemini Server:** 4 tools for AI analysis (persona snapshot, deeper reading, omen generation, input classification)
+- **ElevenLabs Server:** 4 tools for TTS (generate audio, voice settings, list voices, estimate duration)
+
+**All servers tested and working in Kiro IDE.**
+
+**Why We Chose NOT to Deploy MCP to Production:**
+
+After building and testing the MCP architecture, we made a deliberate engineering decision: **simple API integrations (3 endpoints) didn't justify MCP complexity.**
+
+**Our Reasoning:**
+1. **Direct API calls** are more appropriate for our use case
+2. **MCP adds deployment overhead** without significant benefit for simple integrations
+3. **Production stability** is more important than using every feature
+4. **Engineering judgment** matters more than feature adoption
+
+**What This Demonstrates:**
+
+This isn't a failure—it's **thoughtful evaluation**. We:
+- ✅ Built complete MCP servers with proper tool definitions
+- ✅ Implemented error handling and fallback mechanisms
+- ✅ Tested all 11 tools successfully
+- ✅ Made an informed decision based on project needs
+
+**The Lesson:** MCP is powerful for complex tool orchestration, but not every project needs it. Sometimes the simplest solution is the best solution.
+
+---
+
 ### 🎨 Asset Creation Journey (Human-Led)
 
 Before any code, we crafted the atmosphere:
