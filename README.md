@@ -58,7 +58,7 @@ Result: Hybrid audio system (fast + high quality)
 
 ```
 Yoru_majo/
-├── .kiro/
+├── .kiro/                              # Kiro development artifacts
 │   ├── specs/                          # 4 comprehensive JSON specs (1,500+ lines)
 │   │   ├── yorumajo_game_core_spec.json
 │   │   ├── yorumajo_interpretation_omen_spec.json
@@ -71,40 +71,100 @@ Yoru_majo/
 │   │   ├── round_logic_hook.json
 │   │   ├── session_state_hook.json
 │   │   └── tts_hook.json
-│   └── steering/                       # Behavior guidelines
-│       ├── yorumajo_steering_docs.md   # 450+ lines
-│       └── devpost_submission_guide.md
+│   ├── steering/                       # Steering docs + plans (1,500+ lines)
+│   │   ├── yorumajo_steering_docs.md   # 870+ lines - project bible
+│   │   ├── mcp_integration_plan.md     # MCP implementation strategy
+│   │   ├── devpost_submission_guide.md # Submission guidelines
+│   │   └── video_demo_script.md        # Video structure
+│   ├── settings/                       # Workspace configuration
+│   │   └── mcp.json                    # MCP workspace config
+│   └── mcp/                            # MCP server configs
+│       └── mcp.json                    # MCP server definitions
 │
-├── backend/                            # Python FastAPI backend
+├── backend/                            # Python FastAPI backend (~2,500 lines)
+│   ├── mcp_servers/                    # MCP server implementations
+│   │   ├── qrng_server.py              # QRNG MCP server (3 tools)
+│   │   ├── gemini_server.py            # Gemini MCP server (4 tools)
+│   │   └── elevenlabs_server.py        # ElevenLabs MCP server (4 tools)
 │   ├── models/                         # Data models
+│   │   ├── events.py                   # Event types
+│   │   └── session_state.py            # Session state
 │   ├── logic/                          # Game logic, scoring, analysis
+│   │   ├── scoring.py                  # 8-vector scoring system
+│   │   ├── profile_builder.py          # Shadow profile construction
+│   │   ├── omen_generator.py           # QRNG + LLM omen pipeline
+│   │   └── omen_classifier.py          # 4-class input classification
 │   ├── hooks/                          # External service clients
-│   │   └── clients.py                  # Gemini, ElevenLabs, QRNG
+│   │   └── clients.py                  # Gemini, ElevenLabs, QRNG clients
 │   ├── main.py                         # FastAPI application
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   └── deploy.sh
+│   ├── requirements.txt                # Python dependencies
+│   ├── Dockerfile                      # Container definition
+│   ├── deploy.sh                       # Cloud Run deployment script
+│   ├── test_*.py                       # MCP server tests
+│   └── docs/                           # Backend documentation
+│       ├── ARCHITECTURE.md
+│       ├── API_REFERENCE.md
+│       └── DEPLOYMENT_GUIDE.md
 │
-├── frontend/                           # React + TypeScript frontend
+├── frontend/                           # React + TypeScript frontend (~4,000 lines)
 │   ├── src/
 │   │   ├── components/                 # UI components
 │   │   │   ├── screens/                # 8 screen components
+│   │   │   │   ├── SplashScreen.tsx
+│   │   │   │   ├── MirrorRoundScreen.tsx
+│   │   │   │   ├── InterpretationScreen.tsx
+│   │   │   │   ├── FinalOmenScreen.tsx
+│   │   │   │   └── ...
 │   │   │   ├── effects/                # Visual effects
-│   │   │   └── ...
-│   │   ├── services/                   # Audio, TTS, API services
+│   │   │   │   ├── MirrorCracks.tsx
+│   │   │   │   ├── FlashEffect.tsx
+│   │   │   │   └── SparkTrail.tsx
+│   │   │   ├── Card.tsx                # Card component
+│   │   │   ├── Scorecard.tsx           # Factor visualization
+│   │   │   └── PersonaSnapshot.tsx     # Persona display
+│   │   ├── services/                   # Services
+│   │   │   ├── audio.service.ts        # Audio management
+│   │   │   ├── tts.service.ts          # ElevenLabs TTS
+│   │   │   ├── api.service.ts          # Backend API
+│   │   │   └── classification.service.ts # Input classification
 │   │   ├── stores/                     # Zustand state management
+│   │   │   ├── sessionStore.ts         # Game session state
+│   │   │   ├── audioStore.ts           # Audio state
+│   │   │   └── uiStore.ts              # UI state
 │   │   ├── hooks/                      # Custom React hooks
+│   │   │   ├── useInterpretationAudio.ts
+│   │   │   ├── useAnalysisTrigger.ts
+│   │   │   └── useFakeJitter.ts
 │   │   └── types/                      # TypeScript definitions
+│   │       ├── session.types.ts
+│   │       ├── audio.types.ts
+│   │       └── api.types.ts
 │   ├── public/
 │   │   └── assets/
 │   │       ├── cards/                  # 48 Szondi-inspired cards
 │   │       ├── audio/                  # Voice files, SFX, BGM
+│   │       │   ├── voice/              # Witch voice clips
+│   │       │   ├── sfx/                # Sound effects
+│   │       │   └── bgm/                # Background music
 │   │       ├── img/                    # Backgrounds, witch silhouettes
 │   │       └── fonts/                  # Rock Salt, Cinzel
 │   ├── docs/                           # Technical documentation
+│   │   ├── AUDIO_SYSTEM.md
+│   │   └── API_INTEGRATION.md
 │   └── firebase.json                   # Firebase Hosting config
 │
+├── devpost_answers/                    # Hackathon Q&A
+│   ├── 01_how_kiro_was_used.md
+│   ├── 02_vibe_coding.md
+│   ├── 03_agent_hooks.md
+│   ├── 04_spec_driven_development.md
+│   ├── 05_steering_docs.md
+│   └── 06_mcp.md
+│
 ├── DEVPOST.md                          # Hackathon submission writeup
+├── DEVTO_BLOG.md                       # Dev.to blog post
+├── DEVELOPMENT_JOURNEY.md              # Development chronicle
+├── PROJECT_COMPLETE.md                 # Project completion summary
 └── README.md                           # This file
 ```
 
@@ -186,7 +246,7 @@ Yoru_majo/
 
 ### Steering Docs
 
-**450-line steering document** taught Kiro our voice:
+**870-line steering document** taught Kiro our voice:
 
 ```markdown
 ## 4. Voices and Roles
@@ -196,9 +256,22 @@ Yoru_majo/
 
 BAD: "You project an air of deep-seated purpose"
 GOOD: "You move with purpose. Something drives you forward."
+
+### 4.2 The Scribe / Analyst – Text Persona
+- Calm, precise, slightly dark and eerie
+- NOT clinical, NOT horror-clown
+
+### 4.3 System / UI – Neutral Voice
+- Button labels, tooltips, loading states
+- Never roleplays as witch or scribe
 ```
 
 **Impact:** Kiro maintained 3 distinct personas (Witch, Scribe, System) across dozens of sessions without breaking character.
+
+**Additional Steering:**
+- `mcp_integration_plan.md` (400+ lines) - MCP evaluation strategy
+- `devpost_submission_guide.md` (150+ lines) - Submission guidelines
+- `video_demo_script.md` (100+ lines) - Video structure
 
 ### Agent Hooks
 
@@ -295,27 +368,43 @@ firebase deploy --only hosting
 
 ## Documentation
 
-### Specs
-- `.kiro/specs/yorumajo_game_core_spec.json` - Game logic, scoring
-- `.kiro/specs/yorumajo_interpretation_omen_spec.json` - Analysis, prompts
-- `.kiro/specs/yorumajo_mirror_ui_spec.json` - UI flow, effects
-- `.kiro/specs/yorumajo_audio_pipeline_spec.json` - Voice routing
+### Specs (`.kiro/specs/`) - 1,500+ lines
+- `yorumajo_game_core_spec.json` (350+ lines) - Game logic, 48 cards, scoring algorithms
+- `yorumajo_interpretation_omen_spec.json` (400+ lines) - AI analysis, QRNG integration, prompts
+- `yorumajo_mirror_ui_spec.json` (280+ lines) - UI flow, screen transitions, visual effects
+- `yorumajo_audio_pipeline_spec.json` (200+ lines) - Voice routing, TTS integration
 
-### Steering
-- `.kiro/steering/yorumajo_steering_docs.md` - Behavior guidelines
-- `.kiro/steering/devpost_submission_guide.md` - Hackathon submission guide
+### Steering (`.kiro/steering/`) - 1,500+ lines
+- `yorumajo_steering_docs.md` (870+ lines) - Project bible, 3 personas, safety rules
+- `mcp_integration_plan.md` (400+ lines) - MCP implementation strategy and results
+- `devpost_submission_guide.md` (150+ lines) - Hackathon submission guidelines
+- `video_demo_script.md` (100+ lines) - Video demo structure
 
-### Technical Docs
-- `backend/ARCHITECTURE.md` - Backend architecture
-- `backend/API_REFERENCE.md` - API endpoints
-- `backend/DEPLOYMENT_GUIDE.md` - Deployment instructions
-- `frontend/docs/AUDIO_SYSTEM.md` - Audio architecture
-- `frontend/docs/API_INTEGRATION.md` - Frontend-backend integration
+### Hooks (`.kiro/hooks/`) - 6 architectural contracts
+- `analysis_hook.json` - Gemini LLM integration contract
+- `omen_hook.json` - QRNG + LLM pipeline contract
+- `qrng_hook.json` - Quantum caching contract
+- `tts_hook.json` - ElevenLabs integration contract
+- `round_logic_hook.json` - Card validation contract
+- `session_state_hook.json` - State management contract
 
-### Project Docs
+### Backend Docs
+- `backend/ARCHITECTURE.md` - Backend architecture overview
+- `backend/API_REFERENCE.md` - API endpoints documentation
+- `backend/DEPLOYMENT_GUIDE.md` - Cloud Run deployment instructions
+- `backend/IMPLEMENTATION_NOTES.md` - Implementation details
+
+### Frontend Docs
+- `frontend/docs/AUDIO_SYSTEM.md` - Audio architecture and Howler.js integration
+- `frontend/docs/API_INTEGRATION.md` - Frontend-backend integration patterns
+- `frontend/DEPLOYMENT.md` - Firebase Hosting deployment
+
+### Hackathon Docs
 - `DEVPOST.md` - Hackathon submission writeup
+- `DEVTO_BLOG.md` - Dev.to blog post
+- `DEVELOPMENT_JOURNEY.md` - Development chronicle with Kiro
 - `PROJECT_COMPLETE.md` - Project completion summary
-- `FINAL_STATUS.md` - Final status report
+- `devpost_answers/` - Detailed answers to hackathon questions (6 files)
 
 ---
 
