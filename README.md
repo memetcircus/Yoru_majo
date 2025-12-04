@@ -388,6 +388,16 @@ firebase deploy --only hosting
 - `round_logic_hook.json` - Card validation contract
 - `session_state_hook.json` - State management contract
 
+### MCP (`.kiro/mcp/`, `.kiro/settings/`) - 3 servers, 11 tools
+- `.kiro/mcp/mcp.json` - MCP server definitions (workspace config)
+- `.kiro/settings/mcp.json` - MCP workspace template
+- `backend/mcp_servers/qrng_server.py` - QRNG MCP server (3 tools)
+- `backend/mcp_servers/gemini_server.py` - Gemini MCP server (4 tools)
+- `backend/mcp_servers/elevenlabs_server.py` - ElevenLabs MCP server (4 tools)
+- `backend/test_*_mcp.py` - MCP server test scripts
+
+**Note:** MCP servers used for development/testing in Kiro IDE only. Production uses direct API calls.
+
 ### Backend Docs
 - `backend/ARCHITECTURE.md` - Backend architecture overview
 - `backend/API_REFERENCE.md` - API endpoints documentation
