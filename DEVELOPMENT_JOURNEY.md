@@ -419,11 +419,49 @@ firebase deploy --only hosting
 Yoru_majo/
 ├── .kiro/                              # Kiro development artifacts
 │   ├── specs/                          # 4 comprehensive specs (1,500+ lines)
+│   │   ├── yorumajo_game_core_spec.json
+│   │   ├── yorumajo_interpretation_omen_spec.json
+│   │   ├── yorumajo_mirror_ui_spec.json
+│   │   └── yorumajo_audio_pipeline_spec.json
 │   ├── hooks/                          # 6 architectural hooks
-│   └── steering/                       # 450+ line steering doc
+│   │   ├── analysis_hook.json
+│   │   ├── omen_hook.json
+│   │   ├── qrng_hook.json
+│   │   ├── tts_hook.json
+│   │   ├── round_logic_hook.json
+│   │   └── session_state_hook.json
+│   ├── steering/                       # Steering docs + plans
+│   │   ├── yorumajo_steering_docs.md (870+ lines)
+│   │   ├── mcp_integration_plan.md
+│   │   ├── devpost_submission_guide.md
+│   │   └── video_demo_script.md
+│   └── settings/                       # MCP configuration
+│       └── mcp.json                    # Workspace MCP config
 ├── backend/                            # Python FastAPI (~2,500 lines)
+│   ├── mcp_servers/                    # MCP server implementations
+│   │   ├── qrng_server.py              # QRNG MCP server (3 tools)
+│   │   ├── gemini_server.py            # Gemini MCP server (4 tools)
+│   │   └── elevenlabs_server.py        # ElevenLabs MCP server (4 tools)
+│   ├── hooks/                          # API clients
+│   ├── logic/                          # Core game logic
+│   ├── models/                         # Data models
+│   └── main.py                         # FastAPI app
 ├── frontend/                           # React + TypeScript (~4,000 lines)
+│   ├── src/
+│   │   ├── components/                 # UI components
+│   │   ├── services/                   # API services
+│   │   ├── stores/                     # State management
+│   │   └── types/                      # TypeScript types
+│   └── public/assets/                  # Cards, audio, fonts
+├── devpost_answers/                    # Hackathon Q&A
+│   ├── 01_how_kiro_was_used.md
+│   ├── 02_vibe_coding.md
+│   ├── 03_agent_hooks.md
+│   ├── 04_spec_driven_development.md
+│   ├── 05_steering_docs.md
+│   └── 06_mcp.md
 ├── DEVPOST.md                          # Hackathon submission
+├── DEVTO_BLOG.md                       # Dev.to blog post
 ├── DEVELOPMENT_JOURNEY.md              # This file
 └── PROJECT_COMPLETE.md                 # Final summary
 ```
@@ -432,22 +470,30 @@ Yoru_majo/
 
 ## Evidence of Kiro Usage
 
-### Specs (`.kiro/specs/`)
-- `yorumajo_game_core_spec.json` (350+ lines)
-- `yorumajo_interpretation_omen_spec.json` (400+ lines)
-- `yorumajo_mirror_ui_spec.json` (280+ lines)
-- `yorumajo_audio_pipeline_spec.json` (200+ lines)
+### Specs (`.kiro/specs/`) - 1,500+ lines
+- `yorumajo_game_core_spec.json` (350+ lines) - Game mechanics, 48 cards, scoring
+- `yorumajo_interpretation_omen_spec.json` (400+ lines) - AI analysis, QRNG integration
+- `yorumajo_mirror_ui_spec.json` (280+ lines) - UI flow, visual effects
+- `yorumajo_audio_pipeline_spec.json` (200+ lines) - Audio routing, TTS
 
-### Hooks (`.kiro/hooks/`)
-- `analysis_hook.json` - Gemini LLM integration
-- `omen_hook.json` - QRNG + LLM pipeline
-- `qrng_hook.json` - Quantum caching
-- `tts_hook.json` - ElevenLabs integration
-- `round_logic_hook.json` - Card validation
-- `session_state_hook.json` - State management
+### Hooks (`.kiro/hooks/`) - 6 architectural contracts
+- `analysis_hook.json` - Gemini LLM integration contract
+- `omen_hook.json` - QRNG + LLM pipeline contract
+- `qrng_hook.json` - Quantum caching contract
+- `tts_hook.json` - ElevenLabs integration contract
+- `round_logic_hook.json` - Card validation contract
+- `session_state_hook.json` - State management contract
 
-### Steering (`.kiro/steering/`)
-- `yorumajo_steering_docs.md` (450+ lines)
+### Steering (`.kiro/steering/`) - 1,500+ lines
+- `yorumajo_steering_docs.md` (870+ lines) - Project bible, 3 personas, safety rules
+- `mcp_integration_plan.md` (400+ lines) - MCP implementation strategy
+- `devpost_submission_guide.md` (150+ lines) - Submission guidelines
+- `video_demo_script.md` (100+ lines) - Video structure
+
+### MCP Servers (`backend/mcp_servers/`) - 3 servers, 11 tools
+- `qrng_server.py` - Quantum randomness (get single, get batch, cache status)
+- `gemini_server.py` - AI analysis (persona, reading, omen, classification)
+- `elevenlabs_server.py` - TTS (generate audio, voice settings, list voices, estimate duration)
 - `devpost_submission_guide.md` (submission guidelines)
 
 ### Documentation (15+ files)

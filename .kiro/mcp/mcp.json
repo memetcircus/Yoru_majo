@@ -12,6 +12,36 @@
         "get_quantum_batch",
         "get_cache_status"
       ]
+    },
+    "yoru-majo-gemini": {
+      "command": "python",
+      "args": ["-m", "backend.mcp_servers.gemini_server"],
+      "env": {
+        "PYTHONPATH": ".",
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "generate_persona_snapshot",
+        "generate_deeper_reading",
+        "generate_omen",
+        "classify_user_input"
+      ]
+    },
+    "yoru-majo-elevenlabs": {
+      "command": "python",
+      "args": ["-m", "backend.mcp_servers.elevenlabs_server"],
+      "env": {
+        "PYTHONPATH": ".",
+        "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "generate_tts",
+        "get_voice_settings",
+        "list_available_voices",
+        "estimate_duration"
+      ]
     }
   }
 }
