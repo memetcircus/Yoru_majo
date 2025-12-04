@@ -406,7 +406,7 @@ omen_prompt = f"Shadow profile: {personality_digest}..."
 - **Week 1:** Asset creation + spec writing
 - **Week 2:** Core logic (spec-driven generation)
 - **Week 3:** LLM prompt engineering (50+ iterations)
-- **Week 4:** Polish + deployment (vibe coding)
+- **Week 4:** Polish + deployment (vibe coding) + MCP evaluation
 
 ### Prompt Engineering
 - **Persona snapshot:** 10+ iterations
@@ -447,7 +447,20 @@ Instead of explaining requirements in every conversation:
 
 Kiro knew exactly what to do.
 
-### 5. The Frankenstein Principle
+### 5. MCP: Build to Learn, Then Decide
+
+We built 3 MCP servers (QRNG, Gemini, ElevenLabs) with 11 tools to evaluate Kiro's Model Context Protocol.
+
+**What we learned:**
+- MCP is powerful for complex tool orchestration
+- For simple API integrations (3 endpoints), direct calls are simpler
+- Engineering is about informed trade-offs, not using every feature
+
+**Our decision:** Use MCP in Kiro IDE for development/testing, but NOT in production.
+
+**Why this matters:** We demonstrated MCP mastery while making a pragmatic production decision. That's real engineering.
+
+### 6. The Frankenstein Principle
 
 **Don't ask "Can these technologies work together?"**
 

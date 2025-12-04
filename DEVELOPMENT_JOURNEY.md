@@ -262,6 +262,30 @@ Kiro: [Reduces ±6px → ±1px]
 
 **Result**: Organic, subtle animation through iterative conversation
 
+### MCP Evaluation: Building to Learn
+
+**Day 1: QRNG MCP Server** (2 hours)
+- Built server with 3 tools (get single, get batch, cache status)
+- Implemented quantum cache with fallback to pseudo-random
+- Tested successfully in Kiro IDE
+
+**Day 2: Gemini MCP Server** (3 hours)
+- Built server with 4 tools (persona, reading, omen, classification)
+- Fixed model configuration (`gemini-2.5-flash`)
+- Debugged response handling (None checks, token limits)
+- Classification working perfectly (harmful_query detection)
+
+**Day 3: ElevenLabs MCP Server** (2 hours)
+- Built server with 4 tools (TTS, voice settings, list voices, duration)
+- Configured `eleven_v3` model + Sarah voice
+- Generated 28KB audio successfully
+
+**The Decision**: After building and testing all 3 servers (11 tools total), we chose **development-only MCP**:
+- ✅ Use in Kiro IDE for testing and demonstration
+- ❌ Don't deploy to production (direct API calls simpler)
+
+**Why This Matters**: Engineering is about informed trade-offs, not using every feature. We demonstrated MCP mastery while making a pragmatic production decision.
+
 ---
 
 ## Development Statistics

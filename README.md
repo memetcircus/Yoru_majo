@@ -131,6 +131,7 @@ Yoru_majo/
 
 ### Development
 - **IDE:** Kiro (spec-driven development, steering docs, agent hooks)
+- **MCP:** 3 servers built for development/testing (QRNG, Gemini, ElevenLabs)
 - **Version Control:** Git + GitHub
 
 ---
