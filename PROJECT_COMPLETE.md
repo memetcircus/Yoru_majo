@@ -77,10 +77,11 @@ A horror-themed psychological ritual game combining:
 - Generated 80% of backend code from specs
 
 ### Steering Docs
-- 450-line behavior guideline
+- 870-line main behavior guideline
 - 3 distinct personas (Witch, Scribe, System)
 - Safety guardrails with exact response behaviors
 - Concrete examples for voice consistency
+- Additional steering: MCP plan (400+ lines), submission guide (150+ lines), video script (100+ lines)
 
 ### Vibe Coding
 - 100+ UI/UX micro-adjustments
@@ -99,8 +100,9 @@ A horror-themed psychological ritual game combining:
 ### Code
 - **Backend**: ~2,500 lines (Python)
 - **Frontend**: ~4,000 lines (TypeScript + React)
-- **Specs**: ~1,500 lines (JSON + Markdown)
-- **Total**: ~8,000 lines
+- **MCP Servers**: ~800 lines (3 servers, 11 tools)
+- **Specs + Steering**: ~3,000 lines (JSON + Markdown)
+- **Total**: ~10,300 lines
 
 ### Documentation
 - **15+ markdown files**
@@ -164,7 +166,10 @@ Deployed to: Firebase Hosting
 - `.kiro/specs/yorumajo_audio_pipeline_spec.json` - Audio
 
 ### Steering
-- `.kiro/steering/yorumajo_steering_docs.md` - Behavior guidelines
+- `.kiro/steering/yorumajo_steering_docs.md` - Behavior guidelines (870+ lines)
+- `.kiro/steering/mcp_integration_plan.md` - MCP implementation strategy (400+ lines)
+- `.kiro/steering/devpost_submission_guide.md` - Submission guidelines (150+ lines)
+- `.kiro/steering/video_demo_script.md` - Video structure (100+ lines)
 
 ### Backend
 - `backend/main.py` - FastAPI application
@@ -252,11 +257,12 @@ npm test
 3. Set up monitoring before launch
 4. Create more reusable components
 
-### Why We Didn't Use MCP
-- Simple API integrations (3 services)
-- Direct calls were cleaner
-- MCP would add unnecessary complexity
-- Focused on specs + steering instead
+### MCP Evaluation: Built to Learn
+- **Built 3 MCP servers** (QRNG, Gemini, ElevenLabs)
+- **11 tools implemented** and tested successfully
+- **Development-only usage** - MCP in Kiro IDE for testing
+- **Production decision** - Direct API calls for simplicity
+- **Demonstrates** thoughtful evaluation vs blind feature adoption
 
 ---
 
@@ -322,7 +328,7 @@ The result is a complete, polished, production-ready application built in 4 week
 **Quality**: Production-ready  
 **Experience**: Atmospheric and engaging  
 
-**Built with Kiro for Kiroween 2024** 🎃
+**Built with Kiro for Kiroween 2025** 🎃
 
 ---
 
