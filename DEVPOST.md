@@ -796,24 +796,7 @@ Kiro: [Reduces from ±6px to ±1px]
 
 ---
 
-### MCP: Evaluated but Not Implemented
 
-**Our Decision:** We created MCP descriptor files but chose NOT to implement them.
-
-**Why?**
-- Simple API integrations (3 endpoints: Gemini, ElevenLabs, QRNG)
-- Direct implementation: 20 lines of code
-- MCP setup: 100+ lines + server management
-- Not worth the overhead for our use case
-
-**When MCP Would Help:**
-- 10+ external services requiring orchestration
-- Complex API workflows needing debugging
-- Development tooling requiring Kiro interaction
-
-**For Yoru Majo:** Direct implementation was the right choice.
-
----
 
 ## 📊 Results: By The Numbers
 
