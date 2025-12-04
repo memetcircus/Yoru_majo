@@ -29,8 +29,8 @@ class ElevenLabsClient:
             "use_speaker_boost": True
         }
         
-        # Default voice ID (Yoru Majo witch voice)
-        self.default_voice_id = "yqS3AJMOCQ0Oeli8W0Gd"
+        # Default voice ID (Sarah voice - available in this account)
+        self.default_voice_id = "EXAVITQu4vr4xnSDxMaL"
     
     async def generate_tts(
         self,
