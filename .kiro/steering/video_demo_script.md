@@ -81,14 +81,17 @@ From official rules:
 
 ### 2:25-2:48 - Kiro Development (23 seconds) ✅ DONE
 **Voiceover:**
-> "So how did we build this? With Kiro. Spec-driven development—four specs defining the ritual. Six hooks stitching the pieces together. A steering doc teaching Kiro three personas—witch, scribe, and system. Kiro wrote the entire backend, built the haunting UI, made it responsive, refined every prompt. We built a classification system—teaching the witch when to speak. Deployed everything with Kiro CLI—backend and frontend, live in production. Nineteen-forties psychology, twenty-twenty-five AI, quantum physics—all woven together by Kiro."
+> "So how did we build this? With Kiro. Spec-driven development—four specs defining the ritual. Six hooks stitching the pieces together. Three MCP servers with eleven tools—built to evaluate, used to learn. A steering doc teaching Kiro three personas—witch, scribe, and system. Kiro wrote the entire backend, built the haunting UI, made it responsive, refined every prompt. We built a classification system—teaching the witch when to speak. Deployed everything using Kiro—backend and frontend, live in production. Nineteen-forties psychology, twenty-twenty-five AI, quantum physics—all woven together by Kiro."
 
 **Screen:**
 - Quick cuts (2-3s each):
   - `.kiro/specs/` folder (4 files visible)
+  - `.kiro/mcp/` folder (3 MCP servers visible)
   - Steering doc open in editor
+  - MCP server code (qrng_server.py, gemini_server.py)
   - Code editor showing LLM prompts
-  - Terminal showing Kiro CLI deployment
+  - Terminal showing deployment (deploy.sh running)
+  - Quick overlay: "Kiro-Generated Scripts" (1s)
   - Backend code (FastAPI)
   - Frontend UI components
 - Tech stack overlays appearing (2s each):

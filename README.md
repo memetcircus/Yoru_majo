@@ -311,10 +311,13 @@ Result → Quantum-seeded fortune
 
 - **Backend:** ~2,500 lines (80% generated from specs)
 - **Frontend:** ~4,000 lines (structural code + polish)
+- **MCP Servers:** ~800 lines (3 servers, 11 tools)
 - **Specs + Steering:** ~1,500 lines
-- **Total:** ~8,000 lines
+- **Total:** ~8,800 lines
 
 **Most Impressive:** `backend/logic/scoring.py` (180 lines) implementing weighted scoring, surface/shadow calculations, and tension metrics—generated in one shot.
+
+**MCP Achievement:** 3 complete MCP servers with proper tool definitions, error handling, and testing—all built for development evaluation.
 
 ---
 

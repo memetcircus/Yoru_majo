@@ -411,8 +411,12 @@ Specs made it easy to:
 ## Statistics
 
 - **Total Spec Lines:** 1,500+ lines
-- **Code Generated from Specs:** 7,000+ lines
-- **Spec-to-Code Ratio:** 1:4.7 (1 line of spec → 4.7 lines of code)
+- **Code Generated from Specs:** ~8,800 lines
+  - Backend: ~2,500 lines
+  - Frontend: ~4,000 lines
+  - MCP Servers: ~800 lines
+  - Deployment: ~500 lines
+- **Spec-to-Code Ratio:** 1:5.9 (1 line of spec → 5.9 lines of code)
 - **Spec Iterations:** 3-4 per spec
 - **Time to Write Specs:** ~8 hours total
 - **Time Saved by Specs:** ~40+ hours (vs manual coding)

@@ -28,3 +28,6 @@ node_modules/
 
 # DO NOT IGNORE .kiro/ - Required for Kiroween 2025 submission
 # .kiro/
+
+# Social media posts (local only, not for public repo)
+SOCIAL_MEDIA_POSTS.md
