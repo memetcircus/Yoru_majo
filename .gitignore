@@ -41,3 +41,4 @@ backend/test_all_mcp.sh
 backend/test_mcp_startup.sh
 backend/test_mcp_stdio.py
 test_gemini_api.sh
+test_backend_flow.sh
