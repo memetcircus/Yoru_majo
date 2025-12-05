@@ -29,5 +29,9 @@ node_modules/
 # DO NOT IGNORE .kiro/ - Required for Kiroween 2025 submission
 # .kiro/
 
-# Social media posts (local only, not for public repo)
+# Hackathon submission materials (local only, not for public repo)
 SOCIAL_MEDIA_POSTS.md
+DEVPOST.md
+DEVTO_BLOG.md
+devpost_answers/
+.kiro/steering/video_demo_script.md
