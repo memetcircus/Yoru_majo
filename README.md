@@ -5,6 +5,12 @@
 
 **Categories:** Frankenstein (Primary) | Costume Contest (Bonus)
 
+**📅 Submission Details:**
+- **Development Period:** November 22 - December 5, 2025 (4 weeks)
+- **Submission Date:** December 5, 2025
+- **Git Tag:** `v1.0-kiroween2025`
+- **Commit History:** See [commit log](https://github.com/memetcircus/Yoru_majo/commits/main) for complete development timeline
+
 ---
 
 ## Overview
