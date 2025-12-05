@@ -98,7 +98,10 @@ Yoru_majo/
 │   ├── requirements.txt                # Python dependencies
 │   ├── Dockerfile                      # Container definition
 │   ├── deploy.sh                       # Cloud Run deployment script
-│   ├── test_*.py                       # MCP server tests
+│   ├── test_api.py                     # API endpoint tests
+│   ├── test_gemini.py                  # Gemini integration tests
+│   ├── test_*_mcp.py                   # MCP server tests (3 files)
+│   ├── verify_setup.py                 # Setup verification script
 │   └── docs/                           # Backend documentation
 │       ├── ARCHITECTURE.md
 │       ├── API_REFERENCE.md
@@ -387,7 +390,9 @@ firebase deploy --only hosting
 - `backend/mcp_servers/qrng_server.py` - QRNG MCP server (3 tools)
 - `backend/mcp_servers/gemini_server.py` - Gemini MCP server (4 tools)
 - `backend/mcp_servers/elevenlabs_server.py` - ElevenLabs MCP server (4 tools)
-- `backend/test_*_mcp.py` - MCP server test scripts
+- `backend/test_qrng_mcp.py` - QRNG server tests
+- `backend/test_gemini_mcp.py` - Gemini server tests
+- `backend/test_elevenlabs_mcp.py` - ElevenLabs server tests
 
 **Note:** MCP servers used for development/testing in Kiro IDE only. Production uses direct API calls.
 
