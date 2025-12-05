@@ -1,6 +1,6 @@
 # Yoru Majo - Haunted Mirror Ritual
 
-> **🎃 Kiroween 2025 Hackathon Submission**  
+> **🎃 Kiroween Hackathon Submission**  
 > Stitching together 1940s psychology, quantum physics, and 2025 AI into a haunted mirror experience.
 
 **Categories:** Frankenstein (Primary) | Costume Contest (Bonus)
