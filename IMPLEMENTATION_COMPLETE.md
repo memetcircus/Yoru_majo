@@ -153,11 +153,10 @@ python test_api.py
 # Test Gemini integration
 python test_gemini.py
 
-# Test QRNG integration
+# Test MCP servers individually
 python test_qrng_mcp.py
-
-# Test all MCP servers
-bash test_all_mcp.sh
+python test_gemini_mcp.py
+python test_elevenlabs_mcp.py
 ```
 
 ### MCP Server Tests
@@ -199,11 +198,9 @@ firebase deploy --only hosting
 - `yorumajo_mirror_ui_spec.json` (280+ lines)
 - `yorumajo_audio_pipeline_spec.json` (200+ lines)
 
-### Steering (1,500+ lines)
+### Steering (1,270+ lines)
 - `yorumajo_steering_docs.md` (870+ lines)
 - `mcp_integration_plan.md` (400+ lines)
-- `devpost_submission_guide.md` (150+ lines)
-- `video_demo_script.md` (100+ lines)
 
 ### Hooks (6 contracts)
 - `analysis_hook.json`, `omen_hook.json`, `qrng_hook.json`

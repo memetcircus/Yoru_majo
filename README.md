@@ -263,8 +263,6 @@ GOOD: "You move with purpose. Something drives you forward."
 
 **Additional Steering:**
 - `mcp_integration_plan.md` (400+ lines) - MCP evaluation strategy
-- `devpost_submission_guide.md` (150+ lines) - Submission guidelines
-- `video_demo_script.md` (100+ lines) - Video structure
 
 ### Agent Hooks
 
@@ -370,11 +368,9 @@ firebase deploy --only hosting
 - `yorumajo_mirror_ui_spec.json` (280+ lines) - UI flow, screen transitions, visual effects
 - `yorumajo_audio_pipeline_spec.json` (200+ lines) - Voice routing, TTS integration
 
-### Steering (`.kiro/steering/`) - 1,500+ lines
+### Steering (`.kiro/steering/`) - 1,270+ lines
 - `yorumajo_steering_docs.md` (870+ lines) - Project bible, 3 personas, safety rules
 - `mcp_integration_plan.md` (400+ lines) - MCP implementation strategy and results
-- `devpost_submission_guide.md` (150+ lines) - Hackathon submission guidelines
-- `video_demo_script.md` (100+ lines) - Video demo structure
 
 ### Hooks (`.kiro/hooks/`) - 6 architectural contracts
 - `analysis_hook.json` - Gemini LLM integration contract
@@ -407,12 +403,11 @@ firebase deploy --only hosting
 - `frontend/docs/API_INTEGRATION.md` - Frontend-backend integration patterns
 - `frontend/DEPLOYMENT.md` - Firebase Hosting deployment
 
-### Hackathon Docs
-- `DEVPOST.md` - Hackathon submission writeup
-- `DEVTO_BLOG.md` - Dev.to blog post
+### Project Documentation
 - `DEVELOPMENT_JOURNEY.md` - Development chronicle with Kiro
+- `IMPLEMENTATION_COMPLETE.md` - Implementation summary
 - `PROJECT_COMPLETE.md` - Project completion summary
-- `devpost_answers/` - Detailed answers to hackathon questions (6 files)
+- `ATTRIBUTIONS.md` - Credits and attributions
 
 ---
 

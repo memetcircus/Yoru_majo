@@ -168,9 +168,10 @@ Deployed to: Firebase Hosting
 
 ### Documentation
 - `README.md` - Project overview
-- `DEVPOST.md` - Kiro development journey (for hackathon)
-- `PROJECT_STATUS.md` - Current status
+- `DEVELOPMENT_JOURNEY.md` - Development chronicle with Kiro
+- `IMPLEMENTATION_COMPLETE.md` - Implementation summary
 - `PROJECT_COMPLETE.md` - This file
+- `ATTRIBUTIONS.md` - Credits and attributions
 - `backend/ARCHITECTURE.md` - System architecture
 - `backend/API_REFERENCE.md` - API documentation
 
@@ -183,8 +184,6 @@ Deployed to: Firebase Hosting
 ### Steering
 - `.kiro/steering/yorumajo_steering_docs.md` - Behavior guidelines (870+ lines)
 - `.kiro/steering/mcp_integration_plan.md` - MCP implementation strategy (400+ lines)
-- `.kiro/steering/devpost_submission_guide.md` - Submission guidelines (150+ lines)
-- `.kiro/steering/video_demo_script.md` - Video structure (100+ lines)
 
 ### Backend
 - `backend/main.py` - FastAPI application
