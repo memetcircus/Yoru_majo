@@ -461,9 +461,7 @@ Yoru_majo/
 │   │   └── session_state_hook.json
 │   ├── steering/                       # Steering docs + plans
 │   │   ├── yorumajo_steering_docs.md (870+ lines)
-│   │   ├── mcp_integration_plan.md (400+ lines)
-│   │   ├── devpost_submission_guide.md
-│   │   └── video_demo_script.md
+│   │   └── mcp_integration_plan.md (400+ lines)
 │   ├── mcp/                            # MCP server definitions
 │   │   └── mcp.json                    # MCP server configs
 │   └── settings/                       # Workspace configuration
@@ -484,17 +482,10 @@ Yoru_majo/
 │   │   ├── stores/                     # State management
 │   │   └── types/                      # TypeScript types
 │   └── public/assets/                  # Cards, audio, fonts
-├── devpost_answers/                    # Hackathon Q&A
-│   ├── 01_how_kiro_was_used.md
-│   ├── 02_vibe_coding.md
-│   ├── 03_agent_hooks.md
-│   ├── 04_spec_driven_development.md
-│   ├── 05_steering_docs.md
-│   └── 06_mcp.md
-├── DEVPOST.md                          # Hackathon submission
-├── DEVTO_BLOG.md                       # Dev.to blog post
 ├── DEVELOPMENT_JOURNEY.md              # This file
-└── PROJECT_COMPLETE.md                 # Final summary
+├── IMPLEMENTATION_COMPLETE.md          # Implementation summary
+├── PROJECT_COMPLETE.md                 # Final summary
+└── ATTRIBUTIONS.md                     # Credits and attributions
 ```
 
 ---
@@ -515,11 +506,9 @@ Yoru_majo/
 - `round_logic_hook.json` - Card validation contract
 - `session_state_hook.json` - State management contract
 
-### Steering (`.kiro/steering/`) - 1,500+ lines
+### Steering (`.kiro/steering/`) - 1,270+ lines
 - `yorumajo_steering_docs.md` (870+ lines) - Project bible, 3 personas, safety rules
 - `mcp_integration_plan.md` (400+ lines) - MCP implementation strategy
-- `devpost_submission_guide.md` (150+ lines) - Submission guidelines
-- `video_demo_script.md` (100+ lines) - Video structure
 
 ### MCP Infrastructure (`.kiro/mcp/`, `backend/mcp_servers/`) - ~800 lines
 **3 MCP Servers with 11 Tools:**

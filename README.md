@@ -73,9 +73,7 @@ Yoru_majo/
 │   │   └── tts_hook.json
 │   ├── steering/                       # Steering docs + plans (1,500+ lines)
 │   │   ├── yorumajo_steering_docs.md   # 870+ lines - project bible
-│   │   ├── mcp_integration_plan.md     # MCP implementation strategy
-│   │   ├── devpost_submission_guide.md # Submission guidelines
-│   │   └── video_demo_script.md        # Video structure
+│   │   └── mcp_integration_plan.md     # MCP implementation strategy
 │   ├── settings/                       # Workspace configuration
 │   │   └── mcp.json                    # MCP workspace config
 │   └── mcp/                            # MCP server configs
@@ -153,18 +151,10 @@ Yoru_majo/
 │   │   └── API_INTEGRATION.md
 │   └── firebase.json                   # Firebase Hosting config
 │
-├── devpost_answers/                    # Hackathon Q&A
-│   ├── 01_how_kiro_was_used.md
-│   ├── 02_vibe_coding.md
-│   ├── 03_agent_hooks.md
-│   ├── 04_spec_driven_development.md
-│   ├── 05_steering_docs.md
-│   └── 06_mcp.md
-│
-├── DEVPOST.md                          # Hackathon submission writeup
-├── DEVTO_BLOG.md                       # Dev.to blog post
 ├── DEVELOPMENT_JOURNEY.md              # Development chronicle
+├── IMPLEMENTATION_COMPLETE.md          # Implementation summary
 ├── PROJECT_COMPLETE.md                 # Project completion summary
+├── ATTRIBUTIONS.md                     # Credits and attributions
 └── README.md                           # This file
 ```
 
